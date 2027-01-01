@@ -408,6 +408,62 @@ def experiment5_identity(folder: Path, artifacts: Path) -> dict[str, Any]:
     return out
 
 
+def relation_shares(head: Head, g: Group, first: str, second: str) -> dict[str, Any]:
+    """How far changing only the relation moves logit(first gold) - logit(second gold), and what moves it.
+
+    `model` uses the true final states, so its anchor/subject split does not depend on beta.
+    """
+    golds = [g.gold(r) for r in (first, second)]
+    keep = ((golds[0] >= 0) & (golds[1] >= 0) & (golds[0] != golds[1])).nonzero()[:, 0]
+    true = [g.d["final"][r][g.at] for r in (first, second)]
+    direction = head.scale * (head.unembed[golds[0]] - head.unembed[golds[1]])
+    direction = direction / (head.rms(true[0]) * head.rms(true[1])).sqrt()
+
+    def move(a: Tensor, b: Tensor) -> np.ndarray:
+        return ((a - b) * direction).sum(-1)[keep].numpy()
+
+    anchor = move(g.f[first], g.f[second])
+    linear = move(g.step(first), g.step(second))
+    model = move(*true)
+    draws = np.random.default_rng(0).integers(len(keep), size=(10000, len(keep)))
+
+    def share(part: np.ndarray, whole: np.ndarray) -> list[float]:
+        samples = part[draws].mean(1) / whole[draws].mean(1)
+        return [round(float(x), 3) for x in (part.mean() / whole.mean(), *np.quantile(samples, [0.025, 0.975]))]
+
+    score = {}
+    for anchor_from in (first, second):
+        for jac in (first, second):
+            prediction = head.logits(g.clean(anchor_from, jac)).argmax(-1)[keep]
+            counts = confusion(prediction, golds[0][keep], golds[1][keep])
+            score[anchor_from, jac] = counts["first"] - counts["second"]
+    by_anchor = sum(score[first, j] - score[second, j] for j in (first, second)) / 2
+    by_jacobian = sum(score[a, first] - score[a, second] for a in (first, second)) / 2
+    return {
+        "n": len(keep),
+        "model_move": round(float(model.mean()), 2),
+        "anchor_move": round(float(anchor.mean()), 2),
+        "jacobian_move_per_beta": round(float(linear.mean()), 2),
+        "anchor_share_of_model": share(anchor, model),
+        "anchor_share_of_lre": {str(b): share(anchor, anchor + b * linear) for b in (1.0, 2.0, 3.0, 5.0)},
+        "beta_matching_model": round(float((model - anchor).mean() / linear.mean()), 2),
+        "answer_flips": {"anchor": by_anchor, "jacobian": by_jacobian},
+    }
+
+
+def experiment6(head: Head, folder: Path, country: Group, held_out: Group, people: Group) -> dict[str, Any]:
+    relations = [CAP, LARG, CUR, LANG]
+    out = {
+        f"{a}|{b}": relation_shares(head, country, a, b) for i, a in enumerate(relations) for b in relations[i + 1 :]
+    }
+    out["held_out_anchor"] = relation_shares(head, held_out, CAP, LARG)
+    out["person"] = relation_shares(head, people, *people.d["gold"])
+    for name in SYMMETRIC:
+        d = torch.load(folder / f"{name}_L17.pt")
+        out[name] = relation_shares(head, Group(d, name, d["subjects"]), *d["gold"])
+    return out
+
+
 def load_parts(folder: Path, name: str) -> dict[str, Any]:
     first, *rest = [torch.load(f) for f in sorted(folder.glob(f"{name}_L17*.pt"))]
     for part in rest:
@@ -445,6 +501,8 @@ def main(folder: Path, destination: Path) -> None:
     results["4_symmetric"] = experiment4(head, folder)
     results["5_beta"] = experiment5_beta({"country": g, "person": people})
     results["5_identity"] = experiment5_identity(folder, project.artifacts)
+    held_out = Group(country, "country", country["published"], held_out=True)
+    results["6_shares"] = experiment6(head, folder, g, held_out, people)
     destination.write_text(json.dumps(results, indent=1, default=str) + "\n")
 
 
