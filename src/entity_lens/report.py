@@ -77,6 +77,7 @@ class ModelResult(Record):
     correlations: dict[Readout, Correlation]
     attribute_rate: Correlation
     nel_minus_cel: Interval
+    nel_minus_logit: Interval
     differential_minus_logit: float
     fixed_lre: dict[Readout, Correlation]
 
@@ -253,6 +254,11 @@ def model_result(project: Project, key: str, loaded: Loaded) -> ModelResult:
     spec, summaries = project.models.get(key), loaded.summaries
     faithful, fixed = faithfulness(summaries), [s.fixed_faithfulness for s in summaries.values()]
     correlations = {readout: spearman(scores(summaries, readout), faithful) for readout in Readout}
+
+    def nel_minus(other: Readout) -> Interval:
+        pair = (scores(summaries, Readout.NEL), scores(summaries, other), faithful)
+        return difference_interval([pair], **project.experiments.bootstrap.model_dump())
+
     return ModelResult(
         label=spec.label,
         newline=spec.newline_prefix,
@@ -261,10 +267,8 @@ def model_result(project: Project, key: str, loaded: Loaded) -> ModelResult:
         lens_rows=sum(s.lens_rows for s in summaries.values()),
         correlations=correlations,
         attribute_rate=attribute_rate(project, key, loaded),
-        nel_minus_cel=difference_interval(
-            [(scores(summaries, Readout.NEL), scores(summaries, Readout.CEL), faithful)],
-            **project.experiments.bootstrap.model_dump(),
-        ),
+        nel_minus_cel=nel_minus(Readout.CEL),
+        nel_minus_logit=nel_minus(Readout.LOGIT_LENS),
         differential_minus_logit=(correlations[Readout.DIFFERENTIAL_LOGIT_LENS].rho or 0)
         - (correlations[Readout.LOGIT_LENS].rho or 0),
         fixed_lre={readout: spearman(scores(summaries, readout), fixed) for readout in LENSES},

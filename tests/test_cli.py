@@ -71,6 +71,7 @@ def test_scheduled_commands_exist(jobs: list[scheduler.Job]) -> None:
     """Every scheduled stage has to be a command with the arguments that the scheduler passes."""
     for stage in ("evaluate-all", "answers-all", "experiments"):
         runner.invoke(cli.app, [stage])
+    assert len(jobs) == 24 + 12 + 9
     for job in jobs:
         arguments = job.command[job.command.index("entity_lens") + 1 :]
         assert runner.invoke(cli.app, [*arguments, "--help"]).exit_code == 0

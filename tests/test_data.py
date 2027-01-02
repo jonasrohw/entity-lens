@@ -54,7 +54,6 @@ def test_download_verifies_hashes(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     written = data.download(config, tmp_path)
     assert [p.name for p in written] == ["alpha.json", "beta.json"]
     assert any("/data/factual/alpha.json" in url for url in calls)
-    data.verify(config, tmp_path)
     count = len(calls)
     data.download(config, tmp_path)
     assert len(calls) == count + 1
@@ -91,8 +90,6 @@ def test_load_relation_rejects_modified_file(tmp_path: Path) -> None:
     (tmp_path / "alpha.json").write_bytes(payload("place"))
     with pytest.raises(RuntimeError, match="does not match pinned"):
         data.load_relation(tmp_path, "alpha", config)
-    with pytest.raises(RuntimeError, match="does not match pinned"):
-        data.verify(config, tmp_path)
 
 
 def test_bear_rows_are_ordered_by_role(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

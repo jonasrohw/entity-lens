@@ -81,4 +81,9 @@ def run(project: Project, model: str, variants: Sequence[Variant]) -> None:
 
 def load(project: Project, model: str, variant: Variant) -> dict[str, VariantMeasurement]:
     relations = data.entity_relations(project.data / "relations", project.protocol.dataset)
-    return {r.key: read(variant_path(project, model, variant, r.key), VariantMeasurement) for r in relations}
+    measured = {r.key: read(variant_path(project, model, variant, r.key), VariantMeasurement) for r in relations}
+    for name, main in storage.load_measurements(project, model).items():
+        if measured[name].subjects != tuple(row.subject for row in main.lens.rows):
+            message = f"{variant.name}/{name} was measured on other rows than the main evaluation"
+            raise RuntimeError(message)
+    return measured

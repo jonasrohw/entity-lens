@@ -11,8 +11,8 @@ from entity_lens.report import LENSES, PaperResults
 
 # The paper's last digit differs here; docs/reproduction.md explains both.
 KNOWN_DIFFERENCES = {
-    "swap.averages.primary.contrasts.foreign_minus_own.high",
-    "benchmarks.pythia6_9b.lre.corrected.nel.rho",
+    "swap.averages.primary.contrasts.foreign_minus_own.high": "-21.0",
+    "benchmarks.pythia6_9b.lre.corrected.nel.rho": "0.77",
 }
 
 
@@ -23,7 +23,8 @@ def released() -> PaperResults:
 
 def test_printed_values(released: PaperResults) -> None:
     rows = paper_values.comparisons(Project(), released)
-    assert {row.entry.result for row in rows if row.status != "match"} == KNOWN_DIFFERENCES
+    different = [row for row in rows if row.status != "match"]
+    assert {row.entry.result: f"{row.reproduced:.{row.entry.digits}f}" for row in different} == KNOWN_DIFFERENCES
 
 
 def test_lens_claims(released: PaperResults) -> None:
@@ -32,6 +33,8 @@ def test_lens_claims(released: PaperResults) -> None:
         assert best.p < 0.01
         assert all(model.correlations[lens].rho > 0.53 for lens in LENSES)
     assert all(layer[lens].p < 0.002 for layer in released.layer_sweep.values() for lens in LENSES)
+    for key in ("gptj", "qwen3_8b_base"):
+        assert released.models[key].nel_minus_logit.low < 0 < released.models[key].nel_minus_logit.high
     significant = {k for k, m in released.models.items() if all(m.fixed_lre[lens].p < 0.05 for lens in LENSES)}
     assert significant == {"olmo3_7b", "gptj", "pythia6_9b", "mistral7b"}
 

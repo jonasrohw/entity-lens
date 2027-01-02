@@ -41,6 +41,8 @@ def test_available_devices_filters_busy(monkeypatch: pytest.MonkeyPatch) -> None
     assert scheduler.available_devices(1024) == [0, 2]
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1,2")
     assert scheduler.available_devices(1024) == [2]
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    assert scheduler.available_devices(1024) == []
 
 
 def test_cli_command_uses_module() -> None:

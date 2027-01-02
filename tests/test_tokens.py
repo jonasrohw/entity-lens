@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from transformers import PreTrainedTokenizerFast
 
-from entity_lens.config import ModelSpec, Project, PromptConfig, YearConfig
+from entity_lens.config import ModelSpec, PromptConfig, YearConfig
 from entity_lens.data import Relation, RelationProperties, Sample
 from entity_lens.tokens import context, first_object_token, query, single_token_ids, trailing_space, year_audit
 
@@ -37,7 +37,7 @@ def test_trailing_space_only_for_year_relations(tokenizer: PreTrainedTokenizerFa
     years = relation("birth_year", [("A", "1743"), ("B", "1905")])
     always = spec.model_copy(update={"year_trailing_space": "always"})
     assert trailing_space(tokenizer, years, always, YEARS)
-    assert isinstance(trailing_space(tokenizer, years, spec, YEARS), bool)
+    assert not trailing_space(tokenizer, years, spec, YEARS)
 
 
 def test_context_and_query() -> None:
@@ -63,9 +63,3 @@ def test_single_token_ids(tokenizer: PreTrainedTokenizerFast) -> None:
     assert set(ids) == {"woman", "man"}
     with pytest.raises(ValueError, match="not a single token"):
         single_token_ids(tokenizer, ["Nairobi Santiago"])
-
-
-def test_gender_terms_are_single_tokens_for_every_configured_tokenizer() -> None:
-    project = Project()
-    words = [w for group in project.protocol.gender.terms.values() for w in group]
-    assert len(words) == 14

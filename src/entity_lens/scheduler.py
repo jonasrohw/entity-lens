@@ -35,8 +35,8 @@ def available_devices(idle_memory_mib: int) -> list[int]:
         check=True,
     ).stdout
     usage = {int(index): int(used) for index, used in (line.split(",") for line in output.strip().splitlines())}
-    visible = os.environ.get("CUDA_VISIBLE_DEVICES")
-    candidates = [int(device) for device in visible.split(",") if device.strip()] if visible else sorted(usage)
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES", ",".join(map(str, sorted(usage))))
+    candidates = [int(device) for device in visible.split(",") if device.strip()]
     return [device for device in candidates if usage[device] <= idle_memory_mib]
 
 

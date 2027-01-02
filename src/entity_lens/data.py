@@ -105,14 +105,6 @@ def download(config: DatasetConfig, destination: Path) -> list[Path]:
     return written
 
 
-def verify(config: DatasetConfig, directory: Path) -> None:
-    for name, expected in config.sha256.items():
-        actual = sha256_file(directory / f"{name}.json")
-        if actual != expected:
-            message = f"{name}: SHA-256 {actual} does not match pinned {expected}"
-            raise RuntimeError(message)
-
-
 def read_relation(path: Path) -> Relation:
     relation = Relation.model_validate_json(path.read_bytes())
     return relation.model_copy(update={"key": path.stem, "sha256": sha256_file(path)})
