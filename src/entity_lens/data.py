@@ -3,14 +3,17 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import urllib.request
+import time
 from pathlib import Path
 
+import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from entity_lens.config import BearConfig, DatasetConfig
 
 RAW_URL = "https://raw.githubusercontent.com/{repository}/{commit}/{path}"
+ATTEMPTS = 5
+RETRIED = frozenset({429, 500, 502, 503, 504})
 USER_AGENT = "entity-lens-reproduction/1.0"
 TREE_URL = "https://api.github.com/repos/{repository}/git/trees/{commit}?recursive=1"
 
@@ -58,10 +61,12 @@ def fetch(url: str) -> bytes:
     if not url.startswith("https://"):
         message = f"Refusing non-HTTPS download: {url}"
         raise ValueError(message)
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload: bytes = response.read()
-    return payload
+    for attempt in range(ATTEMPTS):
+        response = httpx.get(url, headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=60)
+        if response.status_code not in RETRIED:
+            break
+        time.sleep(2**attempt)
+    return response.raise_for_status().content
 
 
 def remote_paths(config: DatasetConfig) -> dict[str, str]:

@@ -24,14 +24,13 @@ from urllib.parse import quote, urlparse
 import httpx
 
 from entity_lens.config import Project, SwapDomainConfig
-from entity_lens.data import USER_AGENT
+from entity_lens.data import ATTEMPTS, RETRIED, fetch
 from entity_lens.records import Record, read, write
 
 Row = dict[str, Any]
 FIELDS = ("subject", "object_a", "object_b", "region", "source_url")
 INFOBOX_CHARACTERS, LEAD_CHARACTERS, LEAD_PARAGRAPHS, MIN_EVIDENCE = 6500, 4000, 5, 100
-RETRIED = frozenset({429, 500, 502, 503, 504})
-TOKEN_SECONDS, ATTEMPTS = 1800, 5
+TOKEN_SECONDS = 1800
 
 
 def schema(properties: dict[str, Row]) -> Row:
@@ -149,15 +148,6 @@ class Evidence(HTMLParser):
             f"{name}: " + re.sub(r"[ \t\r\f\v]+", " ", "".join(self.parts[name])).strip()[:limit]
             for name, limit in limits.items()
         )
-
-
-def fetch(url: str) -> bytes:
-    for attempt in range(ATTEMPTS):
-        response = httpx.get(url, headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=60)
-        if response.status_code not in RETRIED:
-            break
-        time.sleep(2**attempt)
-    return response.raise_for_status().content
 
 
 def writing_languages(html: str, prop: str) -> Row:
