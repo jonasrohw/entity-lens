@@ -34,13 +34,15 @@ def test_oversized_job_is_rejected(tmp_path: Path) -> None:
 
 def test_available_devices_filters_busy(monkeypatch: pytest.MonkeyPatch) -> None:
     class Result:
-        stdout = "0, 10\n1, 50000\n2, 0\n"
+        stdout = "0, GPU-a, 10\n1, GPU-b, 50000\n2, GPU-c, 0\n"
 
     monkeypatch.setattr(scheduler.subprocess, "run", lambda *a, **k: Result())
     monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
     assert scheduler.available_devices(1024) == [0, 2]
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1,2")
     assert scheduler.available_devices(1024) == [2]
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-c,GPU-a")
+    assert scheduler.available_devices(1024) == [2, 0]
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
     assert scheduler.available_devices(1024) == []
 

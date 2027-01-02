@@ -29,14 +29,16 @@ class Running(BaseModel):
 
 def available_devices(idle_memory_mib: int) -> list[int]:
     output = subprocess.run(
-        ["nvidia-smi", "--query-gpu=index,memory.used", "--format=csv,noheader,nounits"],
+        ["nvidia-smi", "--query-gpu=index,uuid,memory.used", "--format=csv,noheader,nounits"],
         capture_output=True,
         text=True,
         check=True,
     ).stdout
-    usage = {int(index): int(used) for index, used in (line.split(",") for line in output.strip().splitlines())}
+    rows = [line.split(", ") for line in output.strip().splitlines()]
+    usage = {int(index): int(used) for index, _, used in rows}
+    indices = {name: int(index) for index, uuid, _ in rows for name in (index, uuid)}
     visible = os.environ.get("CUDA_VISIBLE_DEVICES", ",".join(map(str, sorted(usage))))
-    candidates = [int(device) for device in visible.split(",") if device.strip()]
+    candidates = [indices[device.strip()] for device in visible.split(",") if device.strip()]
     return [device for device in candidates if usage[device] <= idle_memory_mib]
 
 
@@ -55,8 +57,8 @@ def run_jobs(jobs: Sequence[Job], log_dir: Path, devices: Sequence[int]) -> None
                 assigned, free = tuple(free[: job.gpus]), free[job.gpus :]
                 log = log_dir / f"{job.name}.log"
                 environment = {**os.environ, "CUDA_VISIBLE_DEVICES": ",".join(map(str, assigned))}
-                handle = log.open("wb")
-                process = subprocess.Popen(job.command, env=environment, stdout=handle, stderr=subprocess.STDOUT)
+                with log.open("wb") as handle:
+                    process = subprocess.Popen(job.command, env=environment, stdout=handle, stderr=subprocess.STDOUT)
                 running.append(Running(job=job, devices=assigned, process=process, log=log))
                 queue.remove(job)
                 print(f"started {job.name} on GPUs {assigned}", flush=True)
