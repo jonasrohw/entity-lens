@@ -6,12 +6,16 @@ from scipy import stats
 
 from entity_lens.statistics import (
     Correlation,
+    answer_mean_log_rank,
     bootstrap_rho,
+    cohen_kappa,
+    difference_interval,
     held_out_selection_rate,
+    holm,
     leave_one_group_out,
+    mean_interval,
     median_log_rank,
     ols_residuals,
-    paired_difference_interval,
     partial_spearman,
     spearman,
     summarize_range,
@@ -70,11 +74,32 @@ def test_bootstrap_rho_matches_spearman_for_identity() -> None:
     assert values == pytest.approx([stats.spearmanr(X, Y).statistic] * 2)
 
 
-def test_paired_interval_is_deterministic() -> None:
-    first = paired_difference_interval(X, Z, Y, seed=1, resamples=200, level=0.95)
-    second = paired_difference_interval(X, Z, Y, seed=1, resamples=200, level=0.95)
-    assert first == second
-    assert first.low <= first.high
+def test_difference_interval() -> None:
+    first = difference_interval([(X, Z, Y)], seed=1, resamples=200, level=0.95)
+    assert first == difference_interval([(X, Z, Y)], seed=1, resamples=200, level=0.95)
+    assert first.low <= first.estimate <= first.high
+    assert first.estimate == pytest.approx(stats.spearmanr(X, Y).statistic - stats.spearmanr(Z, Y).statistic)
+
+
+def test_mean_interval() -> None:
+    interval = mean_interval(X, seed=1, resamples=500, level=0.95)
+    assert interval.estimate == pytest.approx(np.mean(X))
+    assert interval.low < interval.estimate < interval.high
+
+
+def test_cohen_kappa() -> None:
+    assert cohen_kappa([1, 2, 1, 2], [1, 2, 1, 2]) == pytest.approx(1)
+    assert cohen_kappa([1, 1, 2, 2], [1, 2, 1, 2]) == pytest.approx(0)
+    assert cohen_kappa([1, 1, 2, 3], [1, 1, 1, 1]) == pytest.approx(0)
+    assert cohen_kappa([1, 1], [1, 1]) is None
+
+
+def test_answer_mean_log_rank_counts_each_answer_once() -> None:
+    assert answer_mean_log_rank([0, 0, 0, 99], [7, 7, 7, 8]) == pytest.approx(1.0)
+
+
+def test_holm_matches_hand_computation() -> None:
+    assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
 
 
 def test_median_log_rank() -> None:

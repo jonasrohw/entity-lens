@@ -11,17 +11,22 @@ def test_repository_configs_validate() -> None:
     assert len(project.models.models) == 7
     assert project.protocol.split.n_demonstrations == 8
     assert project.experiments.primary.model in {m.key for m in project.models.models}
-    assert project.experiments.prompt_variants.model in {m.key for m in project.models.models}
+    assert len(project.models.every) == 12
+    assert len(project.swap.domains) == 6
 
 
 def test_every_experiment_model_is_configured() -> None:
     project = Project()
     experiments = project.experiments
     for model in (
+        experiments.prompt_variants.model,
+        experiments.layer_sweep.model,
         experiments.prominence.model,
         experiments.reference_sets.model,
-        experiments.swap.model,
         experiments.numeric_objects.model,
+        experiments.generic_answers.prior_model,
+        *experiments.scale.models,
+        project.swap.model,
     ):
         project.models.get(model)
 

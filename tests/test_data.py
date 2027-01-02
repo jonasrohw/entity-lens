@@ -61,7 +61,7 @@ def test_download_verifies_hashes(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     assert len(calls) == count + 1
     relations = data.entity_relations(tmp_path, config)
     assert [r.key for r in relations] == ["alpha"]
-    assert relations[0].cardinality == 2.0
+    assert relations[0].sha256 == config.sha256["alpha"]
     assert relations[0].template == "{} is"
 
 
@@ -94,6 +94,28 @@ def test_load_relation_rejects_modified_file(tmp_path: Path) -> None:
         data.load_relation(tmp_path, "alpha", config)
     with pytest.raises(RuntimeError, match="does not match pinned"):
         data.verify(config, tmp_path)
+
+
+def test_bear_rows_are_ordered_by_role(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    config = Project().protocol.bear.model_copy(update={"rows": 2})
+    templates = (
+        "relation_id\trole\trelation\ttemplate\n"
+        "bear_a\tpretrained\tWork → author\t{} is by\n"
+        "bear_a\tother\tWork → author\t{} by\n"
+        "bear_taxon_rank\tpretrained\tTaxon → rank\t{} is a\n"
+    )
+    rows = 'subject\tpretrained_answer\trole\nThe "X"\tAnna\tfine-tuning\nY\tBob\theld-out\nZ\tCarla\tdemonstration\n'
+    monkeypatch.setattr(data, "fetch", lambda url: (templates if url.endswith(config.templates) else rows).encode())
+    data.download_bear(config, tmp_path)
+    (relation,) = data.bear_relations(tmp_path)
+    assert relation.key == "bear_a"
+    assert relation.template == "{} is by"
+    assert [(s.subject, s.object) for s in relation.samples] == [("Z", "Carla"), ("Y", "Bob")]
+
+
+def test_missing_bear_relations_fail(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match="bear-dataset"):
+        data.bear_relations(tmp_path)
 
 
 def test_fetch_requires_https() -> None:

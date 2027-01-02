@@ -2,51 +2,42 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import configure
-from entity_lens import data, prominence, prompt_variants, reference_sets, storage
+from conftest import SWAP_PAIRS, swap_subjects
+from entity_lens import answers, lens_variants, prominence, storage, swap
+from entity_lens.answers import Answer
 from entity_lens.config import Project
 from entity_lens.modeling import LanguageModel
-from entity_lens.records import Readout, read, write
+from entity_lens.records import Readout, read
 from entity_lens.reference_sets import ReferenceSetResult
-from entity_lens.statistics import median_log_rank
 
 
-def test_prompt_variants_reuse_targets(evaluated: Project, loaded: LanguageModel) -> None:
-    configure(evaluated, "prompt_variants", prompts=("{} is known for", "Facts about {}:"))
-    prompt_variants.run(evaluated)
-    measured = prompt_variants.load(evaluated)
-    main = storage.load_measurements(evaluated, "qwen3_8b_base")
-    same = measured["{} is known for"]
-    for relation, record in same.items():
-        assert record.ranks == tuple(row.ranks[Readout.CEL] for row in main[relation].lens.rows)
-        assert -median_log_rank(record.ranks) == pytest.approx(main[relation].lens.score(Readout.CEL))
-    assert set(measured["Facts about {}:"]) == set(same)
+def test_variants_with_the_main_setting_repeat_the_main_ranks(complete: Project) -> None:
+    model, variants = lens_variants.prompt_variants(complete)
+    main = storage.load_measurements(complete, model)
+    for name, record in lens_variants.load(complete, model, variants[0]).items():
+        for lens in (Readout.CEL, Readout.NEL):
+            assert record.ranks[lens] == tuple(row.ranks[lens] for row in main[name].lens.rows)
 
 
-def test_reference_sets(evaluated: Project, loaded: LanguageModel) -> None:
-    configure(
-        evaluated,
-        "reference_sets",
-        relation="name_gender",
-        answer="woman",
-        cross_relations=("country_capital_city", "country_largest_city"),
-        n_references=2,
-    )
-    reference_sets.run(evaluated)
-    result = read(evaluated.artifacts / "reference_sets" / "olmo3_7b.json", ReferenceSetResult)
-    split = evaluated.protocol.split
-    start = split.n_demonstrations + split.n_references
-    rows = storage.load_measurements(evaluated, "olmo3_7b")["name_gender"].lre.rows[start : start + 100]
-    answer = [row for row in rows if row.object == "woman"]
+def test_layer_variants_change_only_the_layer(complete: Project) -> None:
+    model, variants = lens_variants.layer_variants(complete)
+    assert [v.layer for v in variants] == [1, 3]
+    assert {v.prompt for v in variants} == {"{} is known for"}
+    records = lens_variants.load(complete, model, variants[0]).values()
+    assert {record.layer for record in records} == {1}
+
+
+def test_reference_sets(complete: Project) -> None:
+    result = read(complete.artifacts / "reference_sets" / "olmo3_7b.json", ReferenceSetResult)
     assert set(result.arms) == {"other", "cross", "mixed", "answer"}
-    assert result.n_rows == len(rows)
-    assert result.n_answer_gold == len(answer)
-    assert result.n_answer_test == len(answer) - 2
-    assert result.arms["answer"].groups["other"].n == len(rows) - len(answer) - 2
-    assert 0 <= result.monotone_subjects <= result.n_answer_test
+    assert result.n_answer_gold == len(result.groups["answer"]) + 2
+    assert result.n_rows == sum(map(len, result.groups.values())) + 4
+    subjects = {subject for group in result.groups.values() for subject in group}
     for arm in result.arms.values():
         assert len(arm.references) == 2
         assert len(arm.subtracted_top) == 10
+        assert set(arm.target_ranks["cel"]) == set(arm.answer_ranks["nel"]) == subjects
+    assert not subjects & {*result.arms["answer"].references, *result.arms["other"].references}
 
 
 def test_distinctive_words_and_matching() -> None:
@@ -59,16 +50,49 @@ def test_distinctive_words_and_matching() -> None:
     assert not prominence.lens_hit(("jo", "x"), {"joker"}, settings)
 
 
-def test_prominence_pipeline(evaluated: Project, loaded: LanguageModel) -> None:
-    configure(
-        evaluated, "prominence", relations=("country_capital_city",), shards=2, max_new_tokens=3, model="olmo3_7b"
-    )
-    for shard in range(2):
-        prominence.generate(evaluated, shard)
-    result = prominence.evaluate(evaluated)
-    write(evaluated.artifacts / "prominence" / "prominence.json", result)
-    row = result.relations[0]
-    relation = data.load_relation(evaluated.data / "relations", "country_capital_city", evaluated.protocol.dataset)
-    assert row.prominence_rows == len(relation.samples)
-    assert row.lens_rows == len(relation.samples)
-    assert 0 <= row.prominence <= 1
+def test_prominence_uses_the_rows_it_is_given(complete: Project) -> None:
+    measurements = storage.load_measurements(complete, "olmo3_7b")
+    result = prominence.evaluate(complete, measurements)
+    assert set(result) == set(complete.experiments.prominence.relations)
+    assert result["country_capital_city"].rows == 8
+    assert all(0 <= r.prominence <= 1 for r in result.values())
+
+
+@pytest.mark.parametrize(
+    ("line", "ended", "expected"),
+    [("Paris", True, True), ("  PARIS. ", True, True), ("Paris", False, False), ("Paris, France", True, False)],
+)
+def test_answer_matching(line: str, *, ended: bool, expected: bool) -> None:
+    assert Answer(first_id=0, line=line, ended=ended).matches("Paris") is expected
+
+
+def test_answers_start_with_the_measured_targets(complete: Project, loaded: LanguageModel) -> None:
+    """Greedy generation has to use the same prompts as the measurements: its first token is the target."""
+    units = answers.prompt_units(complete, "olmo3_7b")
+    assert len(units) == 2 * (9 + 4 + 1) + 2
+    completed = answers.complete(loaded, units, max_new_tokens=2, batch_size=4)
+    assert {unit: len(rows) for unit, rows in completed.items()} == {unit: len(rows) for unit, rows in units.items()}
+    measurements = storage.load_measurements(complete, "olmo3_7b")
+    for name, measurement in measurements.items():
+        for side, rows in (("lre", measurement.lre.rows), ("lens", measurement.lens.rows)):
+            assert [a.first_id for a in completed[f"lre/{name}/{side}"]] == [row.target_id for row in rows]
+
+
+def test_swap_measurement(complete: Project) -> None:
+    measurement = swap.load(complete)["countries"]
+    assert measurement.subjects == tuple(list(SWAP_PAIRS)[3:])
+    assert measurement.cyclic_donors == (1, 0, 3, 4, 2)
+    assert all(measurement.splits[i] == measurement.splits[j] for i, j in enumerate(measurement.wrong_donors))
+    assert set(measurement.checks) == {"capital", "currency", "neutral"}
+    for direction in measurement.directions:
+        assert set(direction.predictions) == set(complete.swap.betas)
+        for conditions in direction.predictions.values():
+            assert set(conditions) == set(swap.CONDITIONS)
+
+
+def test_wrong_donors_prefer_different_answers() -> None:
+    rows = swap.scored(swap_subjects())
+    targets = [[1, 1, 1, 1, 2], [3, 3, 3, 3, 4]]
+    donors = swap.wrong_donors(rows, targets)
+    assert donors[2] == donors[3] == 4
+    assert donors[0] == 1
