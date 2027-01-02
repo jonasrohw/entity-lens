@@ -76,6 +76,10 @@ The tables in `artifacts/paper/tex` and the figure have the numbers of the paper
 ## Limits
 
 - **Scope of a fresh run.** `check` and `analysis` were run from start to end in the Docker image. The complete GPU pipeline was not run from start to end for this release.
+  OLMo 3 7B, Qwen3 8B Base and Qwen3 0.6B Base were measured again on four H100 GPUs, with all experiments, in place of the saved files. 606 of the 624 values then match.
+  The LRE faithfulness, all greedy answers and all swap outcomes are identical; lens ranks move by a few positions at most. Apart from the two values above and the largest swap check error (0.13, 0.206 in the paper), only prominence changes.
+- **Prominence.** More than half of the generated texts differed in that run, so the values in the prominence table depend on the run. The correlation was 0.673 (p = 0.008), against 0.724 (p = 0.003) in the paper.
+  These texts are long and generated in `bfloat16`; the cause was not isolated.
 - **Gender.** For `name_gender`, a lens gets the best rank among the predicted token and the other words of its gender group (`configs/protocol.toml`); the LRE has to decode the exact token. `literal_ranks` in the measurements have the ranks without this rule.
 - **Gemini.** Generation is not deterministic and Wikipedia changes. `swap-dataset` therefore replays the saved calls and checks each prompt against its hash.
   The authors were audited twice, without and with Wikidata, and only the second audit counts; the 100 planted controls are those of all saved audits.
