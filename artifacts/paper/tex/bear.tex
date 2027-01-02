@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & CEL & NEL & Logit & Diff. \\
+\midrule
+OLMo 3 7B & $\mathbf{0.696}$ & $0.643$ & $0.551$ & $0.592$ \\
+GPT-J 6B & $0.633$ & $\mathbf{0.650}$ & $0.484$ & $0.526$ \\
+Mistral 7B & $\mathbf{0.611}$ & $0.570$ & $0.589$ & $0.513$ \\
+Gemma 2 9B & $0.653$ & $\mathbf{0.665}$ & $0.287$ & $0.477$ \\
+Qwen3 8B Base & $0.624$ & $\mathbf{0.662}$ & $0.601$ & $0.554$ \\
+Qwen3.8 27B & $\mathbf{0.629}$ & $0.608$ & $0.523$ & $0.611$ \\
+Pythia 6.9B & $0.587$ & $\mathbf{0.590}$ & $-0.196$ & $0.468$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{BEAR.} Spearman $\rho$ between lens score and chance-corrected faithfulness $\kappa_r$.}
+\label{tab:bear}
+\end{table}

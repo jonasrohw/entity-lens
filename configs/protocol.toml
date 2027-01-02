@@ -1,7 +1,6 @@
 [dataset]
 repository = "evandez/relations"
 commit = "1b9ec3cf2b8368e42bde7e80fcef384312a6ec07"
-categories = ["bias", "commonsense", "factual", "linguistic"]
 entity_domains = ["city", "company", "country", "landmark", "name", "person", "pokemon", "product", "star", "superhero"]
 
 [dataset.sha256]
@@ -52,6 +51,18 @@ word_first_letter = "b084acead4479f7305891074f4b53fc8b21f0ad6d31e44c992b5a72d75f
 word_last_letter = "a9ffb875a35323fe6151ed132186057c5c060e461aa119dc41ef50dc52fe5068"
 word_sentiment = "436546dfbd9f308b6d27748359489e3f3e20a845e8913ab2da62ab2fead80487"
 work_location = "2438376757f35fc80e8925070e855c190f42693f04e6305266cdc2b76e9878c1"
+
+# BEAR facts and templates as released with Mehri and Schütze (2026), https://arxiv.org/abs/2610.22300.
+[bear]
+repository = "NightMachinery/active-inert-facts"
+commit = "ec4916030eb9afdfb0c513e05f86c39b5737b823"
+templates = "artifacts_v1/prompts/templates.tsv"
+relations = "artifacts_v1/relations/allenai__Olmo-3-1025-7B"
+# These relations do not have entity subjects.
+excluded = ["bear_endemic_to", "bear_iucn_conservation_status", "bear_parent_taxon", "bear_taxon_rank"]
+# Rows are taken in this order of their role, which keeps the file order within a role.
+roles = ["demonstration", "held-out", "fine-tuning"]
+rows = 150
 
 [runtime]
 dtype = "float32"

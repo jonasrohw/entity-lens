@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Domain & $n$ & Own & Foreign & Neutral & Anchor & Foreign $-$ own (95\% CI) \\
+\midrule
+Athletes (sport / position) & 123 & 53.7 & 32.9 & 29.7 & 15.4 & $-20.7$ $[-26.4, -15.4]$ \\
+Authors (birth city / writing language) & 78 & 66.7 & 50.6 & 31.4 & 10.9 & $-16.0$ $[-21.8, -10.3]$ \\
+Cities (country / continent) & 123 & 89.0 & 41.9 & 57.7 & 11.8 & $-47.2$ $[-53.3, -41.1]$ \\
+Countries (capital / currency) & 111 & 44.1 & 21.2 & 23.4 & 5.9 & $-23.0$ $[-28.4, -17.6]$ \\
+Films (director / composer) & 93 & 28.0 & 6.5 & 10.2 & 8.1 & $-21.5$ $[-28.5, -14.5]$ \\
+Landmarks (country / city) & 116 & 62.9 & 51.7 & 31.0 & 9.9 & $-11.2$ $[-15.9, -6.9]$ \\
+\midrule
+Equal-domain average & 644 & 57.4 & 34.1 & 30.6 & 10.3 & $-23.3$ $[-25.6, -21.0]$ \\
+\bottomrule
+\end{tabular}
+\caption{First-token faithfulness (\%) on OLMo-3-7B when the anchor of a relation is paired with own, foreign or neutral (CEL) subject terms, with 95\% bootstrap intervals.}
+\label{tab:swap}
+\end{table}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Mapping, Sequence
 
 import numpy as np
@@ -76,26 +77,62 @@ def bootstrap_rho(x: Array, y: Array, indices: NDArray[np.int64]) -> Array:
     return result
 
 
-def paired_difference_interval(
-    first: Sequence[float],
-    second: Sequence[float],
-    outcome: Sequence[float],
+def difference_interval(
+    models: Sequence[tuple[Sequence[float], Sequence[float], Sequence[float]]],
     *,
     seed: int,
     resamples: int,
     level: float,
 ) -> Interval:
-    a, b, y = _array(first), _array(second), _array(outcome)
-    indices = np.random.default_rng(seed).integers(0, len(y), size=(resamples, len(y)))
-    differences = bootstrap_rho(a, y, indices) - bootstrap_rho(b, y, indices)
+    """Mean over models of rho(first, outcome) - rho(second, outcome). Models share the resampled relations."""
+    n = len(models[0][2])
+    indices = np.random.default_rng(seed).integers(0, n, size=(resamples, n))
+    draws, estimates = [], []
+    for first, second, outcome in models:
+        a, b, y = _array(first), _array(second), _array(outcome)
+        draws.append(bootstrap_rho(a, y, indices) - bootstrap_rho(b, y, indices))
+        estimates.append(_rho(a, y) - _rho(b, y))
     tail = 100 * (1 - level) / 2
-    low, high = np.nanpercentile(differences, [tail, 100 - tail])
-    estimate = float(stats.spearmanr(a, y).statistic - stats.spearmanr(b, y).statistic)
-    return Interval(estimate=estimate, low=float(low), high=float(high))
+    low, high = np.nanpercentile(np.mean(draws, axis=0), [tail, 100 - tail])
+    return Interval(estimate=float(np.mean(estimates)), low=float(low), high=float(high))
 
 
 def median_log_rank(ranks: Sequence[int]) -> float:
     return float(np.median(np.log10(_array(ranks) + 1)))
+
+
+def cohen_kappa(predictions: Sequence[int], targets: Sequence[int]) -> float | None:
+    """Agreement corrected for chance; undefined when both sides always give the same single answer."""
+    n = len(targets)
+    predicted, expected = Counter(predictions), Counter(targets)
+    chance = sum(count * predicted[token] for token, count in expected.items()) / n / n
+    agreement = float(np.mean([p == t for p, t in zip(predictions, targets, strict=True)]))
+    return (agreement - chance) / (1 - chance) if chance < 1 else None
+
+
+def answer_mean_log_rank(ranks: Sequence[int], targets: Sequence[int]) -> float:
+    """Average log10 ranks per answer token first, then across tokens."""
+    values, tokens = np.log10(_array(ranks) + 1), np.asarray(targets)
+    return float(np.mean([values[tokens == token].mean() for token in np.unique(tokens)]))
+
+
+def holm(p_values: Sequence[float]) -> list[float]:
+    """Holm step-down adjusted p-values."""
+    values = _array(p_values)
+    order = np.argsort(values)
+    scaled = values[order] * np.arange(len(values), 0, -1)
+    adjusted = np.empty(len(values))
+    adjusted[order] = np.minimum(np.maximum.accumulate(scaled), 1)
+    return [float(p) for p in adjusted]
+
+
+def mean_interval(values: Sequence[float], *, seed: int, resamples: int, level: float) -> Interval:
+    """Percentile bootstrap of a mean."""
+    sample = _array(values)
+    draws = sample[np.random.default_rng(seed).integers(0, len(sample), (resamples, len(sample)))].mean(1)
+    tail = 100 * (1 - level) / 2
+    low, high = np.percentile(draws, [tail, 100 - tail])
+    return Interval(estimate=float(sample.mean()), low=float(low), high=float(high))
 
 
 def summarize_range(values: Mapping[str, Correlation]) -> tuple[float, float, float]:

@@ -2,8 +2,9 @@
 width_inches = 4.4
 height_inches = 2.85
 font_family = "serif"
-serif_fonts = ["Nimbus Roman", "TeX Gyre Termes", "Times New Roman", "Tinos", "Liberation Serif", "STIXGeneral", "DejaVu Serif"]
-math_fontset = "cm"
+# Bundled with Matplotlib, so the PDF is identical on every machine.
+serif_fonts = ["STIXGeneral"]
+math_fontset = "stix"
 label_size = 9.0
 tick_size = 8.0
 annotation_size = 7.0
@@ -15,20 +16,20 @@ accent = "#F2CC8F"
 edge = "white"
 marker_size = 20
 accent_marker_size = 30
-y_limits = [-0.04, 1.08]
+y_limits = [-0.04, 1.14]
 x_padding = 0.15
 
 [agreement]
-x_label = "lens agreement  ($-\\log_{10}$ rank of the model's top-1)"
+x_label = "CEL lens score $A_r$  ($-\\log_{10}$ rank)"
 y_label = "LRE faithfulness"
 
 [agreement.labels]
-person_native_language = [8, 10]
-presidents_election_year = [6, -16]
-presidents_birth_year = [6, 8]
-landmark_on_continent = [-6, 8]
-country_capital_city = [-10, -16]
-name_gender = [-8, 8]
-company_ceo = [8, 10]
-person_father = [14, 8]
-person_mother = [4, 20]
+person_native_language = [2, 24]
+presidents_election_year = [4, 22]
+presidents_birth_year = [4, 10]
+landmark_on_continent = [-2, -38]
+country_capital_city = [-4, -22]
+name_gender = [-6, -14]
+company_ceo = [3, 24]
+person_father = [10, -3]
+person_mother = [14, 10]

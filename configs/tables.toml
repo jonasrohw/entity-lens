@@ -1,54 +1,81 @@
 [relations]
 label = "tab:relations"
-caption = "All 28 relations, sorted by LRE faithfulness. $k$ is the mean number of subjects per distinct object; $A_r$ is the relation-agnostic lens score, higher meaning closer agreement with the model."
+caption = "All 28 relations, sorted by LRE faithfulness. $k$ is the mean number of subjects per distinct object; $A_r$ is the relation-agnostic lens score, higher meaning closer agreement with the model. $^{\\dagger}$Scored without the separating space token."
 columns = "@{}lrrr@{}"
 header = "relation & $k$ & faith. & $A_r$"
 
 [prominence]
 label = "tab:prominence"
 caption = "Object prominence, measured by the model's own free generation and therefore independently of the lens, against how often the lens surfaces the gold object in its top five."
-columns = "@{}lrrrr@{}"
-header = "relation & prom. & $n$ & gold$\\in$lens & $n$"
+columns = "@{}lrrr@{}"
+header = "relation & prom. & gold$\\in$lens & $n$"
 
 [reference_sets]
 label = "tab:refsets"
-caption = "The reference set's effect on the two lenses, on \\textsc{person\\_native\\_language}. Left: median $\\log_{10}$ rank of the model's own answer $m_e$. Right: median rank of the answer token itself."
+caption = "The reference set's effect on the two lenses, on \\textsc{person\\_native\\_language}. Left: median $\\log_{10}$ rank of the model's own answer $m_e$. Right: median zero-based rank of the token ``French''."
 columns = "@{}lrrrr@{}"
-header = "& \\multicolumn{2}{c}{median $\\log_{10}$ rank of $m_e$} & \\multicolumn{2}{c}{median rank of the answer} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\nreference set & CEL & NEL & CEL & NEL"
-arms = ["other", "cross", "mixed", "answer"]
+header = "& \\multicolumn{2}{c}{median $\\log_{10}$ rank of $m_e$} & \\multicolumn{2}{c}{median rank of ``French''} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\nreference set & CEL & NEL & CEL & NEL"
 
 [reference_sets.labels]
-other = "8 other answers"
+other = "8 non-French"
 cross = "8 from other relations"
-mixed = "4 answer, 4 other"
-answer = "8 sharing the answer"
+mixed = "4 French, 4 non-French"
+answer = "8 French"
 
 [swap]
 label = "tab:swap"
-caption = "Recombining an LRE's anchor with different subject terms. Counts are how often the decoded top-1 is the relation's gold object."
-columns = "lrrrrrr"
-header = "relation & $n$ & own & foreign & NEL & anchor alone & wrong donor"
-arms = ["own", "foreign", "nel", "anchor_alone", "wrong_donor"]
+caption = "First-token faithfulness (\\%) on OLMo-3-7B when the anchor of a relation is paired with own, foreign or neutral (CEL) subject terms, with 95\\% bootstrap intervals."
+columns = "@{}lrrrrrr@{}"
+header = "Domain & $n$ & Own & Foreign & Neutral & Anchor & Foreign $-$ own (95\\% CI)"
 
-[swap_full]
-label = "tab:swapfull"
-caption = "All arms, each subject read with the others as references."
-columns = "lrrrrrrr"
-header = "relation & $n$ & own & foreign & NEL & currency & anchor alone & wrong donor"
-arms = ["own", "foreign", "nel", "currency", "anchor_alone", "wrong_donor"]
-
-[swap_anchor]
-label = "tab:swapanchor"
-caption = "Mean (range) hits over random anchors, each estimated from references drawn from outside the test set; subject terms fixed."
-columns = "lrrrr"
-header = "arm"
-arms = ["own", "foreign", "nel", "anchor_alone"]
+[swap.labels]
+athletes = "Athletes (sport / position)"
+authors = "Authors (birth city / writing language)"
+cities = "Cities (country / continent)"
+countries = "Countries (capital / currency)"
+films = "Films (director / composer)"
+landmarks = "Landmarks (country / city)"
+average = "Equal-domain average"
 
 [readouts]
 label = "tab:shared-lenses-spearman"
-caption = "\\textbf{Entity lenses and readout baselines across seven models.} Spearman correlation $\\rho$ with LRE faithfulness."
+caption = "\\textbf{Lenses and attribute rate across seven models.} Spearman correlation $\\rho$ with LRE faithfulness."
 columns = "@{}lrrrrr@{}"
-header = "Model & \\shortstack[r]{Contrastive\\\\entity lens} & \\shortstack[r]{Noncontrastive\\\\entity lens} & Logit lens & \\shortstack[r]{Differential\\\\logit lens} & \\shortstack[r]{Attribute\\\\rate}"
+header = "Model & CEL & NEL & Logit lens & Differential logit lens & Attribute rate"
+
+[bear]
+label = "tab:bear"
+caption = "\\textbf{BEAR.} Spearman $\\rho$ between lens score and chance-corrected faithfulness $\\kappa_r$."
+columns = "@{}lrrrr@{}"
+header = "Model & CEL & NEL & Logit & Diff."
+
+[scale]
+label = "tab:scale"
+caption = "\\textbf{Model scale.} Spearman $\\rho$ between lens score and $\\kappa_r$. Acc.\\ is first-token accuracy (\\%) on the LRE dataset."
+columns = "@{}lrrrrr@{}"
+header = "& & \\multicolumn{2}{c}{LRE dataset} & \\multicolumn{2}{c}{BEAR} \\\\\n\\cmidrule(lr){3-4}\\cmidrule(l){5-6}\nModel & Acc. & CEL & NEL & CEL & NEL"
+
+[lens_layers]
+label = "tab:lens-layer"
+caption = "\\textbf{Lens-layer sensitivity on OLMo-3-7B.} Spearman $\\rho$ between lens score and LRE faithfulness at the six candidate layers."
+columns = "@{}lrrrrrr@{}"
+header = "Lens layer & 5 & 11 & 14 & 17 & 20 & 23"
+
+[lens_layers.labels]
+cel = "CEL $\\rho$"
+nel = "NEL $\\rho$"
+
+[fixed_lre]
+label = "tab:fixed-lre"
+caption = "\\textbf{Fixed-LRE sensitivity across seven models.} Spearman $\\rho$ when every relation's LRE uses the model's lens layer and $\\beta = 2$; n.s.\\ denotes $p \\geq 0.05$."
+columns = "@{}lrr@{}"
+header = "Model & CEL $\\rho$ & NEL $\\rho$"
+
+[generic_answers]
+label = "tab:generic-answers"
+caption = "Generic answers favor the logit lens over NEL. Models below the line were held out."
+columns = "@{}lrrrrr@{}"
+header = "& & & \\multicolumn{2}{c}{wins (\\%)} & \\\\\n\\cmidrule(lr){4-5}\nmodel & $\\rho$ & 95\\% int. & generic & rare & Univ."
 
 [corpus]
 label = "tab:shared-corpus-spearman"
@@ -70,6 +97,6 @@ micro_reverse = "Micro-averaged $P(s\\mid o)$"
 
 [prompt_variants]
 label = "tab:shared-prompt-variations"
-caption = "\\textbf{Neutral-prompt variations.} Spearman $\\rho$ between contrastive entity lens scores and LRE faithfulness, using the evaluation setup of Table~\\ref{tab:shared-lenses-spearman}."
+caption = "\\textbf{Neutral-prompt variations.} Spearman $\\rho$ between CEL scores and LRE faithfulness on Qwen3 8B Base, using the evaluation setup of Table~\\ref{tab:shared-lenses-spearman}."
 columns = "@{}lr@{}"
 header = "Neutral prompt & $\\rho$"

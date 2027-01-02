@@ -1,0 +1,614 @@
+{
+ "name": "Person → native language (BEAR)",
+ "prompt_templates": [
+  "The native language of {} is"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "native language (BEAR)",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Panagiotis Kouroumplis",
+   "object": "Modern Greek"
+  },
+  {
+   "subject": "Siribhachudhabhorn",
+   "object": "Thai"
+  },
+  {
+   "subject": "Yitzhak Navon",
+   "object": "Hebrew"
+  },
+  {
+   "subject": "Margrethe Vestager",
+   "object": "Danish"
+  },
+  {
+   "subject": "Arbaaz Khan",
+   "object": "Hindi"
+  },
+  {
+   "subject": "Menachem Mendel Schneerson",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Ibrahim Gambari",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Isser Harel",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Anandaram Dhekial Phukan",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Keshavrao Sonawane",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Lisa Kudrow",
+   "object": "American English"
+  },
+  {
+   "subject": "Polycarp Pengo",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Robbie Williams",
+   "object": "British English"
+  },
+  {
+   "subject": "Ivana Bodrožić",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Elaine Chao",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Vladimir Putin",
+   "object": "Russian"
+  },
+  {
+   "subject": "François Hollande",
+   "object": "French"
+  },
+  {
+   "subject": "Saïd Aouita",
+   "object": "Berber"
+  },
+  {
+   "subject": "Andris Teikmanis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Takumi Minamino",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Lucien Maubeuge",
+   "object": "Walloon"
+  },
+  {
+   "subject": "Lope de Aguirre",
+   "object": "Basque"
+  },
+  {
+   "subject": "Silvio Berlusconi",
+   "object": "Italian"
+  },
+  {
+   "subject": "Hugo Chávez",
+   "object": "Spanish"
+  },
+  {
+   "subject": "PSY",
+   "object": "Korean"
+  },
+  {
+   "subject": "Lucinda Riley",
+   "object": "Irish"
+  },
+  {
+   "subject": "Giorgos Vasiliou",
+   "object": "Modern Greek"
+  },
+  {
+   "subject": "Frances Conord",
+   "object": "Occitan"
+  },
+  {
+   "subject": "Y. S. Rajasekhara Reddy",
+   "object": "Telugu"
+  },
+  {
+   "subject": "Piet Mondrian",
+   "object": "Dutch"
+  },
+  {
+   "subject": "Patriarch Bartholomew of Constantinople",
+   "object": "Turkish"
+  },
+  {
+   "subject": "Tulasi Munda",
+   "object": "Odia"
+  },
+  {
+   "subject": "Sheikh Mujibur Rahman",
+   "object": "Bengali"
+  },
+  {
+   "subject": "Apasiri Nitibhon",
+   "object": "Thai"
+  },
+  {
+   "subject": "Walter J. Gehring",
+   "object": "Swiss German"
+  },
+  {
+   "subject": "Swedes",
+   "object": "Swedish"
+  },
+  {
+   "subject": "Sidharth",
+   "object": "Punjabi"
+  },
+  {
+   "subject": "Paweł Adamowicz",
+   "object": "Polish"
+  },
+  {
+   "subject": "Omar Gaber",
+   "object": "Egyptian Arabic"
+  },
+  {
+   "subject": "Petr Jiráček",
+   "object": "Czech"
+  },
+  {
+   "subject": "Larisa Shepitko",
+   "object": "Ukrainian"
+  },
+  {
+   "subject": "Tony Kanaan",
+   "object": "Brazilian Portuguese"
+  },
+  {
+   "subject": "Ariel Sharon",
+   "object": "Hebrew"
+  },
+  {
+   "subject": "Wilfred Ndidi",
+   "object": "Igbo"
+  },
+  {
+   "subject": "Zhalla Rasul",
+   "object": "Kurdish"
+  },
+  {
+   "subject": "Frederik, Crown Prince of Denmark",
+   "object": "Danish"
+  },
+  {
+   "subject": "Karunanidhi",
+   "object": "Tamil"
+  },
+  {
+   "subject": "Shanti Swaroop Bhatnagar",
+   "object": "Hindi"
+  },
+  {
+   "subject": "Rolf Løvland",
+   "object": "Norwegian"
+  },
+  {
+   "subject": "Ken Roberts",
+   "object": "Welsh"
+  },
+  {
+   "subject": "Tijani Babangida",
+   "object": "Hausa"
+  },
+  {
+   "subject": "Gion Antoni Bühler",
+   "object": "Romansh"
+  },
+  {
+   "subject": "Mohsen Fakhrizadeh",
+   "object": "Persian"
+  },
+  {
+   "subject": "Stig Rästa",
+   "object": "Estonian"
+  },
+  {
+   "subject": "Paul Erdős",
+   "object": "Hungarian"
+  },
+  {
+   "subject": "Eduard Abazi",
+   "object": "Albanian"
+  },
+  {
+   "subject": "Kimi Räikkönen",
+   "object": "Finnish"
+  },
+  {
+   "subject": "Muhammad Alim",
+   "object": "Indonesian"
+  },
+  {
+   "subject": "Frederic Baraga",
+   "object": "Slovene"
+  },
+  {
+   "subject": "Arpád Račko",
+   "object": "Slovak"
+  },
+  {
+   "subject": "Ilter Tashkin",
+   "object": "Azerbaijani"
+  },
+  {
+   "subject": "Vilen Galstyan",
+   "object": "Armenian"
+  },
+  {
+   "subject": "Maryja Mahdaliena Radzivil",
+   "object": "Belarusian"
+  },
+  {
+   "subject": "Antonia Clara Iacobescu",
+   "object": "Romanian"
+  },
+  {
+   "subject": "Hassan Tampuli",
+   "object": "Dagbani"
+  },
+  {
+   "subject": "Prem Nazir",
+   "object": "Malayalam"
+  },
+  {
+   "subject": "Vicenç Pagès i Jordà",
+   "object": "Catalan"
+  },
+  {
+   "subject": "Mtskheta",
+   "object": "Georgian"
+  },
+  {
+   "subject": "Đorđe Balašević",
+   "object": "Serbian"
+  },
+  {
+   "subject": "Azis",
+   "object": "Bulgarian"
+  },
+  {
+   "subject": "Shahbaz Bhatti",
+   "object": "Urdu"
+  },
+  {
+   "subject": "Olusoji Fasuba",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Dayo Okeniyi",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Bella Rosenfeld",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Kehinde Fatai",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Seyi Olofinjana",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Yehuda Pen",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Sholem Asch",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Deborah Feldman",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "I. L. Peretz",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Angélique Kidjo",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Obafemi Awolowo",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Shola Ameobi",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Sholom Dovber Schneersohn",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Louis Henkin",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Kunle Odunlami",
+   "object": "Yoruba"
+  },
+  {
+   "subject": "Siba Prasad Thakur",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Sunita Bhuyan",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Suprabha Devi",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Anurag Saikia",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Manas Robin",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Indira P P Bora",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Dipak Sarma",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Kamal Narayan Choudhury",
+   "object": "Assamese"
+  },
+  {
+   "subject": "Pandurang Mahadev Bapat",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Vishnu Sakharam Khandekar",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Kedar Joshi",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Murlikant Petkar",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Bhaskar Ramachandra Bhagwat",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Vinayak Damodar Savarkar",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Jyoti Subhash",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Aditi Pant",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Taylor Lautner",
+   "object": "American English"
+  },
+  {
+   "subject": "Kristen Bell",
+   "object": "American English"
+  },
+  {
+   "subject": "Lucille Ball",
+   "object": "American English"
+  },
+  {
+   "subject": "John F. Kennedy",
+   "object": "American English"
+  },
+  {
+   "subject": "Theodore Roosevelt",
+   "object": "American English"
+  },
+  {
+   "subject": "Eleanor Roosevelt",
+   "object": "American English"
+  },
+  {
+   "subject": "Joker",
+   "object": "American English"
+  },
+  {
+   "subject": "Jim Parsons",
+   "object": "American English"
+  },
+  {
+   "subject": "Rashidi Kawawa",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Edward Lowassa",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Alphonce Simbu",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Asha-Rose Migiro",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Filbert Bayi",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Juma Ikangaa",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Laurean Rugambwa",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Abeid Karume",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Rupert Grint",
+   "object": "British English"
+  },
+  {
+   "subject": "Edward VIII",
+   "object": "British English"
+  },
+  {
+   "subject": "Charles Dickens",
+   "object": "British English"
+  },
+  {
+   "subject": "Elizabeth II",
+   "object": "British English"
+  },
+  {
+   "subject": "Benedict Cumberbatch",
+   "object": "British English"
+  },
+  {
+   "subject": "Zayn Malik",
+   "object": "British English"
+  },
+  {
+   "subject": "Diana, Princess of Wales",
+   "object": "British English"
+  },
+  {
+   "subject": "Theresa May",
+   "object": "British English"
+  },
+  {
+   "subject": "Jovan Putnik",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Sarı Süleyman Pasha",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Nikola Vučić",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Nenad Bićanić'",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Petar Veček",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Vlado Kalember",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Besim Spahić",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Goga Filipović",
+   "object": "Serbo-Croatian"
+  },
+  {
+   "subject": "Chloé Zhao",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Peng Dehuai",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Shen Kuo",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Wang Chong",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Ren Zhengfei",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Wang Shu",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Su Shi",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Li Yu",
+   "object": "Chinese"
+  },
+  {
+   "subject": "Aleksandr Solzhenitsyn",
+   "object": "Russian"
+  },
+  {
+   "subject": "Mikhail Lermontov",
+   "object": "Russian"
+  },
+  {
+   "subject": "Maria Sharapova",
+   "object": "Russian"
+  },
+  {
+   "subject": "Vladimir Lenin",
+   "object": "Russian"
+  },
+  {
+   "subject": "Pyotr Ilyich Tchaikovsky",
+   "object": "Russian"
+  },
+  {
+   "subject": "Vladimir Mayakovsky",
+   "object": "Russian"
+  },
+  {
+   "subject": "Mikhail Bakunin",
+   "object": "Russian"
+  },
+  {
+   "subject": "Anna Netrebko",
+   "object": "Russian"
+  }
+ ]
+}

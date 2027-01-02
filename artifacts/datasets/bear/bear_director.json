@@ -1,0 +1,614 @@
+{
+ "name": "Film → director",
+ "prompt_templates": [
+  "{} was directed by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Film",
+  "range_name": "director",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Katzelmacher",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Massacre Time",
+   "object": "Lucio Fulci"
+  },
+  {
+   "subject": "Silver Saddle",
+   "object": "Lucio Fulci"
+  },
+  {
+   "subject": "La Chinoise",
+   "object": "Jean-Luc Godard"
+  },
+  {
+   "subject": "4 Little Girls",
+   "object": "Spike Lee"
+  },
+  {
+   "subject": "Little Caesar",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "Isn't Life Wonderful",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "L'ombrellone",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "Operazione San Gennaro",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "Mother Küsters' Trip to Heaven",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Pope Francis: A Man of His Word",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "The Thieving Hand",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "Young Mr. Lincoln",
+   "object": "John Ford"
+  },
+  {
+   "subject": "3 Godfathers",
+   "object": "John Ford"
+  },
+  {
+   "subject": "The Lost Patrol",
+   "object": "John Ford"
+  },
+  {
+   "subject": "Proud Flesh",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "Santa Fe Trail",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "Guest Wife",
+   "object": "Sam Wood"
+  },
+  {
+   "subject": "A Bear of a Story",
+   "object": "Tom Mix"
+  },
+  {
+   "subject": "The Crimson Pirate",
+   "object": "Robert Siodmak"
+  },
+  {
+   "subject": "Bloody Moon",
+   "object": "Jesús Franco"
+  },
+  {
+   "subject": "The Blindness of Divorce",
+   "object": "Frank Lloyd"
+  },
+  {
+   "subject": "Magnificent Doll",
+   "object": "Frank Borzage"
+  },
+  {
+   "subject": "Shipmates Forever",
+   "object": "Frank Borzage"
+  },
+  {
+   "subject": "The Poor Boob",
+   "object": "Donald Crisp"
+  },
+  {
+   "subject": "Lyckan kommer",
+   "object": "Hasse Ekman"
+  },
+  {
+   "subject": "The Big Shave",
+   "object": "Martin Scorsese"
+  },
+  {
+   "subject": "Knights of the Round Table",
+   "object": "Richard Thorpe"
+  },
+  {
+   "subject": "Annabelle Butterfly Dance",
+   "object": "William Kennedy Dickson"
+  },
+  {
+   "subject": "Newark Athlete",
+   "object": "William Kennedy Dickson"
+  },
+  {
+   "subject": "The Story of Louis Pasteur",
+   "object": "William Dieterle"
+  },
+  {
+   "subject": "Duncan Smoking",
+   "object": "William Kennedy Dickson"
+  },
+  {
+   "subject": "Warriors of the Year 2072",
+   "object": "Lucio Fulci"
+  },
+  {
+   "subject": "The Wind That Shakes the Barley",
+   "object": "Ken Loach"
+  },
+  {
+   "subject": "Ae Fond Kiss...",
+   "object": "Ken Loach"
+  },
+  {
+   "subject": "My Name Is Joe",
+   "object": "Ken Loach"
+  },
+  {
+   "subject": "I don’t know",
+   "object": "Krzysztof Kieślowski"
+  },
+  {
+   "subject": "Fatty and the Broadway Stars",
+   "object": "Roscoe Arbuckle"
+  },
+  {
+   "subject": "Help Wanted-Male",
+   "object": "Henry King"
+  },
+  {
+   "subject": "The Last Safari",
+   "object": "Henry Hathaway"
+  },
+  {
+   "subject": "Twelve O'Clock High",
+   "object": "Henry King"
+  },
+  {
+   "subject": "Gentleman Jim",
+   "object": "Raoul Walsh"
+  },
+  {
+   "subject": "Julietta",
+   "object": "Marc Allégret"
+  },
+  {
+   "subject": "All the Boys Are Called Patrick",
+   "object": "Jean-Luc Godard"
+  },
+  {
+   "subject": "The Men Around Lucy",
+   "object": "Alexander Korda"
+  },
+  {
+   "subject": "Back to Bataan",
+   "object": "Edward Dmytryk"
+  },
+  {
+   "subject": "Speriamo che sia femmina",
+   "object": "Mario Monicelli"
+  },
+  {
+   "subject": "Crane",
+   "object": "Kon Ichikawa"
+  },
+  {
+   "subject": "The Fabelmans",
+   "object": "Steven Spielberg"
+  },
+  {
+   "subject": "The Devil's Eye",
+   "object": "Ingmar Bergman"
+  },
+  {
+   "subject": "The Rink",
+   "object": "Charlie Chaplin"
+  },
+  {
+   "subject": "The Green Ray",
+   "object": "Éric Rohmer"
+  },
+  {
+   "subject": "It Conquered the World",
+   "object": "Roger Corman"
+  },
+  {
+   "subject": "Mamá cumple cien años",
+   "object": "Carlos Saura"
+  },
+  {
+   "subject": "King-Size Canary",
+   "object": "Tex Avery"
+  },
+  {
+   "subject": "His Lordship's Last Will",
+   "object": "Victor Sjöström"
+  },
+  {
+   "subject": "Katchem Kate",
+   "object": "Mack Sennett"
+  },
+  {
+   "subject": "Duck Dodgers in the 24½th Century",
+   "object": "Chuck Jones"
+  },
+  {
+   "subject": "Laplace's Witch",
+   "object": "Takashi Miike"
+  },
+  {
+   "subject": "We Faw Down",
+   "object": "Leo McCarey"
+  },
+  {
+   "subject": "Rich, Young and Pretty",
+   "object": "Norman Taurog"
+  },
+  {
+   "subject": "A Woman's Sorrows",
+   "object": "Mikio Naruse"
+  },
+  {
+   "subject": "Indianapolis Speedway",
+   "object": "Lloyd Bacon"
+  },
+  {
+   "subject": "Heartbreak Ridge",
+   "object": "Clint Eastwood"
+  },
+  {
+   "subject": "Battle in Outer Space",
+   "object": "Ishirō Honda"
+  },
+  {
+   "subject": "Ai margini della metropoli",
+   "object": "Carlo Lizzani"
+  },
+  {
+   "subject": "Fast Workers",
+   "object": "Tod Browning"
+  },
+  {
+   "subject": "Crooklyn",
+   "object": "Spike Lee"
+  },
+  {
+   "subject": "They All Come Out",
+   "object": "Jacques Tourneur"
+  },
+  {
+   "subject": "The Two Marshals",
+   "object": "Sergio Corbucci"
+  },
+  {
+   "subject": "The Record of a Tenement Gentleman",
+   "object": "Yasujirō Ozu"
+  },
+  {
+   "subject": "The Merry Jail",
+   "object": "Ernst Lubitsch"
+  },
+  {
+   "subject": "Le Voyou",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "Chance or Coincidence",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "Dr. Popaul",
+   "object": "Claude Chabrol"
+  },
+  {
+   "subject": "Café Society",
+   "object": "Woody Allen"
+  },
+  {
+   "subject": "Nervy Nat Kisses the Bride",
+   "object": "Edwin Stanton Porter"
+  },
+  {
+   "subject": "The Wiz",
+   "object": "Sidney Lumet"
+  },
+  {
+   "subject": "Encounters at the End of the World",
+   "object": "Werner Herzog"
+  },
+  {
+   "subject": "Two Guys Naked in a Hot Tub",
+   "object": "Trey Parker"
+  },
+  {
+   "subject": "The Sunday Woman",
+   "object": "Luigi Comencini"
+  },
+  {
+   "subject": "What Do Men Want?",
+   "object": "Lois Weber"
+  },
+  {
+   "subject": "Lovers of Paris",
+   "object": "Julien Duvivier"
+  },
+  {
+   "subject": "L'auberge ensorcelée",
+   "object": "Georges Méliès"
+  },
+  {
+   "subject": "Fools for Scandal",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "The FBI Story",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "Thirty Seconds Over Tokyo",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "Million Dollar Mermaid",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "Two Seconds",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "They Won't Forget",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "Broadway Babies",
+   "object": "Mervyn LeRoy"
+  },
+  {
+   "subject": "A Calamitous Elopement",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Il vedovo",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "The Priest's Wife",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "Anima persa",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "Balked at the Altar",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Good King Dagobert",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "The Tiger and the Pussycat",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "The Lonely Villa",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Those Awful Hats",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Vacanze col gangster",
+   "object": "Dino Risi"
+  },
+  {
+   "subject": "Edgar Allan Poe",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "An Unseen Enemy",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Red Man and the Child",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Veronika Voss",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "The Stationmaster's Wife",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Satan's Brew",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "In a Year of 13 Moons",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "BRD Trilogy",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Beware of a Holy Whore",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Hammett",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "The American Friend",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "A Trick of Light",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "Don't Come Knocking",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "Until the End of the World",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "Room 666",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "Faraway, So Close!",
+   "object": "Wim Wenders"
+  },
+  {
+   "subject": "The Clean Heart",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "The World for Sale",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "A Gipsy Cavalier",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "Let Not Man Put Asunder",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "Kidnapped in New York",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "The Way of the Cross",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "The Last of the Saxons",
+   "object": "J. Stuart Blackton"
+  },
+  {
+   "subject": "Submarine Command",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Men in Exile",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "7 Women",
+   "object": "John Ford"
+  },
+  {
+   "subject": "Night Has a Thousand Eyes",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Alias Nick Beal",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Fort Apache",
+   "object": "John Ford"
+  },
+  {
+   "subject": "Wake Island",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "The Battle of Midway",
+   "object": "John Ford"
+  },
+  {
+   "subject": "The Long Voyage Home",
+   "object": "John Ford"
+  },
+  {
+   "subject": "You Came Along",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Mogambo",
+   "object": "John Ford"
+  },
+  {
+   "subject": "The Sea Chase",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Two Years Before the Mast",
+   "object": "John Farrow"
+  },
+  {
+   "subject": "Street Scene",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "Dusk to Dawn",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "His Hour",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "The Sky Pilot",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "The Fountainhead",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "Wild Oranges",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "The Jack-Knife Man",
+   "object": "King Vidor"
+  },
+  {
+   "subject": "Life with Father",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "The Best Things in Life Are Free",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "The Comancheros",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "Passage to Marseille",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "Mystery of the Wax Museum",
+   "object": "Michael Curtiz"
+  },
+  {
+   "subject": "Black Fury",
+   "object": "Michael Curtiz"
+  }
+ ]
+}

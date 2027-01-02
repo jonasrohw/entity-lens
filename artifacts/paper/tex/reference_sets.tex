@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{median $\log_{10}$ rank of $m_e$} & \multicolumn{2}{c}{median rank of ``French''} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+reference set & CEL & NEL & CEL & NEL \\
+\midrule
+8 non-French & 1.61 & 1.80 & 40 & 61.5 \\
+8 from other relations & 1.92 & 1.77 & 83.5 & 58 \\
+4 French, 4 non-French & 1.98 & 1.81 & 94.5 & 64 \\
+8 French & 2.76 & 1.69 & 573 & 48 \\
+\bottomrule
+\end{tabular}
+\caption{The reference set's effect on the two lenses, on \textsc{person\_native\_language}. Left: median $\log_{10}$ rank of the model's own answer $m_e$. Right: median zero-based rank of the token ``French''.}
+\label{tab:refsets}
+\end{table}

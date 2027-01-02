@@ -1,0 +1,291 @@
+[
+ {
+  "dataset": "bear",
+  "model": "gemma2_9b",
+  "hf_id": "google/gemma-2-9b",
+  "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 3.62396240234375e-05,
+   "finite_difference_relative_error": 0.00037156007601879537
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "gptj",
+  "hf_id": "EleutherAI/gpt-j-6b",
+  "revision": "47e169305d2e8376be1d31e765533382721b2cc1",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 4.1961669921875e-05,
+   "finite_difference_relative_error": 7.666194869671017e-05
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "mistral7b",
+  "hf_id": "mistralai/Mistral-7B-v0.3",
+  "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 2.682209014892578e-07,
+   "finite_difference_relative_error": 0.0010019413894042373
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "olmo3_7b",
+  "hf_id": "allenai/Olmo-3-1025-7B",
+  "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 1.8477439880371094e-06,
+   "finite_difference_relative_error": 0.00038356301956810057
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "pythia6_9b",
+  "hf_id": "EleutherAI/pythia-6.9b",
+  "revision": "c0e3eee36dc47af0c49f361c74cfe459c09f7f23",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 8,
+  "prompt_batch_size": 1,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.00031566619873046875,
+   "finite_difference_relative_error": 0.0035000634379684925
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_0_6b_base",
+  "hf_id": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.0001068115234375,
+   "finite_difference_relative_error": 0.0001275234972126782
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_14b_base",
+  "hf_id": "Qwen/Qwen3-14B-Base",
+  "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 7.62939453125e-06,
+   "batched_scalar_max_abs_error": 0.00048828125,
+   "finite_difference_relative_error": 0.00011852651368826628
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_1_7b_base",
+  "hf_id": "Qwen/Qwen3-1.7B-Base",
+  "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.0006103515625,
+   "finite_difference_relative_error": 0.00015483018069062382
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_32b",
+  "hf_id": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 2,
+  "jvp_batch_size": 8,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 5.7220458984375e-06,
+   "batched_scalar_max_abs_error": 0.00201416015625,
+   "finite_difference_relative_error": 0.00017406635743100196
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_4b_base",
+  "hf_id": "Qwen/Qwen3-4B-Base",
+  "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 7.62939453125e-06,
+   "batched_scalar_max_abs_error": 8.392333984375e-05,
+   "finite_difference_relative_error": 8.151934162015095e-05
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_8_27b",
+  "hf_id": "Qwen/Qwen3.8-27B",
+  "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 2,
+  "jvp_batch_size": 8,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 5.245208740234375e-05,
+   "finite_difference_relative_error": 0.0003776135854423046
+  }
+ },
+ {
+  "dataset": "bear",
+  "model": "qwen3_8b_base",
+  "hf_id": "Qwen/Qwen3-8B-Base",
+  "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 16,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.000579833984375,
+   "finite_difference_relative_error": 9.469455835642293e-05
+  }
+ },
+ {
+  "dataset": "lre",
+  "model": "qwen3_0_6b_base",
+  "hf_id": "Qwen/Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 32,
+  "prompt_batch_size": 16,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.0001373291015625,
+   "finite_difference_relative_error": 0.0001275234972126782
+  }
+ },
+ {
+  "dataset": "lre",
+  "model": "qwen3_14b_base",
+  "hf_id": "Qwen/Qwen3-14B-Base",
+  "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 32,
+  "prompt_batch_size": 16,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 7.62939453125e-06,
+   "batched_scalar_max_abs_error": 0.002685546875,
+   "finite_difference_relative_error": 0.00011852651368826628
+  }
+ },
+ {
+  "dataset": "lre",
+  "model": "qwen3_1_7b_base",
+  "hf_id": "Qwen/Qwen3-1.7B-Base",
+  "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 32,
+  "prompt_batch_size": 16,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 0.0,
+   "batched_scalar_max_abs_error": 0.00054931640625,
+   "finite_difference_relative_error": 0.00015483018069062382
+  }
+ },
+ {
+  "dataset": "lre",
+  "model": "qwen3_32b",
+  "hf_id": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 2,
+  "jvp_batch_size": 8,
+  "prompt_batch_size": 8,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 5.7220458984375e-06,
+   "batched_scalar_max_abs_error": 0.00201416015625,
+   "finite_difference_relative_error": 0.00017406635743100196
+  }
+ },
+ {
+  "dataset": "lre",
+  "model": "qwen3_4b_base",
+  "hf_id": "Qwen/Qwen3-4B-Base",
+  "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "device": "NVIDIA H100",
+  "gpus_per_worker": 1,
+  "jvp_batch_size": 32,
+  "prompt_batch_size": 16,
+  "torch": "2.14.0+cu130",
+  "transformers": "5.17.0",
+  "max_checks": {
+   "logits_max_abs_error": 7.62939453125e-06,
+   "batched_scalar_max_abs_error": 9.1552734375e-05,
+   "finite_difference_relative_error": 8.151934162015095e-05
+  }
+ }
+]

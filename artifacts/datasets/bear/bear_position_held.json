@@ -1,0 +1,614 @@
+{
+ "name": "Person → position held",
+ "prompt_templates": [
+  "{} has the position of"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "position held",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Ladislaus II Garai",
+   "object": "Palatine of Hungary"
+  },
+  {
+   "subject": "Chan Wing-wah",
+   "object": "justice of the peace"
+  },
+  {
+   "subject": "Agrippina the Younger",
+   "object": "Roman emperor"
+  },
+  {
+   "subject": "Paulo de Morais",
+   "object": "deputy mayor"
+  },
+  {
+   "subject": "Dido",
+   "object": "queen regnant"
+  },
+  {
+   "subject": "Imagawa Yoshimoto",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Aoyama Yoshinari",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Giuseppe Parini",
+   "object": "abbot"
+  },
+  {
+   "subject": "Theodoros Batatzes",
+   "object": "despot"
+  },
+  {
+   "subject": "Abû Yahyâ Zakarîyâ' al-Lihyânî",
+   "object": "emir"
+  },
+  {
+   "subject": "Ptolemy II Philadelphus",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Daniel Matouš",
+   "object": "parson"
+  },
+  {
+   "subject": "Johann August Ernesti",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Jon Lauritz Qvisling",
+   "object": "provost"
+  },
+  {
+   "subject": "Arnold Sommerfeld",
+   "object": "Geheimrat"
+  },
+  {
+   "subject": "Soraya Post",
+   "object": "member of the European Parliament"
+  },
+  {
+   "subject": "Wilhelm Fischel",
+   "object": "docent"
+  },
+  {
+   "subject": "David Padilla",
+   "object": "president of Bolivia"
+  },
+  {
+   "subject": "Josep de Vilamala",
+   "object": "President of the Generalitat of Catalonia"
+  },
+  {
+   "subject": "Santiago Cantera",
+   "object": "prior"
+  },
+  {
+   "subject": "Iuwelot",
+   "object": "High Priests of Amun"
+  },
+  {
+   "subject": "Ptahmose",
+   "object": "High Priests of Amun"
+  },
+  {
+   "subject": "Smendes II",
+   "object": "High Priests of Amun"
+  },
+  {
+   "subject": "Joshua ben Gamla",
+   "object": "High Priest of Israel"
+  },
+  {
+   "subject": "Antigonus I Monophthalmus",
+   "object": "strategos"
+  },
+  {
+   "subject": "Elizabeth Monroe",
+   "object": "First Lady of the United States"
+  },
+  {
+   "subject": "Andrew Hatcher",
+   "object": "White House Press Secretary"
+  },
+  {
+   "subject": "John Yate Robinson",
+   "object": "military officer"
+  },
+  {
+   "subject": "René Goscinny",
+   "object": "editor-in-chief"
+  },
+  {
+   "subject": "Ariobarzanes of Phrygia",
+   "object": "satrap"
+  },
+  {
+   "subject": "Castulus",
+   "object": "civil servant"
+  },
+  {
+   "subject": "Luis von Ahn",
+   "object": "chief executive officer"
+  },
+  {
+   "subject": "Saru Taqi",
+   "object": "Grand Vizier"
+  },
+  {
+   "subject": "Ralph Bunche",
+   "object": "chairperson"
+  },
+  {
+   "subject": "Szaniszló Thurzó",
+   "object": "Palatine of Hungary"
+  },
+  {
+   "subject": "Honoré Flaugergues",
+   "object": "justice of the peace"
+  },
+  {
+   "subject": "Gennobaud",
+   "object": "Roman consul"
+  },
+  {
+   "subject": "Vaballathus",
+   "object": "Roman emperor"
+  },
+  {
+   "subject": "Septimius",
+   "object": "Roman emperor"
+  },
+  {
+   "subject": "Decimus Laelius",
+   "object": "tribune of the plebs"
+  },
+  {
+   "subject": "Galla Gaulo",
+   "object": "Doge of Venice"
+  },
+  {
+   "subject": "Barbara Krafftówna",
+   "object": "council member"
+  },
+  {
+   "subject": "Nguyen Cao Ky",
+   "object": "vice president"
+  },
+  {
+   "subject": "Hryhoriy Hrynko",
+   "object": "finance minister"
+  },
+  {
+   "subject": "Amrak",
+   "object": "Khagan"
+  },
+  {
+   "subject": "Patrizia Busignani",
+   "object": "Captain Regent of San Marino"
+  },
+  {
+   "subject": "Flaochad",
+   "object": "Mayor of the Palace"
+  },
+  {
+   "subject": "Abdul Haris Nasution",
+   "object": "defence minister"
+  },
+  {
+   "subject": "Emanuel Joseph Malabaila Canal",
+   "object": "chamberlain"
+  },
+  {
+   "subject": "Şahin Giray",
+   "object": "Khan"
+  },
+  {
+   "subject": "Humbert V de Beaujeu",
+   "object": "Constable of France"
+  },
+  {
+   "subject": "Ola Lund Renolen",
+   "object": "deputy mayor"
+  },
+  {
+   "subject": "Issam Fares",
+   "object": "deputy prime minister"
+  },
+  {
+   "subject": "Sharon Mark",
+   "object": "deputy mayor"
+  },
+  {
+   "subject": "Maria, Queen of Sicily",
+   "object": "queen regnant"
+  },
+  {
+   "subject": "Mary of Teck",
+   "object": "queen consort"
+  },
+  {
+   "subject": "Artemisia I of Caria",
+   "object": "queen regnant"
+  },
+  {
+   "subject": "Moquihuix",
+   "object": "tlatoani"
+  },
+  {
+   "subject": "Gerhard Stanke",
+   "object": "vicar general"
+  },
+  {
+   "subject": "Gebre Krestos",
+   "object": "Emperor of Ethiopia"
+  },
+  {
+   "subject": "Vincent Bugliosi",
+   "object": "prosecutor"
+  },
+  {
+   "subject": "Alypius of Byzantium",
+   "object": "Ecumenical Patriarch of Constantinople"
+  },
+  {
+   "subject": "Ismail I",
+   "object": "Shah"
+  },
+  {
+   "subject": "Hugo Grotius",
+   "object": "ambassador"
+  },
+  {
+   "subject": "Giulio Cesare Vanini",
+   "object": "chaplain"
+  },
+  {
+   "subject": "Spake Torleiv",
+   "object": "tribal chief"
+  },
+  {
+   "subject": "Salutius",
+   "object": "Praetorian prefect"
+  },
+  {
+   "subject": "John McElroy",
+   "object": "pastor"
+  },
+  {
+   "subject": "Francisco de Rioja",
+   "object": "canon"
+  },
+  {
+   "subject": "Marcus Livius Drusus Claudianus",
+   "object": "praetor"
+  },
+  {
+   "subject": "Carlos Kleiber",
+   "object": "kapellmeister"
+  },
+  {
+   "subject": "Charles Innes-Ker, 11th Duke of Roxburghe",
+   "object": "heir apparent"
+  },
+  {
+   "subject": "Shneur Zalman of Liadi",
+   "object": "Rebbe"
+  },
+  {
+   "subject": "John Henry Newman",
+   "object": "cardinal"
+  },
+  {
+   "subject": "Peter Mogila",
+   "object": "metropolitan"
+  },
+  {
+   "subject": "Charles II, Duke of Parma",
+   "object": "monarch of Italy"
+  },
+  {
+   "subject": "Hyginus",
+   "object": "pope"
+  },
+  {
+   "subject": "Wim Robberecht",
+   "object": "commanding officer"
+  },
+  {
+   "subject": "Flavius Liberalis",
+   "object": "quaestor"
+  },
+  {
+   "subject": "Fujiwara no Yoritada",
+   "object": "Daijō-daijin"
+  },
+  {
+   "subject": "Onesiphorus",
+   "object": "Apostle"
+  },
+  {
+   "subject": "Adolphe Mathieu",
+   "object": "curator"
+  },
+  {
+   "subject": "Dom Justo Takayama",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Hōjō Ujimasa",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Takeda Katsuyori",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Sanada Masayuki",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Tokugawa Nariaki",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Oda Nobutaka",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Uesugi Harunori",
+   "object": "daimyo"
+  },
+  {
+   "subject": "Ōkubo Tadamasu",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Matsudaira Takechika",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Matsudaira Nobuakira",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Ogasawara Nagakuni",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Inoue Masaharu",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Inaba Masakuni",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Abe Masakiyo",
+   "object": "Rōjū"
+  },
+  {
+   "subject": "Johannes Trithemius",
+   "object": "abbot"
+  },
+  {
+   "subject": "Adomnán",
+   "object": "abbot"
+  },
+  {
+   "subject": "Gregor Mendel",
+   "object": "abbot"
+  },
+  {
+   "subject": "Symeon the New Theologian",
+   "object": "abbot"
+  },
+  {
+   "subject": "Benedict Biscop",
+   "object": "abbot"
+  },
+  {
+   "subject": "Hermann of Reichenau",
+   "object": "abbot"
+  },
+  {
+   "subject": "Jean-Antoine Nollet",
+   "object": "abbot"
+  },
+  {
+   "subject": "Andrea II Muzaka",
+   "object": "despot"
+  },
+  {
+   "subject": "Belaur",
+   "object": "despot"
+  },
+  {
+   "subject": "Vuk Grgurević",
+   "object": "despot"
+  },
+  {
+   "subject": "Ivanko",
+   "object": "despot"
+  },
+  {
+   "subject": "Gjin Bua Shpata",
+   "object": "despot"
+  },
+  {
+   "subject": "Leo Sgouros",
+   "object": "despot"
+  },
+  {
+   "subject": "Jovan Oliver",
+   "object": "despot"
+  },
+  {
+   "subject": "Vushmgir",
+   "object": "emir"
+  },
+  {
+   "subject": "Khumarawayh ibn Ahmad ibn Tulun",
+   "object": "emir"
+  },
+  {
+   "subject": "Isnilon Hapilon",
+   "object": "emir"
+  },
+  {
+   "subject": "Abu al-Misk Kafur",
+   "object": "emir"
+  },
+  {
+   "subject": "Umar al-Aqta",
+   "object": "emir"
+  },
+  {
+   "subject": "Saud bin Abdulaziz",
+   "object": "emir"
+  },
+  {
+   "subject": "Abdallah ibn Buluggin",
+   "object": "emir"
+  },
+  {
+   "subject": "Djoser",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Ptolemy III Euergetes",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Amenemhat I",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Alexandros IV of Macedon",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Ptolemy I Soter",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Menes",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Narmer",
+   "object": "pharaoh"
+  },
+  {
+   "subject": "Joseph-David Déziel",
+   "object": "parson"
+  },
+  {
+   "subject": "Claudius Genevey",
+   "object": "parson"
+  },
+  {
+   "subject": "Bob Helekia Ogola",
+   "object": "parson"
+  },
+  {
+   "subject": "Pierre-François Châtelet",
+   "object": "parson"
+  },
+  {
+   "subject": "Semen Denysov",
+   "object": "parson"
+  },
+  {
+   "subject": "Václav Hurt",
+   "object": "parson"
+  },
+  {
+   "subject": "Jean-Jacques Olier",
+   "object": "parson"
+  },
+  {
+   "subject": "Michael Altenburg",
+   "object": "head teacher"
+  },
+  {
+   "subject": "John Marsden",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Maria Montessori",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Maria Louisa Catherine Cecilia Cosway",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Sorley MacLean",
+   "object": "head teacher"
+  },
+  {
+   "subject": "A. S. Neill",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Sophie Bryant",
+   "object": "head teacher"
+  },
+  {
+   "subject": "Stanislaus Wülberz",
+   "object": "provost"
+  },
+  {
+   "subject": "Otto van Cappenberg",
+   "object": "provost"
+  },
+  {
+   "subject": "Guillaume Van den Calstre",
+   "object": "provost"
+  },
+  {
+   "subject": "Józef Stefan Turczynowicz",
+   "object": "provost"
+  },
+  {
+   "subject": "Benedictus van Haeften",
+   "object": "provost"
+  },
+  {
+   "subject": "Prepositus Brixiensis",
+   "object": "provost"
+  },
+  {
+   "subject": "Christoph von Freyberg und Eisenberg",
+   "object": "provost"
+  },
+  {
+   "subject": "August Weismann",
+   "object": "Geheimrat"
+  },
+  {
+   "subject": "Heinrich Bruns",
+   "object": "Geheimrat"
+  },
+  {
+   "subject": "Raimondo Montecuccoli",
+   "object": "Geheimrat"
+  },
+  {
+   "subject": "Alexander von Humboldt",
+   "object": "Geheimrat"
+  },
+  {
+   "subject": "Theodor Wiegand",
+   "object": "Geheimrat"
+  }
+ ]
+}

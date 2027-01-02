@@ -1,112 +1,87 @@
 from __future__ import annotations
 
-import csv
 import json
 from pathlib import Path
 
 import pytest
 from transformers import PreTrainedTokenizerFast
 
-from conftest import configure
-from entity_lens import data, figures, latex, modeling, paper_values, report
-from entity_lens.config import ModelsConfig, Project
+from entity_lens import figures, latex, modeling, paper_values, report
+from entity_lens.config import Project
 from entity_lens.records import Readout
+from entity_lens.report import PaperResults
 from entity_lens.statistics import Correlation
 
 
-@pytest.fixture
-def reporting(evaluated: Project, tokenizer: PreTrainedTokenizerFast, monkeypatch: pytest.MonkeyPatch) -> Project:
-    models = evaluated.models
-    evaluated.__dict__["models"] = ModelsConfig(models=(models.get("olmo3_7b"), models.get("qwen3_8b_base")))
-    monkeypatch.setattr(modeling, "load_tokenizer", lambda *args, **kwargs: tokenizer)
-    configure(
-        evaluated,
-        "collapse",
-        filtered_relations=("country_capital_city",),
-        weak_token_relation="country_capital_city",
-        weak_token="Paris",
-    )
-    configure(evaluated, "competition", examples=(("country_capital_city", "France"),))
-    configure(evaluated, "anchored", splits=5, train_relations=5)
-    configure(evaluated, "bootstrap", resamples=50)
-    return evaluated
+@pytest.fixture(scope="module")
+def results(complete: Project, tokenizer: PreTrainedTokenizerFast) -> PaperResults:
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(modeling, "load_tokenizer", lambda *args, **kwargs: tokenizer)
+        return report.build(complete)
 
 
-def write_corpus(project: Project) -> None:
-    path = project.artifacts / "corpus" / "facts.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["relation", "subject", "object", "subject_count", "object_count", "cooccurrence"])
-        for relation in data.entity_relations(project.data / "relations", project.protocol.dataset):
-            for index, sample in enumerate(dict.fromkeys(relation.samples)):
-                writer.writerow([relation.key, sample.subject, sample.object, 10 + index, 5 * index, index])
+def test_report_covers_every_analysis(results: PaperResults) -> None:
+    assert list(results.models) == ["olmo3_7b", "qwen3_8b_base"]
+    assert set(results.benchmarks) == {"olmo3_7b", "qwen3_8b_base", "qwen3_0_6b_base"}
+    assert results.dataset_relations == 10
+    assert results.entity_relations == 9
+    assert sum(results.controls.domain_counts.values()) == len(results.relations)
+    assert set(results.layer_sweep) == {1, 2, 3}
+    assert results.layer_sweep[2][Readout.NEL] == results.models["olmo3_7b"].correlations[Readout.NEL]
+    assert results.swap.domains["countries"].comparison.subjects == 3
+    assert results.swap.api_cost_usd == pytest.approx((8 * 0.75 + 2 * 0.075 + 7 * 3.75) / 1e6)
 
 
-def test_build_report(reporting: Project) -> None:
-    write_corpus(reporting)
-    results = report.build(reporting)
-    assert [m.model for m in results.models] == ["olmo3_7b", "qwen3_8b_base"]
-    primary = results.models[0]
-    assert primary.scored_rows == sum(s.n_rows for s in primary.relations)
-    assert set(primary.correlations) == set(Readout)
-    assert results.controls.domain_counts == {"country": 4, "name": 1, "person": 4}
-    assert results.n_dataset_relations == 10
-    assert results.n_entity_relations == 9
-    assert results.corpus is not None
-    assert results.corpus_unobserved_rows is not None
-    assert results.corpus_unobserved_rows > 0
-    assert "country_capital_city/France" in results.competition
-    assert 0 < results.collapse.filtered_rows["country_capital_city"] <= 8
-    rate = results.anchored.held_out_win_rate
-    assert rate is None or 0 <= rate <= 1
-    assert results.numeric_objects is None
+def test_report_keeps_only_gold_correct_rows(results: PaperResults, complete: Project) -> None:
+    """The fixture marks every seventh answer as wrong."""
+    assert results.relations["name_gender"].lens_rows == 18
+    assert results.relations["country_capital_city"].lens_rows == 7
 
 
-def test_tables_and_values(reporting: Project, tmp_path: Path) -> None:
-    results = report.build(reporting)
-    written = latex.write_all(reporting, results, tmp_path / "tex")
-    names = {path.stem for path in written}
-    assert {"table_relations", "readout_comparison"} <= names
-    relations = (tmp_path / "tex" / "table_relations.tex").read_text()
+def test_tables_and_figure(results: PaperResults, complete: Project, tmp_path: Path) -> None:
+    latex.write_all(complete, results, tmp_path)
+    assert {path.stem for path in tmp_path.glob("*.tex")} == set(latex.TABLES) == set(complete.load("tables"))
+    relations = (tmp_path / "relations.tex").read_text()
     assert r"\label{tab:relations}" in relations
-    assert "country\\_capital\\_city" in relations
-    values_path, comparison = paper_values.write(reporting, results, tmp_path)
-    values = json.loads(values_path.read_text())
-    assert values["olmo3_7b.cel.rho"] == results.models[0].correlations[Readout.CEL].rho
-    assert "printed values match" in comparison.read_text()
-    rows = paper_values.comparisons(reporting, results)
-    assert {row.status for row in rows} <= {"match", "differs", "missing"}
+    assert r"country\_largest\_city$^{\dagger}$" in relations
+    figures.agreement(complete, results, tmp_path / "figure.pdf")
+    assert (tmp_path / "figure.pdf").read_bytes().startswith(b"%PDF")
 
 
-def test_compare_rules() -> None:
-    printed = paper_values.PrintedValue(printed=0.7355, digits=4, location="x")
-    assert paper_values.compare(0.73546, printed) == "match"
-    assert paper_values.compare(0.7346, printed) == "differs"
-    assert paper_values.compare(None, printed) == "missing"
-    assert paper_values.compare("a", paper_values.PrintedValue(printed="a", location="x")) == "match"
-    assert paper_values.compare(3, paper_values.PrintedValue(printed=3, location="x")) == "match"
+def test_comparison_reports_missing_values(results: PaperResults, complete: Project, tmp_path: Path) -> None:
+    comparison = paper_values.write(complete, results, tmp_path).read_text()
+    assert "printed values match" in comparison
+    assert "| missing |" in comparison
+    values = json.loads((tmp_path / "values.json").read_text())
+    assert values["models.olmo3_7b.correlations.cel.rho"] == results.models["olmo3_7b"].correlations[Readout.CEL].rho
+
+
+@pytest.mark.parametrize(
+    ("value", "printed", "digits", "percent", "status"),
+    [
+        (0.73546, 0.7355, 4, False, "match"),
+        (0.7346, 0.7355, 4, False, "differs"),
+        (0.8639, 86.4, 1, True, "match"),
+        (0.45, 45, 0, True, "match"),
+        (3, 3, None, False, "match"),
+        ("a", "a", None, False, "match"),
+        ("a", "b", None, False, "differs"),
+        (None, 1, None, False, "missing"),
+    ],
+)
+def test_compare_rules(
+    value: paper_values.Value | None, printed: paper_values.Value, digits: int | None, *, percent: bool, status: str
+) -> None:
+    entry = paper_values.PrintedValue(result="x", printed=printed, digits=digits, percent=percent, location="y")
+    assert paper_values.compare(value, entry).status == status
 
 
 def test_latex_formatting() -> None:
-    assert latex.signed(0.5, 2) == r"$\phantom{-}0.50$"
-    assert latex.signed(-0.5, 2) == "$-0.50$"
-    assert latex.p_value(0.0123) == "0.012"
+    assert latex.number(0.5, 2, phantom=True) == r"$\phantom{-}0.50$"
+    assert latex.number(-0.5, 2, bold=True) == r"$\mathbf{-0.50}$"
+    assert latex.number(None, 2) == "--"
+    assert latex.p_value(0.0123) == "$0.012$"
     assert latex.p_value(8.24e-6) == r"$8.24\times10^{-6}$"
-    assert latex.rho(None) == "--"
-    assert latex.rho(Correlation(rho=None, p=None, n=3)) == "--"
-    assert latex.escape("a_b") == r"a\_b"
-
-
-def test_agreement_figure(reporting: Project, tmp_path: Path) -> None:
-    results = report.build(reporting)
-    primary = results.models[0]
-    output = figures.agreement(reporting, list(primary.relations), 0.5, 1e-3, tmp_path / "figure.pdf")
-    assert output.read_bytes().startswith(b"%PDF")
+    first, second = Correlation(rho=0.1, p=0.5, n=3), Correlation(rho=0.2, p=0.5, n=3)
+    assert latex.best([first, second], 1) == r"$0.1$ & $\mathbf{0.2}$"
     assert figures.scientific(8.24e-6) == r"8.2 \times 10^{-6}"
-
-
-def test_subset_comparison() -> None:
-    printed = paper_values.PrintedValue(printed="a, c", subset=True, location="x")
-    assert paper_values.compare("a, b, c", printed) == "match"
-    assert paper_values.compare("a, b", printed) == "differs"

@@ -1,0 +1,614 @@
+{
+ "name": "Asset → owner",
+ "prompt_templates": [
+  "{} is owned by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Asset",
+  "range_name": "owner",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Fort Stanwix",
+   "object": "National Park Service"
+  },
+  {
+   "subject": "Aryabhata",
+   "object": "Indian Space Research Organisation"
+  },
+  {
+   "subject": "CBAFT-DT",
+   "object": "Canadian Broadcasting Corporation"
+  },
+  {
+   "subject": "Gare de Massy TGV",
+   "object": "SNCF"
+  },
+  {
+   "subject": "Voltastraße",
+   "object": "Berliner Verkehrsbetriebe"
+  },
+  {
+   "subject": "Rădăuți–Brodina railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Sibiu–Avrig railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Caransebeș-Bouțari-Subcetate railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Ho Man Tin station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Snekkersten Station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Inland Empire–Orange County Line",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Loewe",
+   "object": "LVMH"
+  },
+  {
+   "subject": "La puissance",
+   "object": "Laval University"
+  },
+  {
+   "subject": "pavillon de Médecine dentaire",
+   "object": "Laval University"
+  },
+  {
+   "subject": "The Indianapolis Star",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Marvel Television",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Calvé",
+   "object": "Unilever"
+  },
+  {
+   "subject": "Emio",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Union",
+   "object": "New Jersey Transit"
+  },
+  {
+   "subject": "Asüna",
+   "object": "General Motors"
+  },
+  {
+   "subject": "Ecoparc station",
+   "object": "Generalitat of Catalonia"
+  },
+  {
+   "subject": "Torre de la Calahorra",
+   "object": "Generalitat Valenciana"
+  },
+  {
+   "subject": "Vall d'Hebron",
+   "object": "Generalitat of Catalonia"
+  },
+  {
+   "subject": "Scripps-Booth",
+   "object": "General Motors"
+  },
+  {
+   "subject": "Ann Arbor station",
+   "object": "Amtrak"
+  },
+  {
+   "subject": "Montbau",
+   "object": "Transports Metropolitans de Barcelona"
+  },
+  {
+   "subject": "Kosei Line",
+   "object": "West Japan Railway Company"
+  },
+  {
+   "subject": "CKQB-FM",
+   "object": "Corus Entertainment"
+  },
+  {
+   "subject": "Crathes Castle",
+   "object": "National Trust for Scotland"
+  },
+  {
+   "subject": "John Paul Jones Memorial",
+   "object": "National Park Service"
+  },
+  {
+   "subject": "Badger Pass Ski Area",
+   "object": "National Park Service"
+  },
+  {
+   "subject": "On2 Technologies",
+   "object": "Google"
+  },
+  {
+   "subject": "Tango Gameworks",
+   "object": "Microsoft"
+  },
+  {
+   "subject": "Babylon Branch",
+   "object": "Long Island Rail Road"
+  },
+  {
+   "subject": "SS Naronic",
+   "object": "White Star Line"
+  },
+  {
+   "subject": "Nunney Castle",
+   "object": "English Heritage"
+  },
+  {
+   "subject": "Mosselmash",
+   "object": "Oktyabrskaya Railway"
+  },
+  {
+   "subject": "The Technology Experiment Satellite",
+   "object": "Indian Space Research Organisation"
+  },
+  {
+   "subject": "South Central Railway zone",
+   "object": "Indian Railways"
+  },
+  {
+   "subject": "RISAT-1",
+   "object": "Indian Space Research Organisation"
+  },
+  {
+   "subject": "Manchester Piccadilly station",
+   "object": "Network Rail"
+  },
+  {
+   "subject": "Moscow-Saint Petersburg Railway",
+   "object": "Russian Railways"
+  },
+  {
+   "subject": "Pengra Pass rail route",
+   "object": "Union Pacific Railroad"
+  },
+  {
+   "subject": "Riga Central Station",
+   "object": "Latvian Railways"
+  },
+  {
+   "subject": "Harrisburg Subdivision",
+   "object": "CSX Transportation"
+  },
+  {
+   "subject": "Bharat Electronics",
+   "object": "Government of India"
+  },
+  {
+   "subject": "Watertown Subdivision",
+   "object": "Canadian Pacific Railway"
+  },
+  {
+   "subject": "Waseca Subdivision",
+   "object": "Canadian Pacific Railway"
+  },
+  {
+   "subject": "Minto",
+   "object": "Canadian Pacific Railway"
+  },
+  {
+   "subject": "St. George",
+   "object": "Toronto Transit Commission"
+  },
+  {
+   "subject": "Haus Gerechtigkeitsgasse 81",
+   "object": "canton of Bern"
+  },
+  {
+   "subject": "Keolis",
+   "object": "SNCF"
+  },
+  {
+   "subject": "RAF Cardington",
+   "object": "Ministry of Defence"
+  },
+  {
+   "subject": "Lindauer Allee",
+   "object": "Berliner Verkehrsbetriebe"
+  },
+  {
+   "subject": "Bravia",
+   "object": "Sony"
+  },
+  {
+   "subject": "Government Center station",
+   "object": "Massachusetts Bay Transportation Authority"
+  },
+  {
+   "subject": "Sokolinaya Gora",
+   "object": "Moscow Railway"
+  },
+  {
+   "subject": "Rooswijk",
+   "object": "Dutch East India Company"
+  },
+  {
+   "subject": "Calle 13",
+   "object": "NBCUniversal"
+  },
+  {
+   "subject": "SS König Albert",
+   "object": "Norddeutscher Lloyd"
+  },
+  {
+   "subject": "Steckborn Station",
+   "object": "Swiss Federal Railways"
+  },
+  {
+   "subject": "New Line Cinema",
+   "object": "WarnerMedia"
+  },
+  {
+   "subject": "Estación de Santa Justa",
+   "object": "Administrador de Infraestructuras Ferroviarias"
+  },
+  {
+   "subject": "Semmering railway",
+   "object": "Österreichische Bundesbahnen"
+  },
+  {
+   "subject": "Susquehanna–Dauphin",
+   "object": "Southeastern Pennsylvania Transportation Authority"
+  },
+  {
+   "subject": "DXAB",
+   "object": "ABS-CBN Corporation"
+  },
+  {
+   "subject": "Rolo",
+   "object": "Nestlé"
+  },
+  {
+   "subject": "MS St. Louis",
+   "object": "Hamburg-Amerikanische-Packetfahrt-Actien-Gesellschaft"
+  },
+  {
+   "subject": "Nabisco",
+   "object": "Mondelēz International"
+  },
+  {
+   "subject": "San Francisco Chronicle",
+   "object": "Hearst Communications"
+  },
+  {
+   "subject": "Cegléd–Szeged railway",
+   "object": "Hungarian State Railways"
+  },
+  {
+   "subject": "Benliahmet Railway Staion",
+   "object": "Türkiye Cumhuriyeti Devlet Demiryolları"
+  },
+  {
+   "subject": "Berlin Zoologischer Garten railway station",
+   "object": "Deutsche Bahn"
+  },
+  {
+   "subject": "Stalichny",
+   "object": "Belarusian Railway"
+  },
+  {
+   "subject": "Majestic Princess",
+   "object": "Carnival Corporation & plc"
+  },
+  {
+   "subject": "Burlington Northern Santa Fe Corporation",
+   "object": "Berkshire Hathaway"
+  },
+  {
+   "subject": "Porte Maillot",
+   "object": "RATP"
+  },
+  {
+   "subject": "RMS Britannia",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "Dej–Jibou–Zalău railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Ilva Mică–Floreni railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "IMO 5287902",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "SS Parthia",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "Câmpulung Moldovenesc–Vatra Dornei railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Suceava–Roman railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "RMS Caronia",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "Ocean Countess",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "SS Transylvania",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "RMS Umbria",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "Sfântu Gheorghe–Siculeni–Adjud railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "MS Golden Iris",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "RMS Ausonia",
+   "object": "Cunard Line"
+  },
+  {
+   "subject": "Simeria–Petroșani–Târgu Jiu–Filiași railway",
+   "object": "Căile Ferate Române"
+  },
+  {
+   "subject": "Diamond Hill station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Tseung Kwan O line",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Disneyland Resort line",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Kennedy Town station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "HKU station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Sheung Wan station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Tai Wo Hau station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Tsim Sha Tsui Station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Nørrebro station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Frederikssund station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Klampenborg Station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Helsingør Station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Nivå Station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Allerød station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Sorgenfri station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Jægersborg station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Fullerton Depot of Union Pacific Railroad",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "St. Charles Air Line",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Great Northern Tunnel",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Rugby station",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "La Junta Subdivision",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Northstar Line",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Hinckley Subdivision",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Fallbridge Subdivision",
+   "object": "BNSF Railway"
+  },
+  {
+   "subject": "Hôtel Heuzé de Vologer",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Saint Matthieu, l'offre et la demande",
+   "object": "Laval University"
+  },
+  {
+   "subject": "Le Parisien",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Champagne Krug",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Thomas Pink",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Le Bon Marché",
+   "object": "LVMH"
+  },
+  {
+   "subject": "CHYZ-FM",
+   "object": "Laval University"
+  },
+  {
+   "subject": "Veuve Clicquot",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Roger-Van den Hende botanical garden",
+   "object": "Laval University"
+  },
+  {
+   "subject": "Intersection",
+   "object": "Laval University"
+  },
+  {
+   "subject": "pavillon Gérard-Bisaillon",
+   "object": "Laval University"
+  },
+  {
+   "subject": "Hublot",
+   "object": "LVMH"
+  },
+  {
+   "subject": "pavillon Gene-H.-Kruger",
+   "object": "Laval University"
+  },
+  {
+   "subject": "PEPS",
+   "object": "Laval University"
+  },
+  {
+   "subject": "Villa Foscarini Rossi",
+   "object": "LVMH"
+  },
+  {
+   "subject": "Argus Leader",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Oshkosh Northwestern",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Lansing State Journal",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Great Falls Tribune",
+   "object": "Gannett"
+  },
+  {
+   "subject": "The Sheboygan Press",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Florida Today",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Redding Record Searchlight",
+   "object": "Gannett"
+  },
+  {
+   "subject": "The Cincinnati Enquirer",
+   "object": "Gannett"
+  },
+  {
+   "subject": "Searchlight Pictures",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Jiminy Cricket",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Club Penguin",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Marvel Games",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "ABC Family Worldwide",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Super RTL",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Industrial Light & Magic",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "Skywalker Sound",
+   "object": "The Walt Disney Company"
+  },
+  {
+   "subject": "I Can't Believe It's Not Butter!",
+   "object": "Unilever"
+  },
+  {
+   "subject": "Cornetto",
+   "object": "Unilever"
+  },
+  {
+   "subject": "Close-Up",
+   "object": "Unilever"
+  }
+ ]
+}

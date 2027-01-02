@@ -1,0 +1,614 @@
+{
+ "name": "Place → protected area",
+ "prompt_templates": [
+  "{} is located in"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Place",
+  "range_name": "protected area",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Airel",
+   "object": "Parc naturel régional des marais du Cotentin et du Bessin"
+  },
+  {
+   "subject": "Sòbol",
+   "object": "Serres de Busa-els Bastets-Lord"
+  },
+  {
+   "subject": "La Ferté-Alais",
+   "object": "Fontainebleau et du Gâtinais Biosphere Reserve"
+  },
+  {
+   "subject": "Lac Moribond",
+   "object": "Ashuapmushuan Wildlife Reserve"
+  },
+  {
+   "subject": "Can Pobla",
+   "object": "Sant Llorenç del Munt i l'Obac Natural Park"
+  },
+  {
+   "subject": "La Coquille",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Étouars",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Nontron",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Saint-Pierre-de-Frugie",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Strošovský močiar",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Kožíkov vrch",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Žalostiná",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Kykula",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Swan Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Brokeoff Mountain",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Jakey Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Forest Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Niu de metralladores de Concabella",
+   "object": "Valls del Sió-Llobregós"
+  },
+  {
+   "subject": "El Casalot de Palou",
+   "object": "Valls del Sió-Llobregós"
+  },
+  {
+   "subject": "Ancient Livestock Pens",
+   "object": "Valls del Sió-Llobregós"
+  },
+  {
+   "subject": "Casa Colomes",
+   "object": "Valls del Sió-Llobregós"
+  },
+  {
+   "subject": "Canoe Lake",
+   "object": "Algonquin Provincial Park"
+  },
+  {
+   "subject": "Kioshkokwi Lake",
+   "object": "Algonquin Provincial Park"
+  },
+  {
+   "subject": "Longboot Lake",
+   "object": "Algonquin Provincial Park"
+  },
+  {
+   "subject": "Magpie Lake",
+   "object": "Algonquin Provincial Park"
+  },
+  {
+   "subject": "Lac des Fourmis",
+   "object": "Zec Onatchiway"
+  },
+  {
+   "subject": "Lac de la Puce",
+   "object": "Zec Onatchiway"
+  },
+  {
+   "subject": "Lac de la Poudre",
+   "object": "Zec Onatchiway"
+  },
+  {
+   "subject": "Torre de defensa del Volcà Montolivet",
+   "object": "Zona Volcànica de la Garrotxa Natural Park"
+  },
+  {
+   "subject": "Lac du Nordet",
+   "object": "Zec Martin-Valin"
+  },
+  {
+   "subject": "Lac Canso",
+   "object": "Zec Wessonneau"
+  },
+  {
+   "subject": "Lac Clair",
+   "object": "Zec Martin-Valin"
+  },
+  {
+   "subject": "Lac de la Hauteur",
+   "object": "Zec Martin-Valin"
+  },
+  {
+   "subject": "Lac Mungam",
+   "object": "Zec Wessonneau"
+  },
+  {
+   "subject": "Lac Candiac",
+   "object": "Zec du Gros-Brochet"
+  },
+  {
+   "subject": "Lake George station",
+   "object": "Adirondack Park"
+  },
+  {
+   "subject": "Tupper Lake",
+   "object": "Adirondack Park"
+  },
+  {
+   "subject": "Fort Ticonderoga",
+   "object": "Adirondack Park"
+  },
+  {
+   "subject": "Grace Methodist Church Complex",
+   "object": "Adirondack Park"
+  },
+  {
+   "subject": "Belmont-sur-Rance",
+   "object": "Grands Causses"
+  },
+  {
+   "subject": "Ségur",
+   "object": "Grands Causses"
+  },
+  {
+   "subject": "Verrières",
+   "object": "Grands Causses"
+  },
+  {
+   "subject": "Murasson",
+   "object": "Grands Causses"
+  },
+  {
+   "subject": "Grandcamp-Maisy",
+   "object": "Parc naturel régional des marais du Cotentin et du Bessin"
+  },
+  {
+   "subject": "L'Alguer",
+   "object": "Parc Aigua d'Ora"
+  },
+  {
+   "subject": "Géfosse-Fontenay",
+   "object": "Parc naturel régional des marais du Cotentin et du Bessin"
+  },
+  {
+   "subject": "Aurières",
+   "object": "Parc Naturel Régional des Volcans d'Auvergne"
+  },
+  {
+   "subject": "Aydat",
+   "object": "Parc Naturel Régional des Volcans d'Auvergne"
+  },
+  {
+   "subject": "Rubercy",
+   "object": "Parc naturel régional des marais du Cotentin et du Bessin"
+  },
+  {
+   "subject": "Carena de Cal Moixí",
+   "object": "Parc Aigua d'Ora"
+  },
+  {
+   "subject": "Albepierre-Bredons",
+   "object": "Parc Naturel Régional des Volcans d'Auvergne"
+  },
+  {
+   "subject": "Ardes",
+   "object": "Parc Naturel Régional des Volcans d'Auvergne"
+  },
+  {
+   "subject": "Aigüesjuntes",
+   "object": "Parc Ribera Salada"
+  },
+  {
+   "subject": "Serrat de Sant Joan",
+   "object": "Obagues de la Riera de Madrona"
+  },
+  {
+   "subject": "Bajona",
+   "object": "Obagues de la Riera de Madrona"
+  },
+  {
+   "subject": "rasa de l'Obaga de la Castellana",
+   "object": "Obagues de la Riera de Madrona"
+  },
+  {
+   "subject": "La Casanova",
+   "object": "Obagues de la Riera de Madrona"
+  },
+  {
+   "subject": "Cingle de la Creu",
+   "object": "Serres de Busa-els Bastets-Lord"
+  },
+  {
+   "subject": "El Cogul",
+   "object": "Serres de Busa-els Bastets-Lord"
+  },
+  {
+   "subject": "Riera de Sobirana",
+   "object": "Serres de Busa-els Bastets-Lord"
+  },
+  {
+   "subject": "Big Harper Key",
+   "object": "Great White Heron National Wildlife Refuge"
+  },
+  {
+   "subject": "West Harbor Key",
+   "object": "Great White Heron National Wildlife Refuge"
+  },
+  {
+   "subject": "Riding Key",
+   "object": "Great White Heron National Wildlife Refuge"
+  },
+  {
+   "subject": "Sawyer Keys",
+   "object": "Great White Heron National Wildlife Refuge"
+  },
+  {
+   "subject": "Boigneville",
+   "object": "Fontainebleau et du Gâtinais Biosphere Reserve"
+  },
+  {
+   "subject": "Chamarande",
+   "object": "Fontainebleau et du Gâtinais Biosphere Reserve"
+  },
+  {
+   "subject": "Buno-Bonnevaux",
+   "object": "Fontainebleau et du Gâtinais Biosphere Reserve"
+  },
+  {
+   "subject": "Antraigues-sur-Volane",
+   "object": "Monts d'Ardèche"
+  },
+  {
+   "subject": "Aubenas",
+   "object": "Monts d'Ardèche"
+  },
+  {
+   "subject": "Vinezac",
+   "object": "Monts d'Ardèche"
+  },
+  {
+   "subject": "Le Béage",
+   "object": "Monts d'Ardèche"
+  },
+  {
+   "subject": "Lac Brillard",
+   "object": "Ashuapmushuan Wildlife Reserve"
+  },
+  {
+   "subject": "Lac Canavy",
+   "object": "Ashuapmushuan Wildlife Reserve"
+  },
+  {
+   "subject": "Lac Linteau",
+   "object": "Ashuapmushuan Wildlife Reserve"
+  },
+  {
+   "subject": "Cingle dels Cavalls",
+   "object": "Sant Llorenç del Munt i l'Obac Natural Park"
+  },
+  {
+   "subject": "Coll d'Estenalles",
+   "object": "Sant Llorenç del Munt i l'Obac Natural Park"
+  },
+  {
+   "subject": "La Mola",
+   "object": "Sant Llorenç del Munt i l'Obac Natural Park"
+  },
+  {
+   "subject": "Pic de Lavans",
+   "object": "Alt Pirineu Natural Park"
+  },
+  {
+   "subject": "estany d'Aixeus",
+   "object": "Alt Pirineu Natural Park"
+  },
+  {
+   "subject": "Pico de Moredo",
+   "object": "Alt Pirineu Natural Park"
+  },
+  {
+   "subject": "Pic de Baiau",
+   "object": "Alt Pirineu Natural Park"
+  },
+  {
+   "subject": "Bouquelon",
+   "object": "Boucles De La Seine Normande"
+  },
+  {
+   "subject": "Tocqueville",
+   "object": "Boucles De La Seine Normande"
+  },
+  {
+   "subject": "Honguemare-Guenouville",
+   "object": "Boucles De La Seine Normande"
+  },
+  {
+   "subject": "Conteville",
+   "object": "Boucles De La Seine Normande"
+  },
+  {
+   "subject": "Kihljärv",
+   "object": "Kurtna Nature Park"
+  },
+  {
+   "subject": "Lake Niinsaare",
+   "object": "Kurtna Nature Park"
+  },
+  {
+   "subject": "Suurjärv",
+   "object": "Kurtna Nature Park"
+  },
+  {
+   "subject": "Saarejärv",
+   "object": "Kurtna Nature Park"
+  },
+  {
+   "subject": "El Bastareny",
+   "object": "Cadí-Moixeró Natural Park"
+  },
+  {
+   "subject": "Sant Martí del Puig",
+   "object": "Cadí-Moixeró Natural Park"
+  },
+  {
+   "subject": "el Puig de Baga",
+   "object": "Cadí-Moixeró Natural Park"
+  },
+  {
+   "subject": "Refugi Prat d'Aguiló",
+   "object": "Cadí-Moixeró Natural Park"
+  },
+  {
+   "subject": "Sant Aniol d'Aguja",
+   "object": "Alta Garrotxa"
+  },
+  {
+   "subject": "Sant Valentí de Salarça",
+   "object": "Alta Garrotxa"
+  },
+  {
+   "subject": "Capella de l'Anunciació de Falgars",
+   "object": "Alta Garrotxa"
+  },
+  {
+   "subject": "Santa Bàrbara de Pruneres",
+   "object": "Alta Garrotxa"
+  },
+  {
+   "subject": "Lyell Glacier",
+   "object": "Yosemite Wilderness"
+  },
+  {
+   "subject": "Kibbie Lake",
+   "object": "Yosemite Wilderness"
+  },
+  {
+   "subject": "Sentinel Dome",
+   "object": "Yosemite Wilderness"
+  },
+  {
+   "subject": "Branigan Lake",
+   "object": "Yosemite Wilderness"
+  },
+  {
+   "subject": "Isa Lake",
+   "object": "Yellowstone National Park"
+  },
+  {
+   "subject": "Morning Glory Pool",
+   "object": "Yellowstone National Park"
+  },
+  {
+   "subject": "Mount Washburn",
+   "object": "Yellowstone National Park"
+  },
+  {
+   "subject": "Grand Geyser",
+   "object": "Yellowstone National Park"
+  },
+  {
+   "subject": "Abjat-sur-Bandiat",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Châlus",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "La Chapelle-Montbrandeix",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Vayres",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Les Cars",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Saint-Félix-de-Bourdeilles",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Saint-Martial-de-Valette",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Rochechouart",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Champeaux-et-la-Chapelle-Pommier",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Champs-Romain",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Gorre",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Saint-Mathieu",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Champsac",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Champniers-et-Reilhac",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Augignac",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Chéronnac",
+   "object": "Périgord Limousin Regional Natural Park"
+  },
+  {
+   "subject": "Baricovie lúky",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Vršatské hradné bralo",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Krivoklátske lúky",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Blažejová",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Raková",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Lopeníček",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Cetuna",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Drietomica",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Debšín",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Lednické skalky",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Chvojnica",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Záhradská",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Červenokamenské bradlo",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Krivoklátska tiesňava",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Nebrová",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Lednické bradlo",
+   "object": "Biele Karpaty Protected Landscape Area"
+  },
+  {
+   "subject": "Little Willow Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Shadow Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Chaos Crags",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Emigrant Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Mount Harkness Fire Lookout",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Horseshoe Lake Ranger Station",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Deer Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Snag Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Crumbaugh Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Hemlock Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Island Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Terrace Lake",
+   "object": "Lassen Volcanic Wilderness"
+  },
+  {
+   "subject": "Cinder Cone and the Fantastic Lava Beds",
+   "object": "Lassen Volcanic Wilderness"
+  }
+ ]
+}

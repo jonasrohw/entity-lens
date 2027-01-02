@@ -82,8 +82,13 @@ def test_runtime_checks_enable_prefix_cache(language_model: LanguageModel) -> No
 
 
 def test_generate_is_greedy(language_model: LanguageModel) -> None:
-    first = language_model.generate("France is known for", 4)
-    assert first == language_model.generate("France is known for", 4)
+    ids = language_model.encode("France is known for")
+    with torch.no_grad():
+        for _ in range(4):
+            best = language_model.model(input_ids=ids).logits[:, -1].argmax(-1, keepdim=True)
+            ids = torch.cat([ids, best], dim=1)
+    expected = language_model.tokenizer.decode(ids[0, -4:])
+    assert language_model.generate("France is known for", 4).strip() == expected.strip()
 
 
 def test_layout_resolution_errors() -> None:
@@ -93,7 +98,7 @@ def test_layout_resolution_errors() -> None:
         resolve_final_norm(nn.Linear(2, 2))
 
 
-def test_decode_helper_rejects_batches(language_model: LanguageModel) -> None:
+def test_decode_returns_text(language_model: LanguageModel) -> None:
     assert isinstance(modeling.decode(language_model.tokenizer, [1, 2]), str)
 
 

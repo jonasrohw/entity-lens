@@ -1,0 +1,614 @@
+{
+ "name": "Film → cinematographer",
+ "prompt_templates": [
+  "The director of photography for {} is"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Film",
+  "range_name": "cinematographer",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Runaway Jury",
+   "object": "Robert Elswit"
+  },
+  {
+   "subject": "The Devil Dancer",
+   "object": "George Barnes"
+  },
+  {
+   "subject": "A Special Day",
+   "object": "Pasqualino De Santis"
+  },
+  {
+   "subject": "Random Hearts",
+   "object": "Philippe Rousselot"
+  },
+  {
+   "subject": "Wings of Desire",
+   "object": "Henri Alekan"
+  },
+  {
+   "subject": "A Short Film About Killing",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "Yasemin",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "Scenes from a Marriage",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "Relatives",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Nickelodeon",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Shampoo",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Bed and Board",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "Goya in Bordeaux",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "The Ultimate Thrill",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "The Descendants",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "Gorillas in the Mist",
+   "object": "John Seale"
+  },
+  {
+   "subject": "Rogue Cop",
+   "object": "John F. Seitz"
+  },
+  {
+   "subject": "Navy Blue and Gold",
+   "object": "John F. Seitz"
+  },
+  {
+   "subject": "Tall Tale",
+   "object": "Janusz Kamiński"
+  },
+  {
+   "subject": "RoboCop 2",
+   "object": "Mark Irwin"
+  },
+  {
+   "subject": "Breaking the Waves",
+   "object": "Robby Müller"
+  },
+  {
+   "subject": "Algiers",
+   "object": "James Wong Howe"
+  },
+  {
+   "subject": "Something's Gotta Give",
+   "object": "Michael Ballhaus"
+  },
+  {
+   "subject": "Make Your Own Bed",
+   "object": "Robert Burks"
+  },
+  {
+   "subject": "Lost Command",
+   "object": "Robert L. Surtees"
+  },
+  {
+   "subject": "The Liberation of L.B. Jones",
+   "object": "Robert L. Surtees"
+  },
+  {
+   "subject": "The Men Who Stare at Goats",
+   "object": "Robert Elswit"
+  },
+  {
+   "subject": "Once Upon a Time in Hollywood",
+   "object": "Robert Richardson"
+  },
+  {
+   "subject": "Talk Radio",
+   "object": "Robert Richardson"
+  },
+  {
+   "subject": "Dial M for Murder",
+   "object": "Robert Burks"
+  },
+  {
+   "subject": "Black Legion",
+   "object": "George Barnes"
+  },
+  {
+   "subject": "Another Fine Mess",
+   "object": "George Stevens"
+  },
+  {
+   "subject": "Their Purple Moment",
+   "object": "George Stevens"
+  },
+  {
+   "subject": "The New Mutants",
+   "object": "Peter Deming"
+  },
+  {
+   "subject": "Just Another Love Story",
+   "object": "Dan Laustsen"
+  },
+  {
+   "subject": "Footlight Serenade",
+   "object": "Lee Garmes"
+  },
+  {
+   "subject": "Can-Can",
+   "object": "William H. Daniels"
+  },
+  {
+   "subject": "Protocol",
+   "object": "William A. Fraker"
+  },
+  {
+   "subject": "Vegas Vacation",
+   "object": "William A. Fraker"
+  },
+  {
+   "subject": "The Alcove",
+   "object": "Joe D'Amato"
+  },
+  {
+   "subject": "This Modern Age",
+   "object": "Charles Rosher"
+  },
+  {
+   "subject": "Sex and the Single Girl",
+   "object": "Charles Lang"
+  },
+  {
+   "subject": "Cactus Flower",
+   "object": "Charles Lang"
+  },
+  {
+   "subject": "First Knight",
+   "object": "Adam Greenberg"
+  },
+  {
+   "subject": "Brigadoon",
+   "object": "Joseph Ruttenberg"
+  },
+  {
+   "subject": "City of Women",
+   "object": "Giuseppe Rotunno"
+  },
+  {
+   "subject": "Dangerous Moves",
+   "object": "Raoul Coutard"
+  },
+  {
+   "subject": "Sommokadidhi Sokokadidhi",
+   "object": "Balu Mahendra"
+  },
+  {
+   "subject": "The Man from the Diner's Club",
+   "object": "Hal Mohr"
+  },
+  {
+   "subject": "Frankie and Alice",
+   "object": "Newton Thomas Sigel"
+  },
+  {
+   "subject": "28 Days Later",
+   "object": "Anthony Dod Mantle"
+  },
+  {
+   "subject": "The Robe",
+   "object": "Leon Shamroy"
+  },
+  {
+   "subject": "London Kills Me",
+   "object": "Edward Lachman"
+  },
+  {
+   "subject": "Vanaprastham",
+   "object": "Santosh Sivan"
+  },
+  {
+   "subject": "The Last Safari",
+   "object": "Ted Moore"
+  },
+  {
+   "subject": "Esther and the King",
+   "object": "Mario Bava"
+  },
+  {
+   "subject": "Lucky Luciano",
+   "object": "Pasqualino De Santis"
+  },
+  {
+   "subject": "Invitation to Hell",
+   "object": "Dean Cundey"
+  },
+  {
+   "subject": "Bagdad",
+   "object": "Russell Metty"
+  },
+  {
+   "subject": "Against All Flags",
+   "object": "Russell Metty"
+  },
+  {
+   "subject": "Avatar 2",
+   "object": "Russell Carpenter"
+  },
+  {
+   "subject": "Revolutionary Road",
+   "object": "Roger Deakins"
+  },
+  {
+   "subject": "The Titfield Thunderbolt",
+   "object": "Douglas Slocombe"
+  },
+  {
+   "subject": "The Name of the Rose",
+   "object": "Tonino Delli Colli"
+  },
+  {
+   "subject": "Outlaw King",
+   "object": "Barry Ackroyd"
+  },
+  {
+   "subject": "A Girl in Black",
+   "object": "Walter Lassally"
+  },
+  {
+   "subject": "College Swing",
+   "object": "Victor Milner"
+  },
+  {
+   "subject": "Singles",
+   "object": "Tak Fujimoto"
+  },
+  {
+   "subject": "The Affairs of Anatol",
+   "object": "Karl Struss"
+  },
+  {
+   "subject": "The Seventh Cross",
+   "object": "Karl Freund"
+  },
+  {
+   "subject": "One Romantic Night",
+   "object": "Karl Struss"
+  },
+  {
+   "subject": "The Paper Man",
+   "object": "Gabriel Figueroa"
+  },
+  {
+   "subject": "The Bloody Brood",
+   "object": "Eugen Schüfftan"
+  },
+  {
+   "subject": "Seven Days to Noon",
+   "object": "Gilbert Taylor"
+  },
+  {
+   "subject": "Foreign Correspondent",
+   "object": "Rudolph Maté"
+  },
+  {
+   "subject": "Deconstructing Harry",
+   "object": "Carlo Di Palma"
+  },
+  {
+   "subject": "The Deer Hunter",
+   "object": "Vilmos Zsigmond"
+  },
+  {
+   "subject": "Diva",
+   "object": "Philippe Rousselot"
+  },
+  {
+   "subject": "Sixty Glorious Years",
+   "object": "Freddie Young"
+  },
+  {
+   "subject": "La madre muerta",
+   "object": "Javier Aguirresarobe"
+  },
+  {
+   "subject": "Léon Morin, Priest",
+   "object": "Henri Decaë"
+  },
+  {
+   "subject": "On Top of the Whale",
+   "object": "Henri Alekan"
+  },
+  {
+   "subject": "La Princesse de Clèves",
+   "object": "Henri Alekan"
+  },
+  {
+   "subject": "Hudson Hawk",
+   "object": "Dante Spinotti"
+  },
+  {
+   "subject": "Toni",
+   "object": "Claude Renoir"
+  },
+  {
+   "subject": "An Unexpected Santa Claus",
+   "object": "Edwin Stanton Porter"
+  },
+  {
+   "subject": "Corpus Earthling",
+   "object": "Conrad Hall"
+  },
+  {
+   "subject": "The Hairdresser's Husband",
+   "object": "Eduardo Serra"
+  },
+  {
+   "subject": "Love and Pain and the Whole Damn Thing",
+   "object": "Geoffrey Unsworth"
+  },
+  {
+   "subject": "Review of Troops at Woolwich",
+   "object": "Cecil Hepworth"
+  },
+  {
+   "subject": "Power of Evil",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "From the Life of the Marionettes",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "With Honors",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "The Unbearable Lightness of Being",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "Piżama",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "Cries and Whispers",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "Proof of Life",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "The Virgin Spring",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "Celebrity",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "King Arthur",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "The Last September",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "The Underground Passage",
+   "object": "Sławomir Idziak"
+  },
+  {
+   "subject": "Chaplin",
+   "object": "Sven Nykvist"
+  },
+  {
+   "subject": "Taking Sides",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "On the Sideline",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Homer and Eddie",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Kínai kancsó",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Legal Eagles",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Home for the Holidays",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Psych-Out",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "New York, New York",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Targets",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "The Legend of 1900",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Mrs. Dery Where Are You?",
+   "object": "Lajos Koltai"
+  },
+  {
+   "subject": "Little Nikita",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Radio Flyer",
+   "object": "László Kovács"
+  },
+  {
+   "subject": "Madame Rosa",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "Goin' South",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "Sophie's Choice",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "The Story of Adele H.",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "Confidentially Yours",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "The Marquise of O",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "Imagine: John Lennon",
+   "object": "Néstor Almendros"
+  },
+  {
+   "subject": "La Luna",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "The Bird with the Crystal Plumage",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "Exorcist: The Beginning",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "Last Tango in Paris",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "One from the Heart",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "1900",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "Frank Herbert's Dune",
+   "object": "Vittorio Storaro"
+  },
+  {
+   "subject": "Quarterback Princess",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Whose Daughter Is She?",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Scream Blacula Scream",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Justin Case",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Homebodies",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Out-of-Sync",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Somewhere in Time",
+   "object": "Isidore Mankofsky"
+  },
+  {
+   "subject": "Nebraska",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "Mouse Hunt",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "The Trial of the Chicago 7",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "The Huntsman: Winter's War",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "27 Missing Kisses",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "Walk the Line",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "Downsizing",
+   "object": "Phedon Papamichael"
+  },
+  {
+   "subject": "The English Patient",
+   "object": "John Seale"
+  },
+  {
+   "subject": "The Tourist",
+   "object": "John Seale"
+  },
+  {
+   "subject": "Beyond Rangoon",
+   "object": "John Seale"
+  },
+  {
+   "subject": "The Four Horsemen of the Apocalypse",
+   "object": "John F. Seitz"
+  },
+  {
+   "subject": "The Moon and Sixpence",
+   "object": "John F. Seitz"
+  },
+  {
+   "subject": "Double Indemnity",
+   "object": "John F. Seitz"
+  }
+ ]
+}

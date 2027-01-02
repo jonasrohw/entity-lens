@@ -1,0 +1,614 @@
+{
+ "name": "Film → screenwriter",
+ "prompt_templates": [
+  "{} was written by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Film",
+  "range_name": "screenwriter",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Détective",
+   "object": "Jean-Luc Godard"
+  },
+  {
+   "subject": "J: Beyond Flamenco",
+   "object": "Carlos Saura"
+  },
+  {
+   "subject": "Désiré",
+   "object": "Sacha Guitry"
+  },
+  {
+   "subject": "The Winning of Barbara Worth",
+   "object": "Frances Marion"
+  },
+  {
+   "subject": "La Valse de Paris",
+   "object": "Marcel Achard"
+  },
+  {
+   "subject": "Juha",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Man Without a Past",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Le Havre",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Golden Louis",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "For Love of Gold",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "An Awful Moment",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Bitter Tears of Petra von Kant",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "The American Soldier",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Beware of a Holy Whore",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "A Talking Picture",
+   "object": "Manoel de Oliveira"
+  },
+  {
+   "subject": "A Caixa",
+   "object": "Manoel de Oliveira"
+  },
+  {
+   "subject": "The Uncertainty Principle",
+   "object": "Manoel de Oliveira"
+  },
+  {
+   "subject": "The Bride and the Beast",
+   "object": "Ed Wood"
+  },
+  {
+   "subject": "Crossroads of Laredo",
+   "object": "Ed Wood"
+  },
+  {
+   "subject": "Anatomy of a Psycho",
+   "object": "Ed Wood"
+  },
+  {
+   "subject": "Faces Places",
+   "object": "Agnès Varda"
+  },
+  {
+   "subject": "The World of Jacques Demy",
+   "object": "Agnès Varda"
+  },
+  {
+   "subject": "Jacquot de Nantes",
+   "object": "Agnès Varda"
+  },
+  {
+   "subject": "Goltzius and the Pelican Company",
+   "object": "Peter Greenaway"
+  },
+  {
+   "subject": "8½ Women",
+   "object": "Peter Greenaway"
+  },
+  {
+   "subject": "Prospero's Books",
+   "object": "Peter Greenaway"
+  },
+  {
+   "subject": "The Comedy of Terrors",
+   "object": "Richard Matheson"
+  },
+  {
+   "subject": "De Sade",
+   "object": "Richard Matheson"
+  },
+  {
+   "subject": "The Legend of Hell House",
+   "object": "Richard Matheson"
+  },
+  {
+   "subject": "Distant Thunder",
+   "object": "Satyajit Ray"
+  },
+  {
+   "subject": "Seemabaddha",
+   "object": "Satyajit Ray"
+  },
+  {
+   "subject": "Charulata",
+   "object": "Satyajit Ray"
+  },
+  {
+   "subject": "Pietà",
+   "object": "Kim Ki-duk"
+  },
+  {
+   "subject": "Red Family",
+   "object": "Kim Ki-duk"
+  },
+  {
+   "subject": "Wild Animals",
+   "object": "Kim Ki-duk"
+  },
+  {
+   "subject": "The Italian Straw Hat",
+   "object": "René Clair"
+  },
+  {
+   "subject": "The Prey of the Wind",
+   "object": "René Clair"
+  },
+  {
+   "subject": "The Lace Wars",
+   "object": "René Clair"
+  },
+  {
+   "subject": "Un prince charmant",
+   "object": "Luc Besson"
+  },
+  {
+   "subject": "Brick Mansions",
+   "object": "Luc Besson"
+  },
+  {
+   "subject": "Yamakasi",
+   "object": "Luc Besson"
+  },
+  {
+   "subject": "Kagemusha",
+   "object": "Akira Kurosawa"
+  },
+  {
+   "subject": "One Wonderful Sunday",
+   "object": "Akira Kurosawa"
+  },
+  {
+   "subject": "Drunken Angel",
+   "object": "Akira Kurosawa"
+  },
+  {
+   "subject": "Concert of Requests",
+   "object": "Krzysztof Kieślowski"
+  },
+  {
+   "subject": "Big Animal",
+   "object": "Krzysztof Kieślowski"
+  },
+  {
+   "subject": "Talking Heads",
+   "object": "Krzysztof Kieślowski"
+  },
+  {
+   "subject": "Panda! Go, Panda!",
+   "object": "Hayao Miyazaki"
+  },
+  {
+   "subject": "My Neighbor Totoro",
+   "object": "Hayao Miyazaki"
+  },
+  {
+   "subject": "Princess Mononoke",
+   "object": "Hayao Miyazaki"
+  },
+  {
+   "subject": "Elena and Her Men",
+   "object": "Jean Renoir"
+  },
+  {
+   "subject": "Boudu Saved from Drowning",
+   "object": "Jean Renoir"
+  },
+  {
+   "subject": "Backbiters",
+   "object": "Jean Renoir"
+  },
+  {
+   "subject": "Notre musique",
+   "object": "Jean-Luc Godard"
+  },
+  {
+   "subject": "La Marseillaise",
+   "object": "Jean Renoir"
+  },
+  {
+   "subject": "The Devil's Eye",
+   "object": "Ingmar Bergman"
+  },
+  {
+   "subject": "Saraband",
+   "object": "Ingmar Bergman"
+  },
+  {
+   "subject": "Cries and Whispers",
+   "object": "Ingmar Bergman"
+  },
+  {
+   "subject": "The Cure",
+   "object": "Charlie Chaplin"
+  },
+  {
+   "subject": "Modern Times",
+   "object": "Charlie Chaplin"
+  },
+  {
+   "subject": "The Great Dictator",
+   "object": "Charlie Chaplin"
+  },
+  {
+   "subject": "The Midterms",
+   "object": "Aaron Sorkin"
+  },
+  {
+   "subject": "Charlie Wilson's War",
+   "object": "Aaron Sorkin"
+  },
+  {
+   "subject": "The Trial of the Chicago 7",
+   "object": "Aaron Sorkin"
+  },
+  {
+   "subject": "A Summer's Tale",
+   "object": "Éric Rohmer"
+  },
+  {
+   "subject": "The Aviator's Wife",
+   "object": "Éric Rohmer"
+  },
+  {
+   "subject": "Claire's Knee",
+   "object": "Éric Rohmer"
+  },
+  {
+   "subject": "Kuruthipunal",
+   "object": "Kamal Haasan"
+  },
+  {
+   "subject": "Chachi 420",
+   "object": "Kamal Haasan"
+  },
+  {
+   "subject": "Virumaandi",
+   "object": "Kamal Haasan"
+  },
+  {
+   "subject": "The Parking Garage",
+   "object": "Larry David"
+  },
+  {
+   "subject": "The Boyfriend",
+   "object": "Larry David"
+  },
+  {
+   "subject": "The Engagement",
+   "object": "Larry David"
+  },
+  {
+   "subject": "Blindfolded Eyes",
+   "object": "Carlos Saura"
+  },
+  {
+   "subject": "I, Don Giovanni",
+   "object": "Carlos Saura"
+  },
+  {
+   "subject": "He Laughed Last",
+   "object": "Blake Edwards"
+  },
+  {
+   "subject": "Panhandle",
+   "object": "Blake Edwards"
+  },
+  {
+   "subject": "Wild Rovers",
+   "object": "Blake Edwards"
+  },
+  {
+   "subject": "The Prisoner of Second Avenue",
+   "object": "Neil Simon"
+  },
+  {
+   "subject": "The Sunshine Boys",
+   "object": "Neil Simon"
+  },
+  {
+   "subject": "Biloxi Blues",
+   "object": "Neil Simon"
+  },
+  {
+   "subject": "Le Trésor de Cantenac",
+   "object": "Sacha Guitry"
+  },
+  {
+   "subject": "My Father Was Right",
+   "object": "Sacha Guitry"
+  },
+  {
+   "subject": "The Children of Noisy Village",
+   "object": "Astrid Lindgren"
+  },
+  {
+   "subject": "Världens bästa Karlsson",
+   "object": "Astrid Lindgren"
+  },
+  {
+   "subject": "Du är inte klok, Madicken",
+   "object": "Astrid Lindgren"
+  },
+  {
+   "subject": "Labyrinth of Passion",
+   "object": "Pedro Almodóvar"
+  },
+  {
+   "subject": "Julieta",
+   "object": "Pedro Almodóvar"
+  },
+  {
+   "subject": "Pepi, Luci, Bom",
+   "object": "Pedro Almodóvar"
+  },
+  {
+   "subject": "How Could You, Jean?",
+   "object": "Frances Marion"
+  },
+  {
+   "subject": "Min and Bill",
+   "object": "Frances Marion"
+  },
+  {
+   "subject": "Mistigri",
+   "object": "Marcel Achard"
+  },
+  {
+   "subject": "Cocoanut",
+   "object": "Marcel Achard"
+  },
+  {
+   "subject": "The Flying Squad",
+   "object": "Edgar Wallace"
+  },
+  {
+   "subject": "The Crimson Circle",
+   "object": "Edgar Wallace"
+  },
+  {
+   "subject": "To Oblige a Lady",
+   "object": "Edgar Wallace"
+  },
+  {
+   "subject": "Da Sweet Blood of Jesus",
+   "object": "Spike Lee"
+  },
+  {
+   "subject": "Kobe Doin' Work",
+   "object": "Spike Lee"
+  },
+  {
+   "subject": "He Got Game",
+   "object": "Spike Lee"
+  },
+  {
+   "subject": "24 Frames",
+   "object": "Abbas Kiarostami"
+  },
+  {
+   "subject": "ABC Africa",
+   "object": "Abbas Kiarostami"
+  },
+  {
+   "subject": "Taste of Cherry",
+   "object": "Abbas Kiarostami"
+  },
+  {
+   "subject": "Life Love Death",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "Innocents with Dirty Hands",
+   "object": "Claude Chabrol"
+  },
+  {
+   "subject": "Roman de Gare",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "Us Two",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "A Girl Cut in Two",
+   "object": "Claude Chabrol"
+  },
+  {
+   "subject": "Viva la vie",
+   "object": "Claude Lelouch"
+  },
+  {
+   "subject": "Mighty Aphrodite",
+   "object": "Woody Allen"
+  },
+  {
+   "subject": "Celebrity",
+   "object": "Woody Allen"
+  },
+  {
+   "subject": "Zelig",
+   "object": "Woody Allen"
+  },
+  {
+   "subject": "Even Dwarfs Started Small",
+   "object": "Werner Herzog"
+  },
+  {
+   "subject": "Little Dieter Needs to Fly",
+   "object": "Werner Herzog"
+  },
+  {
+   "subject": "Nosferatu the Vampyre",
+   "object": "Werner Herzog"
+  },
+  {
+   "subject": "Cow Days",
+   "object": "Trey Parker"
+  },
+  {
+   "subject": "Sexual Harassment Panda",
+   "object": "Trey Parker"
+  },
+  {
+   "subject": "Cat Orgy",
+   "object": "Trey Parker"
+  },
+  {
+   "subject": "The Astronomer's Dream",
+   "object": "Georges Méliès"
+  },
+  {
+   "subject": "Le cauchemar",
+   "object": "Georges Méliès"
+  },
+  {
+   "subject": "The Temptation of Saint Anthony",
+   "object": "Georges Méliès"
+  },
+  {
+   "subject": "Lights in the Dusk",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Likaiset kädet",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Total Balalaika Show",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Bohemian Life",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Rocky VI",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Leningrad Cowboys Go America",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Shadows in Paradise",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Calamari Union",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Other Side of Hope",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Drifting Clouds",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Match Factory Girl",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "Hamlet Goes Business",
+   "object": "Aki Kaurismäki"
+  },
+  {
+   "subject": "The Battle at Elderbush Gulch",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Tavern Keeper's Daughter",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Those Awful Hats",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Hearts of the World",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Avenging Conscience",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Balked at the Altar",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "A Wreath in Time",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Orphans of the Storm",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Red Man and the Child",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Money Mad",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "The Black Viper",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "Isn't Life Wonderful",
+   "object": "D. W. Griffith"
+  },
+  {
+   "subject": "I Only Want You To Love Me",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "In a Year of 13 Moons",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Whity",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Fox and His Friends",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Gods of the Plague",
+   "object": "Rainer Werner Fassbinder"
+  },
+  {
+   "subject": "Das kleine Chaos",
+   "object": "Rainer Werner Fassbinder"
+  }
+ ]
+}

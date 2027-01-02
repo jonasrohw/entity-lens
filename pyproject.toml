@@ -57,7 +57,7 @@ ignore = ["ANN401", "ARG001", "ARG002", "COM812", "CPY001", "D", "ERA001", "FIX"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN", "ARG", "INP001", "PLR2004", "S", "SLF001"]
-"src/entity_lens/scheduler.py" = ["S603", "S607"]
+"src/entity_lens/{scheduler,swap_dataset}.py" = ["S603", "S607"]
 
 [tool.ruff.lint.pylint]
 max-args = 8

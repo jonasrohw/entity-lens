@@ -1,0 +1,614 @@
+{
+ "name": "Athlete → sport",
+ "prompt_templates": [
+  "{} is associated with"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Athlete",
+  "range_name": "sport",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "PTBC Storm English Open",
+   "object": "ten-pin bowling"
+  },
+  {
+   "subject": "Gripen Trollhättan BK",
+   "object": "bandy"
+  },
+  {
+   "subject": "Tiger Shroff",
+   "object": "taekwondo"
+  },
+  {
+   "subject": "Frans Mohede",
+   "object": "Muay Thai"
+  },
+  {
+   "subject": "Everyone's Hero",
+   "object": "baseball"
+  },
+  {
+   "subject": "Morihiro Saito",
+   "object": "aikido"
+  },
+  {
+   "subject": "Jordi Torras Badosa",
+   "object": "futsal"
+  },
+  {
+   "subject": "Pooja Kadian",
+   "object": "wushu"
+  },
+  {
+   "subject": "Robert Alt",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Raymond van Barneveld",
+   "object": "darts"
+  },
+  {
+   "subject": "Steffi Walter",
+   "object": "luge"
+  },
+  {
+   "subject": "Matthias Baumann",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Saulo Sarmiento",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Ajit Pal Singh",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Emma Snowsill",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Rich Piana",
+   "object": "bodybuilding"
+  },
+  {
+   "subject": "Terunofuji Haruo",
+   "object": "sumo"
+  },
+  {
+   "subject": "Kjetil Borch",
+   "object": "rowing"
+  },
+  {
+   "subject": "Péter Biros",
+   "object": "water polo"
+  },
+  {
+   "subject": "Damon Hill",
+   "object": "auto racing"
+  },
+  {
+   "subject": "Sakshi Malik",
+   "object": "freestyle wrestling"
+  },
+  {
+   "subject": "Davit Modzmanashvili",
+   "object": "freestyle wrestling"
+  },
+  {
+   "subject": "Hanna Huskova",
+   "object": "freestyle skiing"
+  },
+  {
+   "subject": "Cory Booker",
+   "object": "American football"
+  },
+  {
+   "subject": "Lee Yong-dae",
+   "object": "badminton"
+  },
+  {
+   "subject": "John Parrott",
+   "object": "snooker"
+  },
+  {
+   "subject": "Rachel Dunn",
+   "object": "netball"
+  },
+  {
+   "subject": "Marcus Stephen",
+   "object": "weightlifting"
+  },
+  {
+   "subject": "Petra Majdič",
+   "object": "cross-country skiing"
+  },
+  {
+   "subject": "Mauro Nespoli",
+   "object": "archery"
+  },
+  {
+   "subject": "Khaltmaagiin Battulga",
+   "object": "judo"
+  },
+  {
+   "subject": "Or Aviram",
+   "object": "ten-pin bowling"
+  },
+  {
+   "subject": "Dzinara Alimbekava",
+   "object": "biathlon"
+  },
+  {
+   "subject": "Junko Tabei",
+   "object": "mountaineering"
+  },
+  {
+   "subject": "Zsuzsanna Vörös",
+   "object": "modern pentathlon"
+  },
+  {
+   "subject": "Bryan Danielson",
+   "object": "professional wrestling"
+  },
+  {
+   "subject": "Vodnik",
+   "object": "bandy"
+  },
+  {
+   "subject": "Shizuka Arakawa",
+   "object": "figure skating"
+  },
+  {
+   "subject": "Murad Machaev",
+   "object": "Sambo"
+  },
+  {
+   "subject": "Nur Tatar",
+   "object": "taekwondo"
+  },
+  {
+   "subject": "Yoel Romero",
+   "object": "mixed martial arts"
+  },
+  {
+   "subject": "Elfstedentocht 1985",
+   "object": "ice skating"
+  },
+  {
+   "subject": "Musashi",
+   "object": "kickboxing"
+  },
+  {
+   "subject": "Kateřina Emmons",
+   "object": "shooting sport"
+  },
+  {
+   "subject": "Natalie Cook",
+   "object": "beach volleyball"
+  },
+  {
+   "subject": "Redmond Gerard",
+   "object": "snowboarding"
+  },
+  {
+   "subject": "Michel Fournier",
+   "object": "skydiving"
+  },
+  {
+   "subject": "Clarence Abbott",
+   "object": "Australian rules football"
+  },
+  {
+   "subject": "Davor Štefanek",
+   "object": "Greco-Roman wrestling"
+  },
+  {
+   "subject": "Hope Rotherham",
+   "object": "croquet"
+  },
+  {
+   "subject": "Buakaw Banchamek",
+   "object": "Muay Thai"
+  },
+  {
+   "subject": "Adam Gordon",
+   "object": "horse racing"
+  },
+  {
+   "subject": "Gary Player",
+   "object": "golf"
+  },
+  {
+   "subject": "Stephen Crane",
+   "object": "baseball"
+  },
+  {
+   "subject": "Jiang Tingting",
+   "object": "synchronized swimming"
+  },
+  {
+   "subject": "Avan Jogia",
+   "object": "karate"
+  },
+  {
+   "subject": "Bulgaria at the Olympics",
+   "object": "Olympic sport"
+  },
+  {
+   "subject": "Anastasia Maksimova",
+   "object": "rhythmic gymnastics"
+  },
+  {
+   "subject": "Piotr Myszka",
+   "object": "windsurfing"
+  },
+  {
+   "subject": "Eddie \"The Eagle\" Edwards",
+   "object": "ski jumping"
+  },
+  {
+   "subject": "David Carnegie, 11th Earl of Northesk",
+   "object": "skeleton"
+  },
+  {
+   "subject": "Vitaly Scherbo",
+   "object": "artistic gymnastics"
+  },
+  {
+   "subject": "WeatherTech Raceway Laguna Seca",
+   "object": "motorcycle sport"
+  },
+  {
+   "subject": "Nürburgring",
+   "object": "motorsport"
+  },
+  {
+   "subject": "Stacy Peralta",
+   "object": "skateboarding"
+  },
+  {
+   "subject": "Flower of Scotland",
+   "object": "rugby union"
+  },
+  {
+   "subject": "Geno Segers",
+   "object": "rugby league"
+  },
+  {
+   "subject": "Jonny Wilkinson",
+   "object": "rugby union"
+  },
+  {
+   "subject": "Stade Français Rugby",
+   "object": "rugby union"
+  },
+  {
+   "subject": "Igor Figueiredo",
+   "object": "cue sports"
+  },
+  {
+   "subject": "Jansher Khan",
+   "object": "squash"
+  },
+  {
+   "subject": "Johannes Rydzek",
+   "object": "Nordic combined"
+  },
+  {
+   "subject": "Kazi Yunus Ahmed",
+   "object": "kabaddi"
+  },
+  {
+   "subject": "DreamHack",
+   "object": "esports"
+  },
+  {
+   "subject": "Henri Pintens",
+   "object": "tug of war"
+  },
+  {
+   "subject": "Seán Flanagan",
+   "object": "Gaelic football"
+  },
+  {
+   "subject": "August Horch",
+   "object": "rallying"
+  },
+  {
+   "subject": "Gearóid McInerney",
+   "object": "hurling"
+  },
+  {
+   "subject": "Atsumi Mana",
+   "object": "softball"
+  },
+  {
+   "subject": "Abel Lago",
+   "object": "kite surfing"
+  },
+  {
+   "subject": "Seiseki Abe",
+   "object": "aikido"
+  },
+  {
+   "subject": "Masatomi Ikeda",
+   "object": "aikido"
+  },
+  {
+   "subject": "Mitsugi Saotome",
+   "object": "aikido"
+  },
+  {
+   "subject": "Kisshomaru Ueshiba",
+   "object": "aikido"
+  },
+  {
+   "subject": "Emma Hwang",
+   "object": "aikido"
+  },
+  {
+   "subject": "Keizō Obuchi",
+   "object": "aikido"
+  },
+  {
+   "subject": "Aikikai",
+   "object": "aikido"
+  },
+  {
+   "subject": "Sporting CP",
+   "object": "futsal"
+  },
+  {
+   "subject": "Canoas Sport Club",
+   "object": "futsal"
+  },
+  {
+   "subject": "AD Sala 10",
+   "object": "futsal"
+  },
+  {
+   "subject": "MFK Viz-Sinara Yekaterinburg",
+   "object": "futsal"
+  },
+  {
+   "subject": "Iberia Star",
+   "object": "futsal"
+  },
+  {
+   "subject": "MFK KPRF",
+   "object": "futsal"
+  },
+  {
+   "subject": "Era-Pack Chrudim",
+   "object": "futsal"
+  },
+  {
+   "subject": "Mok Uen Ying Juanita",
+   "object": "wushu"
+  },
+  {
+   "subject": "Mohsen Mohammadseifi",
+   "object": "wushu"
+  },
+  {
+   "subject": "Wu Zhaohua",
+   "object": "wushu"
+  },
+  {
+   "subject": "Lindswell Kwok",
+   "object": "wushu"
+  },
+  {
+   "subject": "HE Jingde",
+   "object": "wushu"
+  },
+  {
+   "subject": "Jade Xu",
+   "object": "wushu"
+  },
+  {
+   "subject": "Soheila Mansourian",
+   "object": "wushu"
+  },
+  {
+   "subject": "Harald Czudaj",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Richard Adjei",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Cool Runnings",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Bogdan Musioł",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Joseph Benz",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Dietmar Schauerhammer",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Candy Bauer",
+   "object": "bobsleigh"
+  },
+  {
+   "subject": "Vincent van der Voort",
+   "object": "darts"
+  },
+  {
+   "subject": "Clubhouse Games",
+   "object": "darts"
+  },
+  {
+   "subject": "Martin Adams",
+   "object": "darts"
+  },
+  {
+   "subject": "Nine-dart finish",
+   "object": "darts"
+  },
+  {
+   "subject": "Terry Jenkins",
+   "object": "darts"
+  },
+  {
+   "subject": "Dennis Priestley",
+   "object": "darts"
+  },
+  {
+   "subject": "Mikuru Suzuki",
+   "object": "darts"
+  },
+  {
+   "subject": "Silke Kraushaar-Pielach",
+   "object": "luge"
+  },
+  {
+   "subject": "Johannes Ludwig",
+   "object": "luge"
+  },
+  {
+   "subject": "Nodar Kumaritashvili",
+   "object": "luge"
+  },
+  {
+   "subject": "Tobias Arlt",
+   "object": "luge"
+  },
+  {
+   "subject": "Albert Demtschenko",
+   "object": "luge"
+  },
+  {
+   "subject": "Natalie Geisenberger",
+   "object": "luge"
+  },
+  {
+   "subject": "Doris Neuner",
+   "object": "luge"
+  },
+  {
+   "subject": "Folke Frölén",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Ernst Casparsson",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Andrew Hoy",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Torrance Fleischmann",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Gustaf Dyrsch",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Alessandro Alvisi",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Henric Horn af Åminne",
+   "object": "equestrianism"
+  },
+  {
+   "subject": "Yury Biryukov",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Askold Zapashny",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Marceline Orbes",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "James Thiérrée",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Rossa Matilda Richter",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Yvo Antoni",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Igor Mamenko",
+   "object": "acrobatics"
+  },
+  {
+   "subject": "Kelly Jonker",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Hockey World Cup",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Eva de Goede",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Riverbank Arena",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Noel Barrionuevo",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Hockey Champions Trophy",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Delfina Merino",
+   "object": "field hockey"
+  },
+  {
+   "subject": "Katie Zaferes",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Jan Řehula",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Michellie Jones",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Gwen Jorgensen",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Team Hoyt",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Helen Jenkins",
+   "object": "triathlon"
+  },
+  {
+   "subject": "Vincent Luis",
+   "object": "triathlon"
+  }
+ ]
+}

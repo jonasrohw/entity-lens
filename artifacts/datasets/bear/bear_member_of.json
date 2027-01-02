@@ -1,0 +1,614 @@
+{
+ "name": "Person → organization",
+ "prompt_templates": [
+  "{} is member of the"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "organization",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Raidió Teilifís Éireann",
+   "object": "European Broadcasting Union"
+  },
+  {
+   "subject": "Susan Landau",
+   "object": "Association for Computing Machinery"
+  },
+  {
+   "subject": "Francesco Melzi d'Eril",
+   "object": "Accademia della Crusca"
+  },
+  {
+   "subject": "Laskarina Bouboulina",
+   "object": "Filiki Eteria"
+  },
+  {
+   "subject": "Dave Panichi",
+   "object": "Blood, Sweat & Tears"
+  },
+  {
+   "subject": "Michał Jerzy Mniszech",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Rena Katō",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Luca Valerio",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Ángel Otaegui",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Vere Bird",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Mittelbergheim",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Lapp-Lisa",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Werner Haase",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "María Domínguez",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Paul Troost",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Socotra Archipelago",
+   "object": "Man and the Biosphere Programme"
+  },
+  {
+   "subject": "Prince Henri of Orléans",
+   "object": "freemasonry"
+  },
+  {
+   "subject": "Robert L. Howard",
+   "object": "United States Army Special Forces"
+  },
+  {
+   "subject": "Karen Vogtmann",
+   "object": "American Mathematical Society"
+  },
+  {
+   "subject": "Doron Zeilberger",
+   "object": "American Mathematical Society"
+  },
+  {
+   "subject": "Herbert Schiller",
+   "object": "American Association for the Advancement of Science"
+  },
+  {
+   "subject": "Inge Viett",
+   "object": "Red Army Faction"
+  },
+  {
+   "subject": "Mayo Clinic",
+   "object": "World Wide Web Consortium"
+  },
+  {
+   "subject": "Richard Walther Darré",
+   "object": "Schutzstaffel"
+  },
+  {
+   "subject": "Warren Kimbro",
+   "object": "Black Panther Party"
+  },
+  {
+   "subject": "Carl Reichenbach",
+   "object": "German Academy of Sciences Leopoldina"
+  },
+  {
+   "subject": "Amihai Mazar",
+   "object": "Israel Academy of Sciences and Humanities"
+  },
+  {
+   "subject": "Roland Bacon",
+   "object": "International Astronomical Union"
+  },
+  {
+   "subject": "Albert II, Prince of Monaco",
+   "object": "International Olympic Committee"
+  },
+  {
+   "subject": "Walery Antoni Wróblewski",
+   "object": "International Workingmen's Association"
+  },
+  {
+   "subject": "Paul Robin",
+   "object": "International Workingmen's Association"
+  },
+  {
+   "subject": "DR",
+   "object": "European Broadcasting Union"
+  },
+  {
+   "subject": "Unser Land",
+   "object": "European Free Alliance"
+  },
+  {
+   "subject": "VGTRK",
+   "object": "European Broadcasting Union"
+  },
+  {
+   "subject": "BHRT",
+   "object": "European Broadcasting Union"
+  },
+  {
+   "subject": "Stuart Hall",
+   "object": "British Academy"
+  },
+  {
+   "subject": "Solange Sanfourche",
+   "object": "French Resistance"
+  },
+  {
+   "subject": "Jacques Charles Dupont de l'Eure",
+   "object": "Council of Five Hundred"
+  },
+  {
+   "subject": "Gottfried Ungerboeck",
+   "object": "Institute of Electrical and Electronics Engineers"
+  },
+  {
+   "subject": "Gerard Salton",
+   "object": "Association for Computing Machinery"
+  },
+  {
+   "subject": "Max Kohnstamm",
+   "object": "Club of Rome"
+  },
+  {
+   "subject": "Margaret Ashton",
+   "object": "Women's International League for Peace and Freedom"
+  },
+  {
+   "subject": "Vincenzo da Filicaja",
+   "object": "Accademia della Crusca"
+  },
+  {
+   "subject": "Antoine Galland",
+   "object": "Académie des Inscriptions et Belles-Lettres"
+  },
+  {
+   "subject": "Felipe Fernández-Armesto",
+   "object": "Academia Europaea"
+  },
+  {
+   "subject": "Koen Geens",
+   "object": "Academia Europaea"
+  },
+  {
+   "subject": "Michel Wieviorka",
+   "object": "Academia Europaea"
+  },
+  {
+   "subject": "Ayşe Erzan",
+   "object": "Academia Europaea"
+  },
+  {
+   "subject": "Fuad I of Egypt",
+   "object": "Académie des Inscriptions et Belles-Lettres"
+  },
+  {
+   "subject": "Edward Szuster",
+   "object": "Armia Krajowa"
+  },
+  {
+   "subject": "Antonio Pérez Goyena",
+   "object": "Society of Jesus"
+  },
+  {
+   "subject": "Magna Carta",
+   "object": "Memory of the World"
+  },
+  {
+   "subject": "Korea Exchange",
+   "object": "Linux Foundation"
+  },
+  {
+   "subject": "Carlo Minnaja",
+   "object": "Academy of Esperanto"
+  },
+  {
+   "subject": "Glenda Jackson",
+   "object": "Royal Shakespeare Company"
+  },
+  {
+   "subject": "Theodoros Kolokotronis",
+   "object": "Filiki Eteria"
+  },
+  {
+   "subject": "Saxe-Weimar",
+   "object": "Holy Roman Empire"
+  },
+  {
+   "subject": "Ludwig von Brenner",
+   "object": "Berlin Philharmonic"
+  },
+  {
+   "subject": "Jim Fielder",
+   "object": "Blood, Sweat & Tears"
+  },
+  {
+   "subject": "Claudette Colvin",
+   "object": "NAACP"
+  },
+  {
+   "subject": "John A. Macdonald",
+   "object": "Orange Order"
+  },
+  {
+   "subject": "Grażyna Staniszewska",
+   "object": "Solidarity"
+  },
+  {
+   "subject": "Cecil Charles Goldsmith",
+   "object": "Universal Esperanto Association"
+  },
+  {
+   "subject": "John Perkins",
+   "object": "Peace Corps"
+  },
+  {
+   "subject": "Viktor Bondarev",
+   "object": "Federation Council"
+  },
+  {
+   "subject": "Jesper Svenbro",
+   "object": "Swedish Academy"
+  },
+  {
+   "subject": "Theodore Gilmore Bilbo",
+   "object": "Ku Klux Klan"
+  },
+  {
+   "subject": "João Gualberto Calatroni",
+   "object": "Communist Party of Brazil"
+  },
+  {
+   "subject": "Avelino González Mallada",
+   "object": "Confederación Nacional del Trabajo"
+  },
+  {
+   "subject": "Kurt Malangré",
+   "object": "Prelature of the Holy Cross and Opus Dei"
+  },
+  {
+   "subject": "Nasser al-Shaer",
+   "object": "Hamas"
+  },
+  {
+   "subject": "John Jenner Weir",
+   "object": "Zoological Society of London"
+  },
+  {
+   "subject": "Róbert Nagy",
+   "object": "Vienna Philharmonic Orchestra"
+  },
+  {
+   "subject": "APOEL F.C.",
+   "object": "Cyprus Football Association"
+  },
+  {
+   "subject": "Johann Karl August Musäus",
+   "object": "Illuminati"
+  },
+  {
+   "subject": "Pavel Bém",
+   "object": "scouting"
+  },
+  {
+   "subject": "Owen Carron",
+   "object": "Provisional Irish Republican Army"
+  },
+  {
+   "subject": "Kandiah Balasegaran",
+   "object": "Liberation Tigers of Tamil Eelam"
+  },
+  {
+   "subject": "Mikhail Zoshchenko",
+   "object": "USSR Union of Writers"
+  },
+  {
+   "subject": "Aliashraf Abdulhuseyn oglu Alizade",
+   "object": "Azerbaijan National Academy of Sciences"
+  },
+  {
+   "subject": "Marin Sorescu",
+   "object": "Romanian Academy"
+  },
+  {
+   "subject": "Robert Fico",
+   "object": "Parliamentary Assembly of the Council of Europe"
+  },
+  {
+   "subject": "Gueorgui Pinkhassov",
+   "object": "Magnum Photos"
+  },
+  {
+   "subject": "Emil Steinbach",
+   "object": "Institut de Droit International"
+  },
+  {
+   "subject": "Michał Hieronim Radziwiłł",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Domenico Merlini",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Jakub Jasiński",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Józef Aleksander Lubomirski",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Jan Henryk Dąbrowski",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Theodosius Rostocki",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Józef Zabiełło",
+   "object": "Targowica Confederation"
+  },
+  {
+   "subject": "Mai Oshima",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Megumi Ohori",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Mariya Nagao",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Anna Iriyama",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Mariya Suzuki",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Tomomi Itano",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Mion Mukaichi",
+   "object": "AKB48"
+  },
+  {
+   "subject": "Heinrich Dernburg",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Emilio Chiovenda",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Emanuele Severino",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Luigi Fantappiè",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Alfredo Capelli",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Riccardo Bacchelli",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Umberto Cagni",
+   "object": "Lincean Academy"
+  },
+  {
+   "subject": "Eneko Zarrabeitia",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Arkaitz Goikoetxea",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Txomin Ziluaga",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Iñaki Sarasketa",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Josu Urrutikoetxea",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Francisco Javier López Peña",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Mikel Lejarza",
+   "object": "Euskadi Ta Askatasuna"
+  },
+  {
+   "subject": "Bramwell Booth",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Estaing",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Belvès",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Domme",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Edward Higgins",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Sainte-Agnès",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Charroux",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Wilfred Kitching",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Coaraze",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Moustiers-Sainte-Marie",
+   "object": "The Most Beautiful Villages of France"
+  },
+  {
+   "subject": "Majken Johansson",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Arnold Brown",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Bramwell Tillsley",
+   "object": "The Salvation Army"
+  },
+  {
+   "subject": "Rudolf Harbig",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Arthur Nebe",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Wilhelm Schepmann",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Hanns Kerrl",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Otto Nerz",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Gerhard Gentzen",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Baldur von Schirach",
+   "object": "Sturmabteilung"
+  },
+  {
+   "subject": "Fernando Moraleda Quílez",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Isaías Carrasco",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Ramón González Peña",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "José Alarcón Herrero",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Teodomiro Menéndez",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "José Luis Rodríguez Zapatero",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Indalecio Prieto",
+   "object": "Unión General de Trabajadores"
+  },
+  {
+   "subject": "Adolf Rading",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Julius Klinger",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Edmund Kesting",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Adolf Arndt",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Heinrich Lauterbach",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "János Nádasdy",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Adolf Behne",
+   "object": "Deutscher Werkbund"
+  },
+  {
+   "subject": "Sinharaja Forest Reserve",
+   "object": "Man and the Biosphere Programme"
+  },
+  {
+   "subject": "Babia Góra",
+   "object": "Man and the Biosphere Programme"
+  },
+  {
+   "subject": "Sikhote-Alin",
+   "object": "Man and the Biosphere Programme"
+  },
+  {
+   "subject": "Białowieża Forest",
+   "object": "Man and the Biosphere Programme"
+  }
+ ]
+}

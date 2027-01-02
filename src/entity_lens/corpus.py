@@ -651,6 +651,10 @@ def _write_csv(path: Path, header: Sequence[str], rows: Sequence[Sequence[object
     _atomic_write(path, buffer.getvalue().encode())
 
 
+def scan_record_path(project: Project) -> Path:
+    return project.artifacts / "corpus" / "scan.json"
+
+
 def facts(project: Project) -> Path:
     config, words, current, progress = _prepare(project)
     unfinished = [shard.key for shard in current if shard.key not in progress.completed]
@@ -687,5 +691,5 @@ def facts(project: Project) -> Path:
         facts=len(words.facts),
         fingerprint=progress.signature,
     )
-    _atomic_write(output / "scan.json", (record.model_dump_json(indent=1) + "\n").encode())
+    _atomic_write(scan_record_path(project), (record.model_dump_json(indent=1) + "\n").encode())
     return output / "facts.csv"

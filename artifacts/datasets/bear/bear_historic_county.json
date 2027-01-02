@@ -1,0 +1,614 @@
+{
+ "name": "Place → historic county",
+ "prompt_templates": [
+  "{} is located in the historic county of"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Place",
+  "range_name": "historic county",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Raharney",
+   "object": "County Westmeath"
+  },
+  {
+   "subject": "Cardigan Castle",
+   "object": "Cardiganshire"
+  },
+  {
+   "subject": "Rhosllanerchrugog",
+   "object": "Denbighshire"
+  },
+  {
+   "subject": "Thurso Bay",
+   "object": "Caithness"
+  },
+  {
+   "subject": "Newbridge-on-Wye",
+   "object": "Radnorshire"
+  },
+  {
+   "subject": "Dornoch Firth",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "River Ayr",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Balnuaran of Clava",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Glenluce",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Craigmaroinn",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "St Kilda",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Bonnybridge",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Vaila",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Port Ellen",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Mount Stuart House",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Stones of Stenness",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Rogiet",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Kendal",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Giant's Causeway",
+   "object": "County Antrim"
+  },
+  {
+   "subject": "Mullaghcleevaun",
+   "object": "County Wicklow"
+  },
+  {
+   "subject": "Achill Island",
+   "object": "County Mayo"
+  },
+  {
+   "subject": "Monasterevin",
+   "object": "County Kildare"
+  },
+  {
+   "subject": "Toome",
+   "object": "County Antrim"
+  },
+  {
+   "subject": "Moville",
+   "object": "County Donegal"
+  },
+  {
+   "subject": "Ballitore",
+   "object": "County Kildare"
+  },
+  {
+   "subject": "Athleague",
+   "object": "County Roscommon"
+  },
+  {
+   "subject": "Rathlin Island",
+   "object": "County Antrim"
+  },
+  {
+   "subject": "Altamont House",
+   "object": "County Carlow"
+  },
+  {
+   "subject": "Penbryn",
+   "object": "Cardiganshire"
+  },
+  {
+   "subject": "Peterhouse",
+   "object": "Cambridgeshire"
+  },
+  {
+   "subject": "RAF Kinloss",
+   "object": "Morayshire"
+  },
+  {
+   "subject": "Talsarnau",
+   "object": "Merionethshire"
+  },
+  {
+   "subject": "Eye Water",
+   "object": "Berwickshire"
+  },
+  {
+   "subject": "Llanfair Talhaiarn",
+   "object": "Denbighshire"
+  },
+  {
+   "subject": "Brecon Cathedral",
+   "object": "Brecknockshire"
+  },
+  {
+   "subject": "St Paul's Cathedral",
+   "object": "Middlesex"
+  },
+  {
+   "subject": "Giffnock",
+   "object": "Renfrewshire"
+  },
+  {
+   "subject": "Scrabster",
+   "object": "Caithness"
+  },
+  {
+   "subject": "Pwllheli",
+   "object": "Caernarfonshire"
+  },
+  {
+   "subject": "Capel Curig",
+   "object": "Caernarfonshire"
+  },
+  {
+   "subject": "Cromarty Firth",
+   "object": "Ross-shire"
+  },
+  {
+   "subject": "Painscastle",
+   "object": "Radnorshire"
+  },
+  {
+   "subject": "Keith railway station",
+   "object": "Banffshire"
+  },
+  {
+   "subject": "Southern Upland Way",
+   "object": "Selkirkshire"
+  },
+  {
+   "subject": "Balado",
+   "object": "Kinross-shire"
+  },
+  {
+   "subject": "2014 World Mixed Doubles Curling Championship",
+   "object": "Kirkcudbrightshire"
+  },
+  {
+   "subject": "University of Strathclyde",
+   "object": "Lanarkshire"
+  },
+  {
+   "subject": "Birkhall",
+   "object": "Aberdeenshire"
+  },
+  {
+   "subject": "Carno",
+   "object": "Montgomeryshire"
+  },
+  {
+   "subject": "Cambridgeshire",
+   "object": "Huntingdonshire"
+  },
+  {
+   "subject": "Doncaster",
+   "object": "Yorkshire"
+  },
+  {
+   "subject": "Northop",
+   "object": "Flintshire"
+  },
+  {
+   "subject": "Southern Uplands",
+   "object": "Dumfriesshire"
+  },
+  {
+   "subject": "Haywards Heath",
+   "object": "Sussex"
+  },
+  {
+   "subject": "Newcastleton",
+   "object": "Roxburghshire"
+  },
+  {
+   "subject": "Tintagel",
+   "object": "Cornwall"
+  },
+  {
+   "subject": "Tonypandy",
+   "object": "Glamorgan"
+  },
+  {
+   "subject": "Bottle Island",
+   "object": "Cromartyshire"
+  },
+  {
+   "subject": "Bowness-on-Solway",
+   "object": "Cumberland"
+  },
+  {
+   "subject": "Eddleston Water",
+   "object": "Peeblesshire"
+  },
+  {
+   "subject": "Handa Island",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Loch Assynt",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Clynelish Distillery",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Eas a' Chual Aluinn",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Kinlochbervie",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Suilven",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Dunrobin Castle",
+   "object": "Sutherland"
+  },
+  {
+   "subject": "Glasgow Prestwick Airport",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "River Nith",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Patna",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Crosshouse",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Dalrymple",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Skelmorlie",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Turnberry",
+   "object": "Ayrshire"
+  },
+  {
+   "subject": "Nairn Academy",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Piperhill",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Culcharry",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Nairn Castle",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Cawdor Castle",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Nairn County F.C.",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Boath House",
+   "object": "Nairnshire"
+  },
+  {
+   "subject": "Newton Stewart",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Whithorn Priory",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Machars",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Killantringan Lighthouse",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Isle of Whithorn",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Rhins of Galloway",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Monreith",
+   "object": "Wigtownshire"
+  },
+  {
+   "subject": "Inverbervie",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Stonehaven",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Fetteresso Castle",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Dunnottar Castle",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Torry",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Fettercairn distillery",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Bervie Water",
+   "object": "Kincardineshire"
+  },
+  {
+   "subject": "Benbecula",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Vatersay",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Grampian Mountains",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Isle of Raasay",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Hebrides",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Caledonian Canal",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "Eigg",
+   "object": "Inverness-shire"
+  },
+  {
+   "subject": "The Kelpies",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Banknock",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Torrance",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Avonbridge",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Falkirk Wheel",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Inchfad",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Stirling Castle",
+   "object": "Stirlingshire"
+  },
+  {
+   "subject": "Scalloway",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Housay",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Muness Castle",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Isle of Noss",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "West Burra",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Sullom Voe",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Muckle Roe",
+   "object": "Shetland Islands"
+  },
+  {
+   "subject": "Isle of Mull",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Dunoon",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Ballachulish",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Colonsay",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Kinlochleven",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Canna",
+   "object": "Argyll"
+  },
+  {
+   "subject": "Staffa",
+   "object": "Argyll"
+  },
+  {
+   "subject": "The Cumbraes",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Cìr Mhòr",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Kilbrannan Sound",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Arran distillery",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Sannox",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Little Cumbrae Castle",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Millport",
+   "object": "Buteshire"
+  },
+  {
+   "subject": "Lamb Holm",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Mainland",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Burray",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Old Man of Hoy",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Graemsay",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Rousay",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Faray",
+   "object": "Orkney Islands"
+  },
+  {
+   "subject": "Llantilio Crossenny",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Abersychan",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Pontllanfraith",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Trellech",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Monnow Bridge",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Tredegar",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "Caerleon",
+   "object": "Monmouthshire"
+  },
+  {
+   "subject": "King's Meaburn",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Bowness-on-Windermere",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Firbank",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Natland",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Arnside",
+   "object": "Westmorland"
+  },
+  {
+   "subject": "Kirkby Lonsdale",
+   "object": "Westmorland"
+  }
+ ]
+}

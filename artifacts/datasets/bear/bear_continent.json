@@ -1,0 +1,614 @@
+{
+ "name": "Place → continent",
+ "prompt_templates": [
+  "{} is located in"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Place",
+  "range_name": "continent",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Curaçao",
+   "object": "South America"
+  },
+  {
+   "subject": "Kano State",
+   "object": "Africa"
+  },
+  {
+   "subject": "Cape Colony",
+   "object": "Africa"
+  },
+  {
+   "subject": "Nanga Parbat",
+   "object": "Asia"
+  },
+  {
+   "subject": "Selenga River",
+   "object": "Asia"
+  },
+  {
+   "subject": "Vistula",
+   "object": "Europe"
+  },
+  {
+   "subject": "Naples",
+   "object": "Europe"
+  },
+  {
+   "subject": "Czechoslovakia",
+   "object": "Europe"
+  },
+  {
+   "subject": "Hungary",
+   "object": "Europe"
+  },
+  {
+   "subject": "Lisbon",
+   "object": "Europe"
+  },
+  {
+   "subject": "Saratov Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "France",
+   "object": "Europe"
+  },
+  {
+   "subject": "Albania",
+   "object": "Europe"
+  },
+  {
+   "subject": "Penza Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "Gaul",
+   "object": "Europe"
+  },
+  {
+   "subject": "Cape Breton Island",
+   "object": "North America"
+  },
+  {
+   "subject": "Boston",
+   "object": "North America"
+  },
+  {
+   "subject": "Pine Bluff",
+   "object": "North America"
+  },
+  {
+   "subject": "Markham",
+   "object": "North America"
+  },
+  {
+   "subject": "Northwest Territories",
+   "object": "North America"
+  },
+  {
+   "subject": "Durango",
+   "object": "North America"
+  },
+  {
+   "subject": "Walnut Creek",
+   "object": "North America"
+  },
+  {
+   "subject": "Trail of Tears",
+   "object": "North America"
+  },
+  {
+   "subject": "British Columbia",
+   "object": "North America"
+  },
+  {
+   "subject": "Yukon",
+   "object": "North America"
+  },
+  {
+   "subject": "Bío Bío River",
+   "object": "South America"
+  },
+  {
+   "subject": "Presidencia Roque Sáenz Peña",
+   "object": "South America"
+  },
+  {
+   "subject": "Puerto Natales",
+   "object": "South America"
+  },
+  {
+   "subject": "Iguazu River",
+   "object": "South America"
+  },
+  {
+   "subject": "Puerto Toro",
+   "object": "South America"
+  },
+  {
+   "subject": "Curitiba",
+   "object": "South America"
+  },
+  {
+   "subject": "Triple Frontier",
+   "object": "South America"
+  },
+  {
+   "subject": "Cuyuni River",
+   "object": "South America"
+  },
+  {
+   "subject": "Meta River",
+   "object": "South America"
+  },
+  {
+   "subject": "Ocaña",
+   "object": "South America"
+  },
+  {
+   "subject": "Liberia",
+   "object": "Africa"
+  },
+  {
+   "subject": "Italian Libya",
+   "object": "Africa"
+  },
+  {
+   "subject": "Emi Koussi",
+   "object": "Africa"
+  },
+  {
+   "subject": "Ifriqiya",
+   "object": "Africa"
+  },
+  {
+   "subject": "Mount Sinai",
+   "object": "Africa"
+  },
+  {
+   "subject": "Cape Coast",
+   "object": "Africa"
+  },
+  {
+   "subject": "Kasai River",
+   "object": "Africa"
+  },
+  {
+   "subject": "Ebonyi State",
+   "object": "Africa"
+  },
+  {
+   "subject": "Jubba River",
+   "object": "Africa"
+  },
+  {
+   "subject": "Koforidua",
+   "object": "Africa"
+  },
+  {
+   "subject": "Mount Ararat",
+   "object": "Asia"
+  },
+  {
+   "subject": "Kunlun Mountains",
+   "object": "Asia"
+  },
+  {
+   "subject": "Sulawesi",
+   "object": "Asia"
+  },
+  {
+   "subject": "Sumatra",
+   "object": "Asia"
+  },
+  {
+   "subject": "Gobi Desert",
+   "object": "Asia"
+  },
+  {
+   "subject": "Seljuk Empire",
+   "object": "Asia"
+  },
+  {
+   "subject": "Bhutan",
+   "object": "Asia"
+  },
+  {
+   "subject": "Damavand",
+   "object": "Asia"
+  },
+  {
+   "subject": "Zhou dynasty",
+   "object": "Asia"
+  },
+  {
+   "subject": "Jharkhand",
+   "object": "Asia"
+  },
+  {
+   "subject": "Leopold and Astrid Coast",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Greenwich Island",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Framheim",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Don Juan Pond",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Lake Vostok",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Hope Bay",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Drygalski Island",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Graham Land",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Princess Martha Coast",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Dumont d'Urville Station",
+   "object": "Antarctica"
+  },
+  {
+   "subject": "Mostar",
+   "object": "Europe"
+  },
+  {
+   "subject": "Paris",
+   "object": "Europe"
+  },
+  {
+   "subject": "Winterthur",
+   "object": "Europe"
+  },
+  {
+   "subject": "Elbe",
+   "object": "Europe"
+  },
+  {
+   "subject": "Craiova",
+   "object": "Europe"
+  },
+  {
+   "subject": "Brandenburg",
+   "object": "Europe"
+  },
+  {
+   "subject": "Mount Vesuvius",
+   "object": "Europe"
+  },
+  {
+   "subject": "Limburg",
+   "object": "Europe"
+  },
+  {
+   "subject": "Bern",
+   "object": "Europe"
+  },
+  {
+   "subject": "Prussia",
+   "object": "Europe"
+  },
+  {
+   "subject": "Ukraine",
+   "object": "Europe"
+  },
+  {
+   "subject": "Heathrow Airport",
+   "object": "Europe"
+  },
+  {
+   "subject": "Tallinn",
+   "object": "Europe"
+  },
+  {
+   "subject": "Italy",
+   "object": "Europe"
+  },
+  {
+   "subject": "Rhône",
+   "object": "Europe"
+  },
+  {
+   "subject": "Basque Country",
+   "object": "Europe"
+  },
+  {
+   "subject": "Poznań",
+   "object": "Europe"
+  },
+  {
+   "subject": "Greece",
+   "object": "Europe"
+  },
+  {
+   "subject": "Mari El Republic",
+   "object": "Europe"
+  },
+  {
+   "subject": "South Holland",
+   "object": "Europe"
+  },
+  {
+   "subject": "Northern Ireland",
+   "object": "Europe"
+  },
+  {
+   "subject": "River Thames",
+   "object": "Europe"
+  },
+  {
+   "subject": "Florence",
+   "object": "Europe"
+  },
+  {
+   "subject": "al-Andalus",
+   "object": "Europe"
+  },
+  {
+   "subject": "Germany",
+   "object": "Europe"
+  },
+  {
+   "subject": "Danube",
+   "object": "Europe"
+  },
+  {
+   "subject": "Geneva",
+   "object": "Europe"
+  },
+  {
+   "subject": "Alps",
+   "object": "Europe"
+  },
+  {
+   "subject": "Alcalá de Henares",
+   "object": "Europe"
+  },
+  {
+   "subject": "Zeeland",
+   "object": "Europe"
+  },
+  {
+   "subject": "Riga",
+   "object": "Europe"
+  },
+  {
+   "subject": "St. Gallen",
+   "object": "Europe"
+  },
+  {
+   "subject": "Salerno",
+   "object": "Europe"
+  },
+  {
+   "subject": "North Sea",
+   "object": "Europe"
+  },
+  {
+   "subject": "Belgorod",
+   "object": "Europe"
+  },
+  {
+   "subject": "Southampton",
+   "object": "Europe"
+  },
+  {
+   "subject": "Montenegro",
+   "object": "Europe"
+  },
+  {
+   "subject": "Sparta",
+   "object": "Europe"
+  },
+  {
+   "subject": "Slovakia",
+   "object": "Europe"
+  },
+  {
+   "subject": "German Democratic Republic",
+   "object": "Europe"
+  },
+  {
+   "subject": "Åland",
+   "object": "Europe"
+  },
+  {
+   "subject": "Baltic Sea",
+   "object": "Europe"
+  },
+  {
+   "subject": "Andorra",
+   "object": "Europe"
+  },
+  {
+   "subject": "Groningen",
+   "object": "Europe"
+  },
+  {
+   "subject": "German Empire",
+   "object": "Europe"
+  },
+  {
+   "subject": "Avezzano",
+   "object": "Europe"
+  },
+  {
+   "subject": "Moldova",
+   "object": "Europe"
+  },
+  {
+   "subject": "Canton of Neuchâtel",
+   "object": "Europe"
+  },
+  {
+   "subject": "Mont Blanc",
+   "object": "Europe"
+  },
+  {
+   "subject": "Moscow",
+   "object": "Europe"
+  },
+  {
+   "subject": "Toulouse",
+   "object": "Europe"
+  },
+  {
+   "subject": "North Brabant",
+   "object": "Europe"
+  },
+  {
+   "subject": "Flanders",
+   "object": "Europe"
+  },
+  {
+   "subject": "Zürich",
+   "object": "Europe"
+  },
+  {
+   "subject": "Republic of Tatarstan",
+   "object": "Europe"
+  },
+  {
+   "subject": "England",
+   "object": "Europe"
+  },
+  {
+   "subject": "Vatican City",
+   "object": "Europe"
+  },
+  {
+   "subject": "Athens",
+   "object": "Europe"
+  },
+  {
+   "subject": "Chuvash Republic",
+   "object": "Europe"
+  },
+  {
+   "subject": "Daugava River",
+   "object": "Europe"
+  },
+  {
+   "subject": "Tiber",
+   "object": "Europe"
+  },
+  {
+   "subject": "Isle of Man",
+   "object": "Europe"
+  },
+  {
+   "subject": "Rijeka",
+   "object": "Europe"
+  },
+  {
+   "subject": "Monaco",
+   "object": "Europe"
+  },
+  {
+   "subject": "Odessa",
+   "object": "Europe"
+  },
+  {
+   "subject": "Kuopio",
+   "object": "Europe"
+  },
+  {
+   "subject": "Astrakhan Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "Samara Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "English Channel",
+   "object": "Europe"
+  },
+  {
+   "subject": "Weimar Republic",
+   "object": "Europe"
+  },
+  {
+   "subject": "Switzerland",
+   "object": "Europe"
+  },
+  {
+   "subject": "Svalbard",
+   "object": "Europe"
+  },
+  {
+   "subject": "Leningrad Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "Republika Srpska",
+   "object": "Europe"
+  },
+  {
+   "subject": "Ulyanovsk Oblast",
+   "object": "Europe"
+  },
+  {
+   "subject": "City of Brussels",
+   "object": "Europe"
+  },
+  {
+   "subject": "Republic of Kalmykia",
+   "object": "Europe"
+  },
+  {
+   "subject": "Brussels Capital Region",
+   "object": "Europe"
+  },
+  {
+   "subject": "Volga",
+   "object": "Europe"
+  },
+  {
+   "subject": "Meuse",
+   "object": "Europe"
+  },
+  {
+   "subject": "Miskolc",
+   "object": "Europe"
+  },
+  {
+   "subject": "Catalonia",
+   "object": "Europe"
+  },
+  {
+   "subject": "Serbia",
+   "object": "Europe"
+  },
+  {
+   "subject": "London",
+   "object": "Europe"
+  },
+  {
+   "subject": "Udmurt Republic",
+   "object": "Europe"
+  }
+ ]
+}
