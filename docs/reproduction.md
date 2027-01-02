@@ -69,8 +69,6 @@ Stages skip outputs that exist, so a fresh run needs a new artifacts directory. 
   The paper drew all bootstrap samples from one random stream; this code seeds each comparison, so that its result does not depend on the others.
 - On the LRE dataset, the chance-corrected NEL correlations range from 0.56 to 0.77. The paper gives 0.56–0.78 for both lenses, which is the range of CEL.
 
-The numbers of arXiv version 1 come from an evaluation of all rows. They are reproducible at commit `851a5b8`.
-
 The tables in `artifacts/paper/tex` and the figure have the numbers of the paper's tables and figure, but not their exact layout.
 
 ## Limits
