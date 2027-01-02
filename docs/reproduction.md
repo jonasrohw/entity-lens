@@ -35,8 +35,8 @@ docker run --rm --gpus all --env HF_TOKEN --env ENTITY_LENS_ARTIFACTS_DIR=fresh 
   --volume "$HOME/.cache/huggingface:/root/.cache/huggingface" entity-lens all
 ```
 
-Stages skip outputs that exist, so a fresh run needs a new artifacts directory. Copying `artifacts/datasets/swap` keeps the saved Gemini calls; without them, the swap dataset is generated again and billed.
-A new Gemini run uses the caller's `gcloud` credentials and the project in `GOOGLE_CLOUD_PROJECT`, outside Docker.
+Stages skip outputs that exist, so a fresh run needs a new artifacts directory. Copy `artifacts/datasets/swap` too: the swap dataset is rebuilt from its saved Gemini calls.
+`entity-lens swap-dataset --generate` sends missing calls to Gemini, which costs money. It uses the caller's `gcloud` credentials and the project in `GOOGLE_CLOUD_PROJECT`, outside Docker.
 
 ## From the paper to the code
 
@@ -71,10 +71,15 @@ A new Gemini run uses the caller's `gcloud` credentials and the project in `GOOG
 
 The numbers of arXiv version 1 come from an evaluation of all rows. They are reproducible at commit `851a5b8`.
 
+The tables in `artifacts/paper/tex` and the figure have the numbers of the paper's tables and figure, but not their exact layout.
+
 ## Limits
 
+- **Scope of a fresh run.** `check` and `analysis` were run from start to end in the Docker image. The complete GPU pipeline was not run from start to end for this release.
+- **Gender.** For `name_gender`, a lens gets the best rank among the predicted token and the other words of its gender group (`configs/protocol.toml`); the LRE has to decode the exact token. `literal_ranks` in the measurements have the ranks without this rule.
+
 - **Gemini.** Generation is not deterministic and Wikipedia changes. `swap-dataset` therefore replays the saved calls and checks each prompt against its hash.
-  It calls Gemini only when the log is absent, which gives a different dataset. Source-audit prompts quote Wikipedia, so the log has their hash, page URLs and page hashes, but not their text.
+  New calls need `--generate` and give a different dataset. Source-audit prompts quote Wikipedia, so the log has the hashes of the prompt, its template and the pages, but not the text.
 - **Provenance.** The saved measurements come from several revisions of this code and from two GPU types. Files measured with earlier scripts were converted to the current format; generation times of the answers are unknown.
 - **Wikipedia and corpus.** Extraction expands date macros with the current date, so new paragraphs can differ slightly. These two stages were not repeated for this release.
 - **Filtering.** The LRE layer and β are selected on all rows, before the gold-correct filter. A relation is excluded when one of its years starts with an ignored token.

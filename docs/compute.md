@@ -1,10 +1,11 @@
 # Hardware, run time and API cost
 
-All measurements use PyTorch 2.14.0 (CUDA 13.0), Transformers 5.17.0, `float32`, eager attention and disabled TF32.
-Run times are wall-clock sums of the `seconds` fields in the saved measurements, without model loading.
+All measurements use PyTorch 2.14.0 (CUDA 13.0), Transformers 5.17.0, `float32`, eager attention and PyTorch's default of disabled TF32.
+Only the free text for object prominence is generated in `bfloat16` with SDPA attention.
+Hours are wall-clock sums of the `seconds` fields in the saved measurements, without model loading.
 `artifacts/workers/` holds the device, library versions, batch sizes and numerical checks of each run.
 
-## GPU configurations
+## GPU configurations of the saved measurements
 
 | Measurement | GPU | GPUs per model | Directions per backward pass | Hours |
 |---|---|---:|---:|---:|
@@ -17,8 +18,9 @@ Run times are wall-clock sums of the `seconds` fields in the saved measurements,
 | Lens layers, OLMo 3 7B | H100 | 1 | 32 | 0.2 |
 
 H100 nodes had four GPUs; each worker used the number of GPUs in the table.
-Greedy answers (64 new tokens, batches of 64) took about 16 GPU hours over all models and datasets.
-Together the table and the answers amount to about 60 GPU hours. Failed and exploratory runs are not included.
+With two GPUs counted twice, the table amounts to 48 GPU hours: 24 on A100 and 24 on H100.
+The greedy answers (64 new tokens, batches of 64) took about 16 GPU hours more; this is an estimate from job logs, because their saved files have no timing.
+Reference sets, prompt variants and prominence have no saved timing either. Failed and exploratory runs are not included.
 
 Hours per model:
 
@@ -37,8 +39,9 @@ Hours per model:
 | Qwen3 14B | 1.07 | 0.96 |
 | Qwen3 32B (2 GPUs) | 3.07 | 2.51 |
 
-The configured batch size is 32 directions, except for Qwen3 32B, where 16 or more directions fail the derivative check.
-The corpus scan and the Wikipedia retrieval run on CPU and need several terabytes of disk space.
+New runs use 32 directions per backward pass, except for Qwen3 32B, where 16 or more fail the derivative check. Set `jvp_batch_size` of a model in `configs/models.toml` if memory is short.
+`evaluate-all` needs at least two idle GPUs, because two models are split over two.
+The corpus scan and the Wikipedia retrieval run on CPU. The corpus files are 3.5 TB compressed.
 
 ## Gemini
 
