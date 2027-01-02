@@ -64,9 +64,12 @@ stage() {
 
 measure() {
     stage download-data
+    stage bear-dataset
     stage download-models
     stage evaluate-all
+    stage swap-dataset
     stage experiments
+    stage answers-all
     stage wikipedia
     stage attribute-rates
     stage corpus-download
