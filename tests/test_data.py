@@ -33,7 +33,6 @@ def config_for(files: dict[str, bytes]) -> DatasetConfig:
     return DatasetConfig(
         repository="owner/repo",
         commit="1" * 40,
-        categories=("factual", "bias"),
         entity_domains=frozenset({"person"}),
         sha256={name: hashlib.sha256(body).hexdigest() for name, body in files.items()},
     )

@@ -36,7 +36,6 @@ class ModelSpec(Frozen):
 class DatasetConfig(Frozen):
     repository: str
     commit: str = Field(pattern=r"^[0-9a-f]{40}$")
-    categories: tuple[str, ...]
     entity_domains: frozenset[str]
     sha256: dict[str, str]
 

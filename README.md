@@ -16,9 +16,11 @@ The project uses [uv](https://github.com/astral-sh/uv) 0.9.27 and Python 3.12.12
 
 ```bash
 ./reproduce.sh analysis   # rebuild every number, table and figure from the saved measurements (CPU)
-./reproduce.sh all        # download data and models and repeat every measurement (GPU)
+./reproduce.sh all        # download data and models and run every missing measurement (GPU)
 ./reproduce.sh check      # static analysis and tests
 ```
+
+Saved measurements are reused. To repeat them, use a [new artifacts directory](docs/reproduction.md#docker).
 
 The same commands run in Docker:
 
