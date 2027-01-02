@@ -3,6 +3,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import os
+from collections.abc import Sequence
 from enum import StrEnum
 from pathlib import Path
 
@@ -82,11 +83,11 @@ class LensRow(Record):
     target: str
     n_references: int
     ranks: dict[Readout, int]
-    literal_ranks: dict[Readout, int]
-    anchored_ranks: dict[float, int]
+    literal_ranks: dict[Readout, int] = {}
+    anchored_ranks: dict[float, int] = {}
     top_tokens: dict[Readout, tuple[str, ...]]
-    logit_lens_top_ids: tuple[int, ...]
-    answer_prior: float
+    logit_lens_top_ids: tuple[int, ...] = ()
+    answer_prior: float | None = None
 
 
 class LensMeasurement(Record):
@@ -94,12 +95,6 @@ class LensMeasurement(Record):
     prompt: str
     layer: int
     rows: tuple[LensRow, ...]
-
-    def score(self, readout: Readout) -> float:
-        import numpy as np
-
-        ranks = np.array([row.ranks[readout] for row in self.rows], dtype=float)
-        return -float(np.median(np.log10(ranks + 1)))
 
 
 class YearRow(Record):
@@ -126,6 +121,29 @@ class RelationMeasurement(Record):
     lens: LensMeasurement
     year_audit: YearAudit | None
     seconds: float
+
+    @property
+    def excluded(self) -> bool:
+        return self.year_audit is not None and self.year_audit.excluded
+
+    def restricted(self, lre_rows: Sequence[bool], lens_rows: Sequence[bool]) -> RelationMeasurement:
+        """Select rows after the splits and the LRE cell were fixed on all rows."""
+        kept = tuple(row for row, keep in zip(self.lre.rows, lre_rows, strict=True) if keep)
+        share = len(kept) or 1
+        lre = self.lre.model_copy(
+            update={
+                "rows": kept,
+                "faithfulness": sum(row.hit for row in kept) / share,
+                "grid": tuple(
+                    cell.model_copy(
+                        update={"faithfulness": sum(r.grid_predictions[i] == r.target_id for r in kept) / share}
+                    )
+                    for i, cell in enumerate(self.lre.grid)
+                ),
+            }
+        )
+        lens = tuple(row for row, keep in zip(self.lens.rows, lens_rows, strict=True) if keep)
+        return self.model_copy(update={"lre": lre, "lens": self.lens.model_copy(update={"rows": lens})})
 
 
 class WorkerRecord(Record):

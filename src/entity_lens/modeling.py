@@ -308,6 +308,8 @@ def load(spec: ModelSpec, runtime: RuntimeConfig, *, local_files_only: bool = Tr
     model.config.use_cache = False
     model.config.get_text_config().use_cache = False
     model.forward = partial(model.forward, use_cache=False, logits_to_keep=1)
+    if spec.jvp_batch_size is not None:
+        runtime = runtime.model_copy(update={"jvp_batch_size": spec.jvp_batch_size})
     return LanguageModel(spec=spec, model=model, tokenizer=tokenizer, runtime=runtime)
 
 

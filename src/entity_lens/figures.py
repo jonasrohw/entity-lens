@@ -8,16 +8,15 @@ mpl.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from pydantic import BaseModel, ConfigDict
+from numpy.typing import NDArray
+from scipy import stats
 
-from entity_lens.config import Project
+from entity_lens.config import Frozen, Project
 from entity_lens.records import Readout
-from entity_lens.summary import RelationSummary
+from entity_lens.report import PaperResults
 
 
-class Style(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class Style(Frozen):
     width_inches: float
     height_inches: float
     font_family: str
@@ -38,17 +37,13 @@ class Style(BaseModel):
     x_padding: float
 
 
-class AgreementFigure(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class AgreementFigure(Frozen):
     labels: dict[str, tuple[float, float]]
     x_label: str
     y_label: str
 
 
-class FigureConfig(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class FigureConfig(Frozen):
     style: Style
     agreement: AgreementFigure
 
@@ -89,17 +84,32 @@ def apply_style(style: Style) -> None:
     )
 
 
-def agreement(project: Project, summaries: list[RelationSummary], rho: float, p: float, output: Path) -> Path:
+def confidence_half_width(
+    x: NDArray[np.float64], y: NDArray[np.float64], at: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Half-width of the 95% confidence band of the mean of a least-squares line."""
+    fit = stats.linregress(x, y)
+    residuals = y - fit.intercept - fit.slope * x
+    variance = (residuals**2).sum() / (len(x) - 2)
+    leverage = 1 / len(x) + (at - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum()
+    return np.asarray(stats.t.ppf(0.975, len(x) - 2) * np.sqrt(variance * leverage))
+
+
+def agreement(project: Project, results: PaperResults, output: Path) -> None:
     settings = FigureConfig.model_validate(project.load("figures"))
     style, figure_settings = settings.style, settings.agreement
     apply_style(style)
-    x = np.array([s.scores[Readout.CEL] for s in summaries])
-    y = np.array([s.faithfulness for s in summaries])
-    years = np.array([s.relation in project.protocol.years.relations for s in summaries])
+    relations = results.relations
+    x = np.array([s.scores[Readout.CEL] for s in relations.values()])
+    y = np.array([s.faithfulness for s in relations.values()])
+    years = np.array([name in project.protocol.years.relations for name in relations])
+    headline = stats.spearmanr(x, y)
     figure, axis = plt.subplots(figsize=(style.width_inches, style.height_inches), layout="constrained")
     slope, intercept = np.polyfit(x, y, 1)
     line = np.linspace(x.min() - style.x_padding, x.max() + style.x_padding, 50)
-    axis.plot(line, intercept + slope * line, lw=1.0, color=style.fit, zorder=1)
+    center, half_width = intercept + slope * line, confidence_half_width(x, y, line)
+    axis.fill_between(line, center - half_width, center + half_width, color=style.fit, alpha=0.15, lw=0, zorder=0)
+    axis.plot(line, center, lw=1.0, color=style.fit, zorder=1)
     axis.scatter(
         x[~years], y[~years], s=style.marker_size, facecolor=style.ink, edgecolor=style.edge, linewidth=0.5, zorder=3
     )
@@ -113,11 +123,11 @@ def agreement(project: Project, summaries: list[RelationSummary], rho: float, p:
         linewidth=0.7,
         zorder=4,
     )
-    for summary, xi, yi in zip(summaries, x, y, strict=True):
-        if summary.relation in figure_settings.labels:
-            offset = figure_settings.labels[summary.relation]
+    for name, xi, yi in zip(relations, x, y, strict=True):
+        if name in figure_settings.labels:
+            offset = figure_settings.labels[name]
             axis.annotate(
-                summary.relation,
+                name,
                 (xi, yi),
                 xytext=offset,
                 textcoords="offset points",
@@ -127,12 +137,12 @@ def agreement(project: Project, summaries: list[RelationSummary], rho: float, p:
                 arrowprops={"arrowstyle": "-", "lw": 0.45, "color": style.muted},
             )
     axis.text(
-        0.035,
-        0.965,
-        rf"$\rho = {rho:.2f}$   $p = {scientific(p)}$",
+        0.97,
+        0.04,
+        rf"$\rho = {headline.statistic:.2f}$   $p = {scientific(headline.pvalue)}$",
         transform=axis.transAxes,
         fontsize=style.tick_size,
-        va="top",
+        ha="right",
     )
     axis.set_xlabel(figure_settings.x_label)
     axis.set_ylabel(figure_settings.y_label)
@@ -150,4 +160,3 @@ def agreement(project: Project, summaries: list[RelationSummary], rho: float, p:
     }
     figure.savefig(output, metadata=metadata)
     plt.close(figure)
-    return output

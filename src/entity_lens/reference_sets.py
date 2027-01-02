@@ -2,9 +2,7 @@ from __future__ import annotations
 
 import random
 from collections.abc import Sequence
-from itertools import pairwise
 
-import numpy as np
 import torch
 from torch import Tensor
 
@@ -14,32 +12,23 @@ from entity_lens.measure import ranks_of
 from entity_lens.modeling import HiddenStateIntervention, LanguageModel, PromptCache
 from entity_lens.records import LreRow, Record, write
 
-LENSES = ("cel", "nel")
-
-
-class GroupScores(Record):
-    n: int
-    median_log_rank: dict[str, float]
-    median_answer_rank: dict[str, float]
-
 
 class ArmResult(Record):
     references: tuple[str, ...]
     subtracted_top: tuple[str, ...]
-    groups: dict[str, GroupScores]
+    target_ranks: dict[str, dict[str, int]]
     answer_ranks: dict[str, dict[str, int]]
     top_tokens: dict[str, dict[str, tuple[str, ...]]]
 
 
 class ReferenceSetResult(Record):
+    """Ranks per test subject. Both groups are keyed by subject; the report applies the gold-correct filter."""
+
     n_rows: int
     n_answer_gold: int
     n_answer_target: int
+    groups: dict[str, tuple[str, ...]]
     arms: dict[str, ArmResult]
-    monotone_subjects: int
-    example: dict[str, int]
-    example_top: tuple[str, ...]
-    n_answer_test: int
 
 
 def design(
@@ -58,10 +47,6 @@ def design(
         "mixed": answer_refs[:half] + other_refs[:half],
         "answer": answer_refs,
     }
-
-
-def median_rank(ranks: Sequence[int]) -> float:
-    return float(np.median(np.asarray(ranks)))
 
 
 def run(project: Project) -> None:
@@ -95,28 +80,14 @@ def run(project: Project) -> None:
     with lm.hooked(layer, intervention):
         for arm, references in arms.items():
             results[arm] = evaluate_arm(lm, cache, layer, intervention, references, groups, answer_token, settings)
-    answer_test = [row.subject for row in groups["answer"]]
-    order = ("other", "mixed", "answer")
-    monotone = sum(
-        all(results[a].answer_ranks["cel"][s] < results[b].answer_ranks["cel"][s] for a, b in pairwise(order))
-        for s in answer_test
-    )
     write(
         project.artifacts / "reference_sets" / f"{spec.key}.json",
         ReferenceSetResult(
             n_rows=len(rows),
             n_answer_gold=sum(row.object == settings.answer for row in rows),
             n_answer_target=sum(row.object == settings.answer and row.target == settings.answer for row in rows),
+            groups={name: tuple(row.subject for row in group) for name, group in groups.items()},
             arms=results,
-            monotone_subjects=monotone,
-            example={
-                f"{arm}.{lens}": ranks[settings.example_subject]
-                for arm, result in results.items()
-                for lens, ranks in result.answer_ranks.items()
-                if settings.example_subject in ranks
-            },
-            example_top=results["answer"].top_tokens["cel"].get(settings.example_subject, ()),
-            n_answer_test=len(answer_test),
         ),
     )
 
@@ -152,29 +123,14 @@ def evaluate_arm(
             answer_ranks[lens] = ranks_of(logits, answers).tolist()
             top_tokens[lens] = logits.topk(settings.top_k).indices.tolist()
         subtracted_top = lm.decode(subtracted[None]).topk(settings.top_k).indices[0].tolist()
-    scores = {}
-    offset = 0
-    for name, group in groups.items():
-        span = range(offset, offset + len(group))
-        scores[name] = GroupScores(
-            n=len(group),
-            median_log_rank={
-                lens: float(np.median(np.log10(np.asarray([target_ranks[lens][i] for i in span]) + 1)))
-                for lens in LENSES
-            },
-            median_answer_rank={lens: median_rank([answer_ranks[lens][i] for i in span]) for lens in LENSES},
-        )
-        offset += len(group)
-    answer_group = groups["answer"]
+    subjects = [row.subject for row in tests]
     return ArmResult(
         references=tuple(references),
         subtracted_top=tuple(lm.token(t) for t in subtracted_top),
-        groups=scores,
-        answer_ranks={
-            lens: {row.subject: answer_ranks[lens][i] for i, row in enumerate(answer_group)} for lens in LENSES
-        },
+        target_ranks={lens: dict(zip(subjects, ranks, strict=True)) for lens, ranks in target_ranks.items()},
+        answer_ranks={lens: dict(zip(subjects, ranks, strict=True)) for lens, ranks in answer_ranks.items()},
         top_tokens={
-            lens: {row.subject: tuple(lm.token(t) for t in top_tokens[lens][i]) for i, row in enumerate(answer_group)}
-            for lens in LENSES
+            lens: {subject: tuple(lm.token(t) for t in tokens) for subject, tokens in zip(subjects, top, strict=True)}
+            for lens, top in top_tokens.items()
         },
     )

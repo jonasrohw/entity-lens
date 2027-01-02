@@ -54,58 +54,8 @@ answer = "French"
 cross_relations = ["person_occupation", "person_plays_instrument"]
 n_references = 8
 seed = 0
-example_subject = "Joseph Laniel"
 top_k = 10
 subset_size = 100
-
-[swap]
-model = "olmo3_7b"
-beta = 3.0
-anchor_draws = 500
-anchor_references = 8
-athlete_anchor_pool = 150
-variance_grid = 40
-seed = 0
-currency_betas = [3.0, 5.0, 10.0]
-country_relations = ["country_capital_city", "country_largest_city", "country_currency", "country_language"]
-person_pair = ["person_plays_position_in_sport", "person_plays_pro_sport"]
-country_pair = ["country_capital_city", "country_largest_city"]
-currency_relation = "country_currency"
-composition_relation = "person_plays_pro_sport"
-composition_object = "soccer"
-athlete_stream_after_benchmark = true
-wikipedia_list = "https://en.wikipedia.org/w/index.php?title=List_of_countries_whose_capital_is_not_their_largest_city&oldid=1369500149&action=raw"
-wikipedia_sha256 = "9994540de9cc8f25a4c1dcf036fce1f9d68da8bdbf2b92e0fbd0bf07ae071282"
-shared_subject_relations = ["person_father", "person_mother"]
-excluded_countries = ["Israel", "Palestine", "Taiwan", "Nauru", "Bolivia", "South Africa", "Equatorial Guinea"]
-
-[swap.position_sports]
-midfielder = "soccer"
-defender = "soccer"
-forward = "basketball"
-goaltender = "hockey"
-quarterback = "football"
-linebacker = "football"
-outfielder = "baseball"
-catcher = "baseball"
-pitcher = "baseball"
-closer = "baseball"
-
-[swap.filter]
-dtype = "bfloat16"
-attention = "sdpa"
-max_new_tokens = 8
-match_words = 2
-
-[swap.filter.aliases]
-"Washington D.C." = ["Washington"]
-"Washington, D.C." = ["Washington"]
-Naypyidaw = ["Naypyitaw", "Nay Pyi Taw"]
-Serrekunda = ["Serekunda"]
-"Ho Chi Minh City" = ["Saigon"]
-Yangon = ["Rangoon"]
-Astana = ["Nur-Sultan"]
-Mumbai = ["Bombay"]
 
 [residuals]
 exclude_year_relations = true
@@ -115,7 +65,6 @@ literal_scoring = ["name_gender"]
 threshold = 0.25
 weak_token_relation = "person_university"
 weak_token = "University"
-filtered_relations = ["person_university", "person_father"]
 
 [numeric_objects]
 model = "olmo3_7b"
@@ -129,15 +78,39 @@ min_distinct = 3
 
 [bootstrap]
 seed = 20260921
-resamples = 10000
+resamples = 4000
 level = 0.95
 
-[competition]
-examples = [
+[examples]
+top_tokens = [
     ["person_occupation", "Rolf Thommessen"],
     ["person_occupation", "Barry Sobel"],
-    ["person_occupation", "Vondell Darr"],
-    ["person_occupation", "Simon Gosejohann"],
     ["star_constellation", "rho01 Cnc"],
-    ["star_constellation", "Alnair"],
+]
+ranks = [["person_university", "Albert Einstein"], ["person_university", "Mark Zuckerberg"]]
+
+[answer_filter]
+max_new_tokens = 64
+batch_size = 64
+min_rows = 5
+
+[layer_sweep]
+model = "olmo3_7b"
+layers = [5, 11, 14, 20, 23]
+
+[fixed_lre]
+beta = 2.0
+
+[generic_answers]
+min_answers = 5
+prior_model = "qwen3_8b_base"
+
+[scale]
+models = [
+    "qwen3_0_6b_base",
+    "qwen3_1_7b_base",
+    "qwen3_4b_base",
+    "qwen3_8b_base",
+    "qwen3_14b_base",
+    "qwen3_32b",
 ]

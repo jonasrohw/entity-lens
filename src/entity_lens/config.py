@@ -23,6 +23,7 @@ class ModelSpec(Frozen):
     newline_prefix: bool
     year_trailing_space: Literal["auto", "always"]
     gpus: int = Field(ge=1)
+    jvp_batch_size: int | None = Field(default=None, gt=0)
 
     @model_validator(mode="after")
     def _lens_layer_is_candidate(self) -> ModelSpec:
@@ -38,6 +39,16 @@ class DatasetConfig(Frozen):
     categories: tuple[str, ...]
     entity_domains: frozenset[str]
     sha256: dict[str, str]
+
+
+class BearConfig(Frozen):
+    repository: str
+    commit: str = Field(pattern=r"^[0-9a-f]{40}$")
+    templates: str
+    relations: str
+    excluded: frozenset[str]
+    roles: tuple[str, ...]
+    rows: int = Field(gt=0)
 
 
 class RuntimeConfig(Frozen):
@@ -135,6 +146,7 @@ class ReadoutConfig(Frozen):
 
 class ProtocolConfig(Frozen):
     dataset: DatasetConfig
+    bear: BearConfig
     runtime: RuntimeConfig
     download: DownloadConfig
     checks: ChecksConfig
@@ -149,17 +161,22 @@ class ProtocolConfig(Frozen):
 
 class ModelsConfig(Frozen):
     models: tuple[ModelSpec, ...]
+    scale: tuple[ModelSpec, ...] = ()
 
     @model_validator(mode="after")
     def _unique_keys(self) -> ModelsConfig:
-        keys = [model.key for model in self.models]
+        keys = [model.key for model in self.every]
         if len(set(keys)) != len(keys):
             message = "Model keys must be unique"
             raise ValueError(message)
         return self
 
+    @property
+    def every(self) -> tuple[ModelSpec, ...]:
+        return self.models + self.scale
+
     def get(self, key: str) -> ModelSpec:
-        for model in self.models:
+        for model in self.every:
             if model.key == key:
                 return model
         message = f"Unknown model {key!r}"
@@ -192,41 +209,8 @@ class ReferenceSetConfig(Frozen):
     cross_relations: tuple[str, str]
     n_references: int = Field(gt=0)
     seed: int
-    example_subject: str
     top_k: int = Field(gt=0)
     subset_size: int = Field(gt=0)
-
-
-class SwapFilterConfig(Frozen):
-    dtype: Literal["float32", "bfloat16"]
-    attention: Literal["eager", "sdpa"]
-    max_new_tokens: int = Field(gt=0)
-    match_words: int = Field(gt=0)
-    aliases: dict[str, tuple[str, ...]]
-
-
-class SwapConfig(Frozen):
-    model: str
-    beta: float
-    anchor_draws: int = Field(gt=0)
-    anchor_references: int = Field(gt=0)
-    athlete_anchor_pool: int = Field(gt=0)
-    variance_grid: int = Field(gt=0)
-    seed: int
-    filter: SwapFilterConfig
-    currency_betas: tuple[float, ...]
-    country_relations: tuple[str, ...]
-    person_pair: tuple[str, str]
-    country_pair: tuple[str, str]
-    currency_relation: str
-    composition_relation: str
-    composition_object: str
-    position_sports: dict[str, str]
-    athlete_stream_after_benchmark: bool
-    wikipedia_list: str
-    wikipedia_sha256: str
-    excluded_countries: tuple[str, ...]
-    shared_subject_relations: tuple[str, str]
 
 
 class PrimaryConfig(Frozen):
@@ -242,7 +226,6 @@ class CollapseConfig(Frozen):
     threshold: float
     weak_token_relation: str
     weak_token: str
-    filtered_relations: tuple[str, ...]
 
 
 class NumericObjectConfig(Frozen):
@@ -263,8 +246,33 @@ class BootstrapConfig(Frozen):
     level: float = Field(gt=0, lt=1)
 
 
-class CompetitionConfig(Frozen):
-    examples: tuple[tuple[str, str], ...]
+class ExamplesConfig(Frozen):
+    top_tokens: tuple[tuple[str, str], ...]
+    ranks: tuple[tuple[str, str], ...]
+
+
+class FilterConfig(Frozen):
+    max_new_tokens: int = Field(gt=0)
+    batch_size: int = Field(gt=0)
+    min_rows: int = Field(gt=0)
+
+
+class LayerSweepConfig(Frozen):
+    model: str
+    layers: tuple[int, ...]
+
+
+class FixedLreConfig(Frozen):
+    beta: float
+
+
+class GenericAnswersConfig(Frozen):
+    min_answers: int = Field(gt=1)
+    prior_model: str
+
+
+class ScaleConfig(Frozen):
+    models: tuple[str, ...]
 
 
 class ExperimentsConfig(Frozen):
@@ -272,13 +280,75 @@ class ExperimentsConfig(Frozen):
     prompt_variants: PromptVariantConfig
     prominence: ProminenceConfig
     reference_sets: ReferenceSetConfig
-    swap: SwapConfig
     residuals: ResidualConfig
     collapse: CollapseConfig
     numeric_objects: NumericObjectConfig
     anchored: AnchoredConfig
     bootstrap: BootstrapConfig
-    competition: CompetitionConfig
+    examples: ExamplesConfig
+    answer_filter: FilterConfig
+    layer_sweep: LayerSweepConfig
+    fixed_lre: FixedLreConfig
+    generic_answers: GenericAnswersConfig
+    scale: ScaleConfig
+
+
+class SwapDomainConfig(Frozen):
+    relations: tuple[str, str]
+    templates: tuple[str, str]
+    instruction: str
+    lowercase_objects: bool = False
+    wikidata_property: str | None = None
+
+
+class SwapSplitConfig(Frozen):
+    demonstrations: int = Field(gt=0)
+    references: int = Field(gt=0)
+    validation: int = Field(gt=0)
+
+
+class SwapStatisticsConfig(Frozen):
+    resamples: int = Field(gt=0)
+    strong_operator: float = Field(gt=0, lt=1)
+
+
+class SwapCheckConfig(Frozen):
+    step: float = Field(gt=0)
+    finite_difference_tolerance: float = Field(gt=0)
+    identity_tolerance: float = Field(gt=0)
+
+
+class GeminiConfig(Frozen):
+    model: str
+    endpoint: str
+    thinking_level: str
+    max_output_tokens: int = Field(gt=0)
+    input_usd_per_million: float
+    cached_input_usd_per_million: float
+    output_usd_per_million: float
+    batches: int = Field(gt=0)
+    audit_batch: int = Field(gt=0)
+    source_batch: int = Field(gt=0)
+    workers: int = Field(gt=0)
+
+
+class SwapPromptConfig(Frozen):
+    generate: str
+    audit: str
+    source_audit: str
+
+
+class SwapConfig(Frozen):
+    model: str
+    seed: int
+    beta: float
+    betas: tuple[float, ...]
+    split: SwapSplitConfig
+    statistics: SwapStatisticsConfig
+    checks: SwapCheckConfig
+    gemini: GeminiConfig
+    prompts: SwapPromptConfig
+    domains: dict[str, SwapDomainConfig]
 
 
 class Settings(BaseSettings):
@@ -312,6 +382,10 @@ class Project:
     @cached_property
     def experiments(self) -> ExperimentsConfig:
         return ExperimentsConfig.model_validate(self.load("experiments"))
+
+    @cached_property
+    def swap(self) -> SwapConfig:
+        return SwapConfig.model_validate(self.load("swap"))
 
     @cached_property
     def models(self) -> ModelsConfig:

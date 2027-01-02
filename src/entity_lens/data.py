@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import urllib.request
@@ -7,9 +8,9 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from entity_lens.config import DatasetConfig
+from entity_lens.config import BearConfig, DatasetConfig
 
-RAW_URL = "https://raw.githubusercontent.com/{repository}/{commit}/data/{category}/{name}.json"
+RAW_URL = "https://raw.githubusercontent.com/{repository}/{commit}/{path}"
 USER_AGENT = "entity-lens-reproduction/1.0"
 TREE_URL = "https://api.github.com/repos/{repository}/git/trees/{commit}?recursive=1"
 
@@ -34,6 +35,7 @@ class Relation(BaseModel):
     model_config = ConfigDict(frozen=True, extra="allow")
 
     key: str = ""
+    sha256: str = ""
     name: str
     prompt_templates: tuple[str, ...] = Field(min_length=1)
     properties: RelationProperties
@@ -46,10 +48,6 @@ class Relation(BaseModel):
     @property
     def domain(self) -> str:
         return self.properties.domain_name
-
-    @property
-    def cardinality(self) -> float:
-        return len(self.samples) / len({sample.object for sample in self.samples})
 
 
 def sha256_file(path: Path) -> str:
@@ -90,8 +88,7 @@ def download(config: DatasetConfig, destination: Path) -> list[Path]:
             url = RAW_URL.format(
                 repository=config.repository,
                 commit=config.commit,
-                category=categories[name],
-                name=name,
+                path=f"data/{categories[name]}/{name}.json",
             )
             payload = fetch(url)
             actual = hashlib.sha256(payload).hexdigest()
@@ -111,14 +108,48 @@ def verify(config: DatasetConfig, directory: Path) -> None:
             raise RuntimeError(message)
 
 
-def load_relation(directory: Path, name: str, config: DatasetConfig) -> Relation:
-    path = directory / f"{name}.json"
-    actual = sha256_file(path)
-    if actual != config.sha256[name]:
-        message = f"{name}: SHA-256 {actual} does not match pinned {config.sha256[name]}"
-        raise RuntimeError(message)
+def read_relation(path: Path) -> Relation:
     relation = Relation.model_validate_json(path.read_bytes())
-    return relation.model_copy(update={"key": name})
+    return relation.model_copy(update={"key": path.stem, "sha256": sha256_file(path)})
+
+
+def load_relation(directory: Path, name: str, config: DatasetConfig) -> Relation:
+    relation = read_relation(directory / f"{name}.json")
+    if relation.sha256 != config.sha256[name]:
+        message = f"{name}: SHA-256 {relation.sha256} does not match pinned {config.sha256[name]}"
+        raise RuntimeError(message)
+    return relation
+
+
+def download_bear(config: BearConfig, destination: Path) -> None:
+    """Write the first rows of every BEAR relation with entity subjects in the format of the LRE dataset."""
+
+    def table(path: str) -> list[dict[str, str]]:
+        text = fetch(RAW_URL.format(repository=config.repository, commit=config.commit, path=path)).decode()
+        return list(csv.DictReader(text.splitlines(), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+    destination.mkdir(parents=True, exist_ok=True)
+    for entry in table(config.templates):
+        key = entry["relation_id"]
+        if entry["role"] != "pretrained" or not key.startswith("bear_") or key in config.excluded:
+            continue
+        rows = sorted(table(f"{config.relations}/{key}.tsv"), key=lambda row: config.roles.index(row["role"]))
+        domain, label = entry["relation"].split(" → ")
+        relation = {
+            "name": entry["relation"],
+            "prompt_templates": [entry["template"]],
+            "properties": {"relation_type": "factual", "domain_name": domain, "range_name": label, "symmetric": False},
+            "samples": [{"subject": r["subject"], "object": r["pretrained_answer"]} for r in rows[: config.rows]],
+        }
+        (destination / f"{key}.json").write_text(json.dumps(relation, ensure_ascii=False, indent=1) + "\n")
+
+
+def bear_relations(directory: Path) -> list[Relation]:
+    paths = sorted(directory.glob("*.json"))
+    if not paths:
+        message = f"No BEAR relations in {directory}; run the bear-dataset stage"
+        raise FileNotFoundError(message)
+    return [read_relation(path) for path in paths]
 
 
 def all_relation_names(config: DatasetConfig) -> list[str]:

@@ -263,7 +263,7 @@ def measure_relation(
     return RelationMeasurement(
         model=lm.spec.key,
         relation=relation.key,
-        data_sha256=protocol.dataset.sha256[relation.key],
+        data_sha256=relation.sha256,
         lre=lre,
         lens=lens,
         year_audit=audit,

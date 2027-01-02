@@ -5,15 +5,18 @@ from typing import Annotated
 import typer
 
 from entity_lens import (
+    answers,
     artifacts,
     data,
+    lens_variants,
     modeling,
     pipeline,
     prominence,
-    prompt_variants,
     reference_sets,
     scheduler,
+    storage,
     swap,
+    swap_dataset,
 )
 from entity_lens.config import Project
 from entity_lens.records import write as write_record
@@ -25,7 +28,7 @@ ModelOption = Annotated[
 
 
 def _models(project: Project, keys: list[str] | None) -> list[str]:
-    return keys or [model.key for model in project.models.models]
+    return keys or [model.key for model in project.models.every]
 
 
 def _job(name: str, gpus: int, *arguments: str) -> scheduler.Job:
@@ -43,6 +46,12 @@ def download_data() -> None:
     data.download(project.protocol.dataset, project.data / "relations")
 
 
+@app.command("bear-dataset")
+def build_bear_dataset() -> None:
+    project = Project()
+    data.download_bear(project.protocol.bear, storage.bear_directory(project))
+
+
 @app.command("download-models")
 def download_models(model: ModelOption = None) -> None:
     project = Project()
@@ -51,14 +60,32 @@ def download_models(model: ModelOption = None) -> None:
 
 
 @app.command("evaluate")
-def evaluate(model: str) -> None:
-    pipeline.evaluate_model(Project(), model)
+def evaluate(model: str, *, bear: Annotated[bool, typer.Option(help="Use the BEAR relations")] = False) -> None:
+    pipeline.evaluate_model(Project(), model, bear=bear)
 
 
 @app.command("evaluate-all")
 def evaluate_all(model: ModelOption = None) -> None:
     project = Project()
-    jobs = [_job(f"evaluate_{key}", project.models.get(key).gpus, "evaluate", key) for key in _models(project, model)]
+    jobs = []
+    for key in _models(project, model):
+        gpus = project.models.get(key).gpus
+        jobs += [
+            _job(f"evaluate_{key}", gpus, "evaluate", key),
+            _job(f"evaluate_bear_{key}", gpus, "evaluate", key, "--bear"),
+        ]
+    _run(project, jobs)
+
+
+@app.command("answers")
+def generate_answers(model: str) -> None:
+    answers.generate(Project(), model)
+
+
+@app.command("answers-all")
+def answers_all(model: ModelOption = None) -> None:
+    project = Project()
+    jobs = [_job(f"answers_{key}", project.models.get(key).gpus, "answers", key) for key in _models(project, model)]
     _run(project, jobs)
 
 
@@ -70,17 +97,30 @@ def numeric_objects() -> None:
 
 @app.command("prompt-variants")
 def run_prompt_variants() -> None:
-    prompt_variants.run(Project())
+    project = Project()
+    lens_variants.run(project, *lens_variants.prompt_variants(project))
 
 
-@app.command("prominence-generate")
-def prominence_generate(shard: int) -> None:
+@app.command("layer-variants")
+def run_layer_variants() -> None:
+    project = Project()
+    lens_variants.run(project, *lens_variants.layer_variants(project))
+
+
+@app.command("prominence")
+def generate_prominence(shard: int) -> None:
     prominence.generate(Project(), shard)
 
 
 @app.command("reference-sets")
 def run_reference_sets() -> None:
     reference_sets.run(Project())
+
+
+@app.command("swap-dataset")
+def build_swap_dataset() -> None:
+    """Rebuild the swap dataset. Saved Gemini calls are replayed; missing ones are sent and billed."""
+    swap_dataset.build(Project())
 
 
 @app.command("swap")
@@ -92,19 +132,19 @@ def run_swap() -> None:
 def experiments() -> None:
     project = Project()
     settings = project.experiments
-    gpus = project.models.get
+    shards = [
+        (f"prominence_{i}", settings.prominence.model, ["prominence", str(i)])
+        for i in range(settings.prominence.shards)
+    ]
     jobs = [
-        _job("numeric_objects", gpus(settings.numeric_objects.model).gpus, "numeric-objects"),
-        _job("prompt_variants", gpus(settings.prompt_variants.model).gpus, "prompt-variants"),
-        _job("reference_sets", gpus(settings.reference_sets.model).gpus, "reference-sets"),
-        _job("swap", gpus(settings.swap.model).gpus, "swap"),
+        ("numeric_objects", settings.numeric_objects.model, ["numeric-objects"]),
+        ("prompt_variants", settings.prompt_variants.model, ["prompt-variants"]),
+        ("layer_variants", settings.layer_sweep.model, ["layer-variants"]),
+        ("reference_sets", settings.reference_sets.model, ["reference-sets"]),
+        ("swap", project.swap.model, ["swap"]),
+        *shards,
     ]
-    jobs += [
-        _job(f"prominence_{shard}", gpus(settings.prominence.model).gpus, "prominence-generate", str(shard))
-        for shard in range(settings.prominence.shards)
-    ]
-    _run(project, jobs)
-    write_record(project.artifacts / "prominence" / "prominence.json", prominence.evaluate(project))
+    _run(project, [_job(name, project.models.get(model).gpus, *arguments) for name, model, arguments in jobs])
 
 
 @app.command("corpus-download")
@@ -137,7 +177,7 @@ def attribute_rates(model: ModelOption = None) -> None:
     from entity_lens import wikipedia
 
     project = Project()
-    for key in _models(project, model):
+    for key in model or [spec.key for spec in project.models.models]:
         wikipedia.score(project, key)
 
 
@@ -145,19 +185,14 @@ def attribute_rates(model: ModelOption = None) -> None:
 def report() -> None:
     from entity_lens import figures, latex, paper_values
     from entity_lens import report as paper_report
-    from entity_lens.records import Readout
 
     project = Project()
     results = paper_report.build(project)
     output = project.artifacts / "paper"
     write_record(output / "results.json", results)
     latex.write_all(project, results, output / "tex")
-    primary = next(m for m in results.models if m.model == project.experiments.primary.model)
-    headline = primary.correlations[Readout.CEL]
-    if headline.rho is not None and headline.p is not None:
-        figures.agreement(project, list(primary.relations), headline.rho, headline.p, output / "fig_agreement.pdf")
-    _, comparison = paper_values.write(project, results, output)
-    print(comparison.read_text().splitlines()[0])
+    figures.agreement(project, results, output / "fig_agreement.pdf")
+    print(paper_values.write(project, results, output).read_text().splitlines()[0])
 
 
 @app.command("manifest")

@@ -3,9 +3,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from entity_lens import data, modeling, storage
+from entity_lens import data, modeling
 from entity_lens.config import Project, ProminenceConfig, RuntimeConfig
-from entity_lens.records import Readout, Record, read, write
+from entity_lens.records import Readout, Record, RelationMeasurement, read, write
 
 
 class Generations(Record):
@@ -15,15 +15,9 @@ class Generations(Record):
 
 
 class RelationProminence(Record):
-    relation: str
+    rows: int
     prominence: float
-    prominence_rows: int
     lens_hit_rate: float
-    lens_rows: int
-
-
-class ProminenceResult(Record):
-    relations: tuple[RelationProminence, ...]
 
 
 def distinctive_words(obj: str, subject: str, settings: ProminenceConfig) -> set[str]:
@@ -82,32 +76,21 @@ def generate(project: Project, shard: int) -> None:
     write(path, Generations(model=spec.key, prompts=settings.prompts, continuations=continuations))
 
 
-def evaluate(project: Project) -> ProminenceResult:
+def evaluate(project: Project, correct: dict[str, RelationMeasurement]) -> dict[str, RelationProminence]:
     settings = project.experiments.prominence
     continuations: dict[str, str] = {}
     for shard in range(settings.shards):
         continuations.update(read(shard_path(project, shard), Generations).continuations)
-    measurements = storage.load_measurements(project, settings.model)
-    results = []
+    results = {}
     for key in settings.relations:
-        relation = data.load_relation(project.data / "relations", key, project.protocol.dataset)
-        generated = [
-            mentions(continuations[s.subject], words)
-            for s in relation.samples
-            if (words := distinctive_words(s.object, s.subject, settings))
-        ]
-        lens = [
-            lens_hit(row.top_tokens[Readout.CEL], words, settings)
-            for row in measurements[key].lens.rows
+        rows = [
+            (mentions(continuations[row.subject], words), lens_hit(row.top_tokens[Readout.CEL], words, settings))
+            for row in correct[key].lens.rows
             if (words := distinctive_words(row.object, row.subject, settings))
         ]
-        results.append(
-            RelationProminence(
-                relation=key,
-                prominence=sum(generated) / len(generated),
-                prominence_rows=len(generated),
-                lens_hit_rate=sum(lens) / len(lens),
-                lens_rows=len(lens),
-            )
+        results[key] = RelationProminence(
+            rows=len(rows),
+            prominence=sum(generated for generated, _ in rows) / len(rows),
+            lens_hit_rate=sum(hit for _, hit in rows) / len(rows),
         )
-    return ProminenceResult(relations=tuple(results))
+    return results
