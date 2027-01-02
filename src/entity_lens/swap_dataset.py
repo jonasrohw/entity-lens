@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 import httpx
 
@@ -56,11 +56,12 @@ class Source(Record):
 
 
 class GeminiCall(Record):
-    """One request. `prompt` is empty for source audits, which quote Wikipedia; the configured template is exact."""
+    """One request. Source audits quote Wikipedia, so they have the hash of their template instead of the prompt."""
 
     name: str
     prompt: str | None
     prompt_sha256: str
+    template_sha256: str | None = None
     rows: tuple[Row, ...]
     sources: tuple[Source, ...] = ()
     usage: dict[str, int]
@@ -150,6 +151,10 @@ class Evidence(HTMLParser):
         )
 
 
+def text_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 def writing_languages(html: str, prop: str) -> Row:
     """Look up a Wikidata property of the article's subject."""
 
@@ -204,18 +209,28 @@ def source_of(record: Row) -> Source:
 
 
 class Gemini:
-    """Answer from the saved log, or call Vertex AI with the caller's own gcloud credentials."""
+    """Answer from the saved log. With `generate`, send missing calls to Vertex AI with the caller's credentials."""
 
-    def __init__(self, project: Project) -> None:
+    def __init__(self, project: Project, *, generate: bool) -> None:
+        self.generate = generate
         self.settings = project.swap.gemini
         path = log_path(project)
         self.calls = {call.name: call for call in read(path, GeminiLog).calls} if path.exists() else {}
         self.token, self.token_time = "", 0.0
         self.lock = threading.Lock()
 
-    def ask(self, name: str, prompt: str, response_schema: Row, sources: Sequence[Row] = ()) -> tuple[Row, ...]:
-        digest = hashlib.sha256(prompt.encode()).hexdigest()
-        saved = self.calls.get(name)
+    def saved(self, name: str) -> GeminiCall | None:
+        call = self.calls.get(name)
+        if call is None and not self.generate:
+            message = f"{name} is not in the saved log; --generate sends it to Gemini, which costs money"
+            raise RuntimeError(message)
+        return call
+
+    def ask(
+        self, name: str, prompt: str, response_schema: Row, sources: Sequence[Row] = (), template: str | None = None
+    ) -> tuple[Row, ...]:
+        digest = text_sha256(prompt)
+        saved = self.saved(name)
         if saved is None:
             response = self.request(prompt, response_schema)
             parts = response["candidates"][0]["content"]["parts"]
@@ -224,6 +239,7 @@ class Gemini:
                 name=name,
                 prompt=None if sources else prompt,
                 prompt_sha256=digest,
+                template_sha256=text_sha256(template) if template else None,
                 rows=tuple(json.loads(text)["rows"]),
                 sources=tuple(map(source_of, sources)),
                 usage={key: value for key, value in response["usageMetadata"].items() if isinstance(value, int)},
@@ -310,10 +326,12 @@ def corroborate(
     """Audit each pair against its Wikipedia article and keep the supported ones."""
     config = project.swap
     size, stage = config.gemini.source_batch, "source_wikidata_audit" if wikidata else "source_audit"
+    settings = {"relations": list(domain.relations), "instruction": domain.instruction}
+    template = config.prompts.source_audit.format(**settings, count="{count}", rows="{rows}")
     accepted = []
     for batch, start in enumerate(range(0, len(rows), size)):
         chunk, call = rows[start : start + size], f"{name}_{stage}_{batch}"
-        saved = gemini.calls.get(call)
+        saved = gemini.saved(call)
         if saved is None:
             with ThreadPoolExecutor(config.gemini.workers) as pool:
                 prop = domain.wikidata_property if wikidata else None
@@ -331,13 +349,14 @@ def corroborate(
             control = {"answer_a": "false", "answer_b": "false", "evidence": {"error": "no source"}}
             facts.append({"index": len(chunk), "subject": "Invalid control", **control})
             prompt = config.prompts.source_audit.format(
-                relations=list(domain.relations),
-                instruction=domain.instruction,
-                count=len(facts),
-                rows=json.dumps(facts, ensure_ascii=False),
+                **settings, count=len(facts), rows=json.dumps(facts, ensure_ascii=False)
             )
-            gemini.ask(call, prompt, AUDIT_SCHEMA, pages)
+            gemini.ask(call, prompt, AUDIT_SCHEMA, pages, template)
             saved = gemini.calls[call]
+        urls = [unquote(row["source_url"]) for row in chunk]
+        if saved.template_sha256 != text_sha256(template) or [unquote(source.url) for source in saved.sources] != urls:
+            message = f"{call}: the configured prompt or the audited pages differ from the saved request"
+            raise RuntimeError(message)
         for row, keep, source in zip(chunk, verdicts(saved.rows, len(chunk)), saved.sources, strict=True):
             if keep and source.html_sha256:
                 accepted.append(row | {"source_html_sha256": source.html_sha256})
@@ -394,8 +413,8 @@ def assemble(project: Project, gemini: Gemini) -> SwapDataset:
     )
 
 
-def build(project: Project) -> SwapDataset:
-    gemini = Gemini(project)
+def build(project: Project, *, generate: bool = False) -> SwapDataset:
+    gemini = Gemini(project, generate=generate)
     replayed = set(gemini.calls)
     try:
         dataset = assemble(project, gemini)
@@ -411,7 +430,7 @@ def api_cost(project: Project) -> tuple[int, dict[str, int], float]:
     calls = read(log_path(project), GeminiLog).calls
     total = {key: sum(call.usage.get(key, 0) for call in calls) for key in sorted({k for c in calls for k in c.usage})}
     price = project.swap.gemini
-    cached = total["cachedContentTokenCount"]
+    cached = total.get("cachedContentTokenCount", 0)
     cost = (
         (total["promptTokenCount"] - cached) * price.input_usd_per_million
         + cached * price.cached_input_usd_per_million

@@ -118,9 +118,11 @@ def run_reference_sets() -> None:
 
 
 @app.command("swap-dataset")
-def build_swap_dataset() -> None:
-    """Rebuild the swap dataset. Saved Gemini calls are replayed; missing ones are sent and billed."""
-    swap_dataset.build(Project())
+def build_swap_dataset(
+    *, generate: Annotated[bool, typer.Option(help="Send calls that are not saved to Gemini (billed)")] = False
+) -> None:
+    """Rebuild the swap dataset from the saved Gemini calls."""
+    swap_dataset.build(Project(), generate=generate)
 
 
 @app.command("swap")

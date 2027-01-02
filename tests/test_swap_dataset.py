@@ -81,7 +81,10 @@ def test_build_from_scratch_then_replay(project: Project, monkeypatch: pytest.Mo
         swap_dataset.subprocess, "run", lambda *args, **kwargs: subprocess.CompletedProcess(args, 0, stdout="token\n")
     )
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "example")
-    dataset = swap_dataset.build(project)
+    with pytest.raises(RuntimeError, match="--generate"):
+        swap_dataset.build(project)
+    assert not sent
+    dataset = swap_dataset.build(project, generate=True)
     assert dataset.generated == 16
     assert dataset.screened_out == 9
     assert len(dataset.domains["authors"]) == 7
@@ -97,11 +100,20 @@ def test_build_from_scratch_then_replay(project: Project, monkeypatch: pytest.Mo
 
 
 def test_changed_prompt_is_not_replayed(project: Project) -> None:
-    gemini = Gemini(Project())
+    gemini = Gemini(Project(), generate=False)
     name, call = next((n, c) for n, c in gemini.calls.items() if c.prompt)
     assert gemini.ask(name, call.prompt, {}) == call.rows
     with pytest.raises(RuntimeError, match="differs from the saved request"):
         gemini.ask(name, call.prompt + " ", {})
+
+
+def test_changed_source_audit_is_not_replayed(monkeypatch: pytest.MonkeyPatch) -> None:
+    project = Project()
+    prompts = project.swap.prompts.model_copy(update={"source_audit": "other {relations} {instruction} {count} {rows}"})
+    project.__dict__["swap"] = project.swap.model_copy(update={"prompts": prompts})
+    monkeypatch.setattr(swap_dataset, "write", lambda *args: pytest.fail("nothing may be written"))
+    with pytest.raises(RuntimeError, match="differ from the saved request"):
+        swap_dataset.build(project)
 
 
 def test_audit_must_reject_the_control() -> None:
