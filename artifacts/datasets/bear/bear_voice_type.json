@@ -1,0 +1,614 @@
+{
+ "name": "Singer → voice type",
+ "prompt_templates": [
+  "{}'s voice type is"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Singer",
+  "range_name": "voice type",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Wilma Lipp",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Grace Jones",
+   "object": "contralto"
+  },
+  {
+   "subject": "Eartha Kitt",
+   "object": "contralto"
+  },
+  {
+   "subject": "Telly Savalas",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Robert Hale",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "L.P.",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Beyoncé",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Amy Lee",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Cecilia Bartoli",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lucero",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lali Espósito",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Janet Jackson",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Anni-Frid Lyngstad",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lady Gaga",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Brendan Murray",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Boy George",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Shamir",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Ivo Posti",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Claudio Sanchez",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Russell Oberlin",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Sergejs Jēgers",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Jónsi",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Roger Taylor",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Sam Smith",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Charlemagne Palestine",
+   "object": "countertenor"
+  },
+  {
+   "subject": "Catherine Gayer",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Ingeborg Hallstein",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Lidija Horvat-Dunjko",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Emma Abbott",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Mathilda Gelhaar",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Sylvia Greenberg",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Hilde Güden",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Giuseppina Ronzi de Begnis",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Luciana Serra",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Renée Doria",
+   "object": "coloratura soprano"
+  },
+  {
+   "subject": "Claudia Leitte",
+   "object": "contralto"
+  },
+  {
+   "subject": "Melissa Etheridge",
+   "object": "contralto"
+  },
+  {
+   "subject": "Rosemary Clooney",
+   "object": "contralto"
+  },
+  {
+   "subject": "Stella Mwangi",
+   "object": "contralto"
+  },
+  {
+   "subject": "Cristina Scabbia",
+   "object": "contralto"
+  },
+  {
+   "subject": "KT Tunstall",
+   "object": "contralto"
+  },
+  {
+   "subject": "Mary Wilson",
+   "object": "contralto"
+  },
+  {
+   "subject": "Lucy Lawless",
+   "object": "contralto"
+  },
+  {
+   "subject": "Alannah Myles",
+   "object": "contralto"
+  },
+  {
+   "subject": "Bonnie Tyler",
+   "object": "contralto"
+  },
+  {
+   "subject": "Francesco Benucci",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Paul Schöffler",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Ron Holgate",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Luca Pisaroni",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Ruggero Raimondi",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Laurent Naouri",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Robert Holl",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Bernard Ładysz",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Hermann Uhde",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Bryn Terfel",
+   "object": "bass-baritone"
+  },
+  {
+   "subject": "Wilhelm Elsner",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Günther Treptow",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Ernst Gruber",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Wolfgang Windgassen",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Siegfried Jerusalem",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Hans Hopf",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Oskar Feuge",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Josef Tichatschek",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Otto Briesemeister",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Max Lorenz",
+   "object": "Heldentenor"
+  },
+  {
+   "subject": "Elis Regina",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Ani",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Daniela Mercury",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Enya",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Laura Branigan",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Katerine Duska",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Julieta Venegas",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Adele",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Hera Björk",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Cheryl",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Nelly Furtado",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Gwen Stefani",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Ella Fitzgerald",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Ethel Merman",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Melissa Benoist",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Iva Zanicchi",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Dannii Minogue",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Franka Batelić",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Laura Pausini",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Rita Ora",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Namie Amuro",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Nolwenn Leroy",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Itziar Ituño",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Brittany Murphy",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Amy Grant",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Hebe Camargo",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Doro",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Maite Perroni",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Anastacia",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Susan Boyle",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Barbra Streisand",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Mary J. Blige",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Bette Midler",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Sheryl Crow",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lea Salonga",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Ofra Haza",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lisa",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Bridgit Mendler",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Alanis Morissette",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Janelle Monáe",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Emina Jahović",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Eleni Foureira",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Irene",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Kimbra",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Dulce María",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Amália Rodrigues",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Katie Melua",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Paloma Faith",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Violeta Parra",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lyudmila Zykina",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Angela Gossow",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Taylor Swift",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lena Belkina",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Kesha",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "JoJo",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Daniel L",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Carrie Underwood",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Ayumi Hamasaki",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Natasha Bedingfield",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Pat Benatar",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Helena Paparizou",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Sinéad O'Connor",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lauryn Hill",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Gina Torres",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Natalia Oreiro",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Donna Summer",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Mýa",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Shirley Bassey",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Loboda",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Kim Ji-soo",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Dua Lipa",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Charli XCX",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Lena Meyer-Landrut",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "k.d. lang",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Melanie Martinez",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Idina Menzel",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Rihanna",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Peggy Lee",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Miranda Cosgrove",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Tove Lo",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Pixie Lott",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Nicole",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Dolores O'Riordan",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Gloria Gaynor",
+   "object": "mezzo-soprano"
+  },
+  {
+   "subject": "Sarah McLachlan",
+   "object": "mezzo-soprano"
+  }
+ ]
+}

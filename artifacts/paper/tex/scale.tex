@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{LRE dataset} & \multicolumn{2}{c}{BEAR} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Model & Acc. & CEL & NEL & CEL & NEL \\
+\midrule
+Qwen3 0.6B & $57.4$ & $0.805$ & $\mathbf{0.815}$ & $0.632$ & $\mathbf{0.660}$ \\
+Qwen3 1.7B & $66.4$ & $0.800$ & $\mathbf{0.830}$ & $\mathbf{0.394}$ & $0.383$ \\
+Qwen3 4B & $74.0$ & $0.659$ & $\mathbf{0.662}$ & $0.542$ & $\mathbf{0.576}$ \\
+Qwen3 8B Base & $78.7$ & $\mathbf{0.708}$ & $0.681$ & $0.624$ & $\mathbf{0.662}$ \\
+Qwen3 14B & $81.5$ & $0.473$ & $\mathbf{0.501}$ & $0.594$ & $\mathbf{0.643}$ \\
+Qwen3 32B & $78.2$ & $\mathbf{0.719}$ & $0.695$ & $0.654$ & $\mathbf{0.678}$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Model scale.} Spearman $\rho$ between lens score and $\kappa_r$. Acc.\ is first-token accuracy (\%) on the LRE dataset.}
+\label{tab:scale}
+\end{table}

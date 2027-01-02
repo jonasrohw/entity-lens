@@ -1,0 +1,614 @@
+{
+ "name": "Person → language spoken",
+ "prompt_templates": [
+  "{} used to communicate in"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "language spoken",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Jakub Błaszczykowski",
+   "object": "Polish"
+  },
+  {
+   "subject": "Lata Mangeshkar",
+   "object": "Hindi"
+  },
+  {
+   "subject": "Abu Muslim al Khorasani",
+   "object": "Persian"
+  },
+  {
+   "subject": "Rexhep Meidani",
+   "object": "Albanian"
+  },
+  {
+   "subject": "Erick Thohir",
+   "object": "Indonesian"
+  },
+  {
+   "subject": "Menahem Mendel Beilis",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Porfiry Lukoyanov",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Ramabai Ranade",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Siti binti Saad",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Sven Collberg",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Joseph Cuschieri",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Aleksandr Solzhenitsyn",
+   "object": "Russian"
+  },
+  {
+   "subject": "Samanta Tīna",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Manuel Fernández Anidos",
+   "object": "Galician"
+  },
+  {
+   "subject": "Miyamoto Musashi",
+   "object": "Japanese"
+  },
+  {
+   "subject": "William Martin Ampt",
+   "object": "Volapük"
+  },
+  {
+   "subject": "Georges Le Rumeur",
+   "object": "Breton"
+  },
+  {
+   "subject": "Arturo R. Luz",
+   "object": "Tagalog"
+  },
+  {
+   "subject": "Peter Blum",
+   "object": "Afrikaans"
+  },
+  {
+   "subject": "Amets Txurruka",
+   "object": "Basque"
+  },
+  {
+   "subject": "Daṇḍin",
+   "object": "Sanskrit"
+  },
+  {
+   "subject": "Gabriele D'Annunzio",
+   "object": "Italian"
+  },
+  {
+   "subject": "Lope de Vega",
+   "object": "Spanish"
+  },
+  {
+   "subject": "Kim Yo-jong",
+   "object": "Korean"
+  },
+  {
+   "subject": "Máedóc of Ferns",
+   "object": "Irish"
+  },
+  {
+   "subject": "Ghantasala Venkateswara Rao",
+   "object": "Telugu"
+  },
+  {
+   "subject": "Musa Murataliev",
+   "object": "Kyrgyz"
+  },
+  {
+   "subject": "Wilhelmina of the Netherlands",
+   "object": "Dutch"
+  },
+  {
+   "subject": "Hamid Karzai",
+   "object": "Pashto"
+  },
+  {
+   "subject": "A. C. Bhaktivedanta Swami Prabhupada",
+   "object": "Bengali"
+  },
+  {
+   "subject": "Alasdair MacGriogair",
+   "object": "Scottish Gaelic"
+  },
+  {
+   "subject": "Pornsak Songsaeng",
+   "object": "Thai"
+  },
+  {
+   "subject": "Mensur Mujdža",
+   "object": "Bosnian"
+  },
+  {
+   "subject": "Gustav I of Sweden",
+   "object": "Swedish"
+  },
+  {
+   "subject": "Farid-ud-din Ganj Shakar",
+   "object": "Punjabi"
+  },
+  {
+   "subject": "Lech Wałęsa",
+   "object": "Polish"
+  },
+  {
+   "subject": "Klement Gottwald",
+   "object": "Czech"
+  },
+  {
+   "subject": "Sergei Loznitsa",
+   "object": "Ukrainian"
+  },
+  {
+   "subject": "Abu Nuwas",
+   "object": "Arabic"
+  },
+  {
+   "subject": "Yevgeniy Fedorov",
+   "object": "Kazakh"
+  },
+  {
+   "subject": "Gilad Shalit",
+   "object": "Hebrew"
+  },
+  {
+   "subject": "Parijat",
+   "object": "Nepali"
+  },
+  {
+   "subject": "Aristophanes",
+   "object": "Ancient Greek"
+  },
+  {
+   "subject": "Katiba Kinyabulatova",
+   "object": "Bashkir"
+  },
+  {
+   "subject": "Zigmantas Balčytis",
+   "object": "Lithuanian"
+  },
+  {
+   "subject": "Muhammed Emin Zeki Bey",
+   "object": "Kurdish"
+  },
+  {
+   "subject": "Dashdorjiin Natsagdorj",
+   "object": "Mongolian"
+  },
+  {
+   "subject": "Asta Nielsen",
+   "object": "Danish"
+  },
+  {
+   "subject": "N. T. Rama Rao Jr.",
+   "object": "Tamil"
+  },
+  {
+   "subject": "Abhishek Bachchan",
+   "object": "Hindi"
+  },
+  {
+   "subject": "Tore André Flo",
+   "object": "Norwegian"
+  },
+  {
+   "subject": "Saint Cadfan",
+   "object": "Welsh"
+  },
+  {
+   "subject": "Nguyen Tan Dung",
+   "object": "Vietnamese"
+  },
+  {
+   "subject": "Durich Chiampell",
+   "object": "Romansh"
+  },
+  {
+   "subject": "Ahmad Shamloo",
+   "object": "Persian"
+  },
+  {
+   "subject": "Marie Under",
+   "object": "Estonian"
+  },
+  {
+   "subject": "Akha Bhagat",
+   "object": "Gujarati"
+  },
+  {
+   "subject": "Vlado Maleski",
+   "object": "Macedonian"
+  },
+  {
+   "subject": "Emmerich Kálmán",
+   "object": "Hungarian"
+  },
+  {
+   "subject": "Pjetër Bogdani",
+   "object": "Albanian"
+  },
+  {
+   "subject": "Artturi Ilmari Virtanen",
+   "object": "Finnish"
+  },
+  {
+   "subject": "Mbah Gotho",
+   "object": "Indonesian"
+  },
+  {
+   "subject": "Klemen Lavrič",
+   "object": "Slovene"
+  },
+  {
+   "subject": "Daniela Hantuchová",
+   "object": "Slovak"
+  },
+  {
+   "subject": "Polad Hashimov",
+   "object": "Azerbaijani"
+  },
+  {
+   "subject": "Pol Greisch",
+   "object": "Luxembourgish"
+  },
+  {
+   "subject": "Latif Nazemi",
+   "object": "Tajik"
+  },
+  {
+   "subject": "Pyotra Krecheuski",
+   "object": "Belarusian"
+  },
+  {
+   "subject": "Þórbergur Þórðarson",
+   "object": "Esperanto"
+  },
+  {
+   "subject": "Padmasambhava",
+   "object": "Tibetan"
+  },
+  {
+   "subject": "Ilie Năstase",
+   "object": "Romanian"
+  },
+  {
+   "subject": "P. T. Narasimhachar",
+   "object": "Kannada"
+  },
+  {
+   "subject": "Amrita Prakash",
+   "object": "Malayalam"
+  },
+  {
+   "subject": "Qin Mu",
+   "object": "Mandarin Chinese"
+  },
+  {
+   "subject": "Revas Chkheidze",
+   "object": "Georgian"
+  },
+  {
+   "subject": "Aleksandar Kolarov",
+   "object": "Serbian"
+  },
+  {
+   "subject": "Vasil Levski",
+   "object": "Bulgarian"
+  },
+  {
+   "subject": "Agakhi",
+   "object": "Uzbek"
+  },
+  {
+   "subject": "Iskander Mirza",
+   "object": "Urdu"
+  },
+  {
+   "subject": "Davíð Oddsson",
+   "object": "Icelandic"
+  },
+  {
+   "subject": "Charles Jaffe",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Chil Rajchman",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Nathan Birnbaum",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "David Edelstadt",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Itzik Manger",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Eliezer Moses",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Uri Maklev",
+   "object": "Yiddish"
+  },
+  {
+   "subject": "Lyudmila Vasilyeva",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Stikhvan Shavly",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Vladimir Yamash",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Alexander Artemiev",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Vassili Endip",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Stepan Lashman",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Gavril Korenʹkov",
+   "object": "Chuvash"
+  },
+  {
+   "subject": "Pandita Ramabai",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Surya Sen",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Gopal Krishna Gokhale",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Govind Sakharam Sardesai",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Priya Tendulkar",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Bhalchandra Nemade",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Savitribai Phule",
+   "object": "Marathi"
+  },
+  {
+   "subject": "Hukwe Zawose",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Ali Kiba",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Rocha Chimera",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Jakaya Mrisho Kikwete",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Aidan Hartley",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Muhammed Seif Khatib",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Amandina Lihamba",
+   "object": "Swahili"
+  },
+  {
+   "subject": "Pian Boalt",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Jonas Negalha",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Jurij Cherednikov",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Valter Ahlstedt",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Stanley A. Mulaik",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Eric Ahlström",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Alice Morris Sturges",
+   "object": "Interlingua"
+  },
+  {
+   "subject": "Louis Grech",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Frans Sammut",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Alfred Sant",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Guido de Marco",
+   "object": "Maltese"
+  },
+  {
+   "subject": "David Casa",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Manwel Dimech",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Immanuel Mifsud",
+   "object": "Maltese"
+  },
+  {
+   "subject": "Andrei Sakharov",
+   "object": "Russian"
+  },
+  {
+   "subject": "Alexander I of Russia",
+   "object": "Russian"
+  },
+  {
+   "subject": "Valentina Tereshkova",
+   "object": "Russian"
+  },
+  {
+   "subject": "Mikhail Bakunin",
+   "object": "Russian"
+  },
+  {
+   "subject": "Vladimir Mayakovsky",
+   "object": "Russian"
+  },
+  {
+   "subject": "Anton Chekhov",
+   "object": "Russian"
+  },
+  {
+   "subject": "Boris Yeltsin",
+   "object": "Russian"
+  },
+  {
+   "subject": "Guntis Ulmanis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Andris Nelsons",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Krišjānis Barons",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Kārlis Ulmanis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Valdis Dombrovskis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Māris Kučinskis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Alberts Kviesis",
+   "object": "Latvian"
+  },
+  {
+   "subject": "Celso Emilio Ferreiro",
+   "object": "Galician"
+  },
+  {
+   "subject": "Manuel Charlín Gama",
+   "object": "Galician"
+  },
+  {
+   "subject": "Alfonso II of Asturias",
+   "object": "Galician"
+  },
+  {
+   "subject": "Antonio Noriega Varela",
+   "object": "Galician"
+  },
+  {
+   "subject": "João de Nóvoa",
+   "object": "Galician"
+  },
+  {
+   "subject": "Fran González",
+   "object": "Galician"
+  },
+  {
+   "subject": "Ledicia Costas",
+   "object": "Galician"
+  },
+  {
+   "subject": "Toshirō Mifune",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Katsushika Hokusai",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Yukio Mishima",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Hirohito",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Kenzaburō Ōe",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Akira Kurosawa",
+   "object": "Japanese"
+  },
+  {
+   "subject": "Leo Esaki",
+   "object": "Japanese"
+  }
+ ]
+}

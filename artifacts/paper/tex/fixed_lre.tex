@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & CEL $\rho$ & NEL $\rho$ \\
+\midrule
+OLMo 3 7B & $0.681$ & $0.748$ \\
+GPT-J 6B & $0.696$ & $0.695$ \\
+Mistral 7B & $0.549$ & $0.580$ \\
+Gemma 2 9B & $0.321$$^{\text{n.s.}}$ & $0.341$$^{\text{n.s.}}$ \\
+Qwen3 8B Base & $0.378$$^{\text{n.s.}}$ & $0.382$$^{\text{n.s.}}$ \\
+Qwen3.8 27B & $0.348$$^{\text{n.s.}}$ & $0.388$$^{\text{n.s.}}$ \\
+Pythia 6.9B & $0.617$ & $0.555$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Fixed-LRE sensitivity across seven models.} Spearman $\rho$ when every relation's LRE uses the model's lens layer and $\beta = 2$; n.s.\ denotes $p \geq 0.05$.}
+\label{tab:fixed-lre}
+\end{table}

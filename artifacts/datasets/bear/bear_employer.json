@@ -1,0 +1,614 @@
+{
+ "name": "Person → employer",
+ "prompt_templates": [
+  "{} works for"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "employer",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Moses Gomberg",
+   "object": "University of Michigan"
+  },
+  {
+   "subject": "Mark Russinovich",
+   "object": "Microsoft"
+  },
+  {
+   "subject": "Nicholas Kaldor",
+   "object": "London School of Economics and Political Science"
+  },
+  {
+   "subject": "Tim Welke",
+   "object": "Major League Baseball"
+  },
+  {
+   "subject": "Ana Navarro",
+   "object": "CNN"
+  },
+  {
+   "subject": "Bartolomeo Eustachi",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Li Shizeng",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Wilhelm Haspel",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Anders Celsius",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Alejandra Xanic von Bertrab",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Nanni Galli",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Ingrid van Houten-Groeneveld",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Erik Izraelewicz",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Bertrand Le Gendre",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Pelé",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Bernardo Houssay",
+   "object": "University of Buenos Aires"
+  },
+  {
+   "subject": "Yutaka Taniyama",
+   "object": "University of Tokyo"
+  },
+  {
+   "subject": "Wilhelm Johannsen",
+   "object": "University of Copenhagen"
+  },
+  {
+   "subject": "Alberto Jori",
+   "object": "University of Tübingen"
+  },
+  {
+   "subject": "Mary F. Lyon",
+   "object": "University of Edinburgh"
+  },
+  {
+   "subject": "Arata Isozaki",
+   "object": "University of Tokyo"
+  },
+  {
+   "subject": "Robert T. Paine",
+   "object": "University of Washington"
+  },
+  {
+   "subject": "Robert Lax",
+   "object": "University of North Carolina at Chapel Hill"
+  },
+  {
+   "subject": "Viktor Frankl",
+   "object": "University of Vienna"
+  },
+  {
+   "subject": "Subrahmanyan Chandrasekhar",
+   "object": "University of Chicago"
+  },
+  {
+   "subject": "Nir Klinger",
+   "object": "Nea Salamis Famagusta FC"
+  },
+  {
+   "subject": "Charles Duke",
+   "object": "National Aeronautics and Space Administration"
+  },
+  {
+   "subject": "Matt Cutts",
+   "object": "Google"
+  },
+  {
+   "subject": "Mark Penn",
+   "object": "Microsoft"
+  },
+  {
+   "subject": "Heinz Riesenhuber",
+   "object": "Goethe University Frankfurt"
+  },
+  {
+   "subject": "Orlando Bloom",
+   "object": "UNICEF"
+  },
+  {
+   "subject": "Minouche Shafik",
+   "object": "London School of Economics and Political Science"
+  },
+  {
+   "subject": "Theodore Cressy Skeat",
+   "object": "British Library"
+  },
+  {
+   "subject": "Janet Backhouse",
+   "object": "British Library"
+  },
+  {
+   "subject": "Edmund Gosse",
+   "object": "British Museum"
+  },
+  {
+   "subject": "Jeremy Hammond",
+   "object": "Apple Inc."
+  },
+  {
+   "subject": "Mansfield Smith-Cumming",
+   "object": "Secret Intelligence Service"
+  },
+  {
+   "subject": "Robert M. Schoch",
+   "object": "Boston University"
+  },
+  {
+   "subject": "James Peter Allen",
+   "object": "Brown University"
+  },
+  {
+   "subject": "Valerie Plame",
+   "object": "Central Intelligence Agency"
+  },
+  {
+   "subject": "Robert W. Levering",
+   "object": "Library of Congress"
+  },
+  {
+   "subject": "Dwight E. Adams",
+   "object": "Federal Bureau of Investigation"
+  },
+  {
+   "subject": "Luís Viana Filho",
+   "object": "Universidade Federal da Bahia"
+  },
+  {
+   "subject": "Ted Barrett",
+   "object": "Major League Baseball"
+  },
+  {
+   "subject": "Ken Loach",
+   "object": "BBC"
+  },
+  {
+   "subject": "André Frédéric Cournand",
+   "object": "Columbia University"
+  },
+  {
+   "subject": "Jeff Zucker",
+   "object": "CNN"
+  },
+  {
+   "subject": "William Hanna",
+   "object": "Metro-Goldwyn-Mayer"
+  },
+  {
+   "subject": "Alan Guth",
+   "object": "Massachusetts Institute of Technology"
+  },
+  {
+   "subject": "Irene Beasley",
+   "object": "CBS"
+  },
+  {
+   "subject": "Henry Wadsworth Longfellow",
+   "object": "Harvard University"
+  },
+  {
+   "subject": "Horst Faas",
+   "object": "Associated Press"
+  },
+  {
+   "subject": "Mary Lou Williams",
+   "object": "Duke University"
+  },
+  {
+   "subject": "Gintaras Grušas",
+   "object": "IBM"
+  },
+  {
+   "subject": "Per Bak",
+   "object": "Imperial College London"
+  },
+  {
+   "subject": "Condoleezza Rice",
+   "object": "Stanford University"
+  },
+  {
+   "subject": "Mary Astor",
+   "object": "Warner Bros."
+  },
+  {
+   "subject": "David Flusser",
+   "object": "Hebrew University of Jerusalem"
+  },
+  {
+   "subject": "Eduard Imhof",
+   "object": "ETH Zürich"
+  },
+  {
+   "subject": "Robert A. Dahl",
+   "object": "Yale University"
+  },
+  {
+   "subject": "Yitzhak Hofi",
+   "object": "Mossad"
+  },
+  {
+   "subject": "Martin Schwarzschild",
+   "object": "Princeton University"
+  },
+  {
+   "subject": "Gregg L. Semenza",
+   "object": "Johns Hopkins University"
+  },
+  {
+   "subject": "Franz Walter Stahlecker",
+   "object": "Gestapo"
+  },
+  {
+   "subject": "Edward B. Titchener",
+   "object": "Cornell University"
+  },
+  {
+   "subject": "Carl Henrik Boheman",
+   "object": "Lund University"
+  },
+  {
+   "subject": "Thomas Hammarberg",
+   "object": "Amnesty International"
+  },
+  {
+   "subject": "Antonio María Rouco Varela",
+   "object": "Ludwig Maximilian University of Munich"
+  },
+  {
+   "subject": "Moritz Steinschneider",
+   "object": "Leipzig University"
+  },
+  {
+   "subject": "Frank Hamilton Cushing",
+   "object": "Smithsonian Institution"
+  },
+  {
+   "subject": "Niklas Laxström",
+   "object": "Wikimedia Foundation"
+  },
+  {
+   "subject": "Frederick Andermann",
+   "object": "McGill University"
+  },
+  {
+   "subject": "Giuseppe Luigi Assemani",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Angelo de Gubernatis",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Cardinal Mazarin",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Renzo De Felice",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Maurizio Costanzo",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Enrico Ferri",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Paolo Giovio",
+   "object": "Sapienza University of Rome"
+  },
+  {
+   "subject": "Lin Yutang",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Zhang Shizhao",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Li Dazhao",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Gu Hongming",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Li Zhensheng",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Justin Yifu Lin",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Yu Dafu",
+   "object": "Peking University"
+  },
+  {
+   "subject": "Jürgen E. Schrempp",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Wilhelm Kissel",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Hanns Martin Schleyer",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Murat Aslanoğlu",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Jakob Werlin",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Axel Harries",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Andreas Renschler",
+   "object": "Daimler AG"
+  },
+  {
+   "subject": "Nils Edén",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Carl Peter Thunberg",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Ernst Trygger",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Peter Forsskål",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Carl Linnaeus",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Göran Wahlenberg",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Olof Rudbeck the Younger",
+   "object": "Uppsala University"
+  },
+  {
+   "subject": "Runa Sandvik",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Donald McNeil, Jr.",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Suzy Menkes",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Vanessa Friedman",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Allison Danzig",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Jodi Kantor",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Elisabeth Luther Cary",
+   "object": "The New York Times"
+  },
+  {
+   "subject": "Fabrizio Giovanardi",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Nicola Larini",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Guy Moll",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Goffredo Zehender",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Rudolf Hruska",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Alberto Massimino",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Cesare Fiorio",
+   "object": "Alfa Romeo"
+  },
+  {
+   "subject": "Josyane Savigneau",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Rudolf de Korte",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Bertrand Poirot-Delpech",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Daniel Vernet",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Hermann Schlegel",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Jacob Cats",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Johann Friedrich Gronovius",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Sander Dekker",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "Jean-Marie Colombani",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Jan Frederik Gronovius",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "André Fontaine",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Jaap de Hoop Scheffer",
+   "object": "Leiden University"
+  },
+  {
+   "subject": "René Courtin",
+   "object": "Le Monde"
+  },
+  {
+   "subject": "Chandrika Kumaratunga",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Javier Pérez de Cuéllar",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Michelle Bachelet",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Aung San Suu Kyi",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Michael Douglas",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Gro Harlem Brundtland",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Mohamed ElBaradei",
+   "object": "United Nations"
+  },
+  {
+   "subject": "Luzius Rüedi",
+   "object": "University of Zurich"
+  },
+  {
+   "subject": "Hans Speidel",
+   "object": "University of Tübingen"
+  },
+  {
+   "subject": "Hanno Selg",
+   "object": "University of Tartu"
+  },
+  {
+   "subject": "Thomas Gordon",
+   "object": "University of Chicago"
+  },
+  {
+   "subject": "Edmond H. Fischer",
+   "object": "University of Washington"
+  },
+  {
+   "subject": "Eberhard Nestle",
+   "object": "University of Tübingen"
+  },
+  {
+   "subject": "Henry Gleason",
+   "object": "University of Michigan"
+  },
+  {
+   "subject": "August Ludwig von Schlözer",
+   "object": "University of Göttingen"
+  },
+  {
+   "subject": "Walther Müller",
+   "object": "University of Tübingen"
+  },
+  {
+   "subject": "Bob Rae",
+   "object": "University of Toronto"
+  },
+  {
+   "subject": "William Le Baron Jenney",
+   "object": "University of Michigan"
+  },
+  {
+   "subject": "Teiji Takagi",
+   "object": "University of Tokyo"
+  },
+  {
+   "subject": "John Dalton",
+   "object": "University of Oxford"
+  },
+  {
+   "subject": "Eero Järnefelt",
+   "object": "University of Helsinki"
+  },
+  {
+   "subject": "Hans Asperger",
+   "object": "University of Vienna"
+  },
+  {
+   "subject": "Albert John Mvumbi Luthuli",
+   "object": "University of Glasgow"
+  }
+ ]
+}

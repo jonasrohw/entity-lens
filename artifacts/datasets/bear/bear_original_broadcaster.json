@@ -1,0 +1,614 @@
+{
+ "name": "TV show → network",
+ "prompt_templates": [
+  "{} was originally aired on"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "TV show",
+  "range_name": "network",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "White Fang",
+   "object": "M6"
+  },
+  {
+   "subject": "Mirzapur",
+   "object": "Amazon Prime Video"
+  },
+  {
+   "subject": "The Wheel of Time",
+   "object": "Amazon Prime Video"
+  },
+  {
+   "subject": "Vidas robadas",
+   "object": "Telefe"
+  },
+  {
+   "subject": "The Daily Show",
+   "object": "Comedy Central"
+  },
+  {
+   "subject": "Vår tid är nu",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "F/X: The Series",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Loft Story",
+   "object": "M6"
+  },
+  {
+   "subject": "Shinee's Yunhanam",
+   "object": "Mnet"
+  },
+  {
+   "subject": "Stray Kids supremacy",
+   "object": "Mnet"
+  },
+  {
+   "subject": "Kahogo no Kahoko",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Total Bellas",
+   "object": "E!"
+  },
+  {
+   "subject": "My Husband's Lover",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Life Unexpected",
+   "object": "The CW"
+  },
+  {
+   "subject": "La Mujer de mi vida",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "When the Camellia Blooms",
+   "object": "KBS2"
+  },
+  {
+   "subject": "Bianca – Wege zum Glück",
+   "object": "ZDF"
+  },
+  {
+   "subject": "Dama y Obrero",
+   "object": "Telemundo"
+  },
+  {
+   "subject": "Daniel Tiger's Neighborhood",
+   "object": "Public Broadcasting Service"
+  },
+  {
+   "subject": "La Baby Sister",
+   "object": "Caracol Televisión"
+  },
+  {
+   "subject": "Good Trouble",
+   "object": "Freeform"
+  },
+  {
+   "subject": "Resident Alien",
+   "object": "Syfy"
+  },
+  {
+   "subject": "As Filhas da Mãe",
+   "object": "TV Globo"
+  },
+  {
+   "subject": "Chikyu Sentai Fiveman",
+   "object": "TV Asahi"
+  },
+  {
+   "subject": "Himitsu Sentai Gorenger",
+   "object": "TV Asahi"
+  },
+  {
+   "subject": "Speed Grapher",
+   "object": "TV Asahi"
+  },
+  {
+   "subject": "Büro, Büro",
+   "object": "ARD"
+  },
+  {
+   "subject": "The Tudors",
+   "object": "Showtime"
+  },
+  {
+   "subject": "The Purge",
+   "object": "USA Network"
+  },
+  {
+   "subject": "Little America",
+   "object": "Apple TV+"
+  },
+  {
+   "subject": "Jack Ryan",
+   "object": "Amazon Prime Video"
+  },
+  {
+   "subject": "Call My Agent!",
+   "object": "France 2"
+  },
+  {
+   "subject": "Cheese in the Trap",
+   "object": "tvN"
+  },
+  {
+   "subject": "Deutschlands MeisterKoch",
+   "object": "Sat.1"
+  },
+  {
+   "subject": "The Orville",
+   "object": "Fox Broadcasting Company"
+  },
+  {
+   "subject": "Glee",
+   "object": "Fox Broadcasting Company"
+  },
+  {
+   "subject": "Happening Now",
+   "object": "Fox News Channel"
+  },
+  {
+   "subject": "I'm Poppy",
+   "object": "YouTube Premium"
+  },
+  {
+   "subject": "Let's Get Married",
+   "object": "Channel One Russia"
+  },
+  {
+   "subject": "Los exitosos Pells",
+   "object": "Telefe"
+  },
+  {
+   "subject": "El Gen Argentino",
+   "object": "Telefe"
+  },
+  {
+   "subject": "Journey for One Smile",
+   "object": "Telewizja Polska"
+  },
+  {
+   "subject": "Este señor de negro",
+   "object": "Televisión Española"
+  },
+  {
+   "subject": "Por amarte así",
+   "object": "Telefe"
+  },
+  {
+   "subject": "Hasta luego, cocodrilo",
+   "object": "Televisión Española"
+  },
+  {
+   "subject": "Overcome heartbreak",
+   "object": "Las Estrellas"
+  },
+  {
+   "subject": "Who Are You: School 2015",
+   "object": "Korean Broadcasting System"
+  },
+  {
+   "subject": "Rapunzel's Tangled Adventure",
+   "object": "Disney Channel"
+  },
+  {
+   "subject": "Wolf Hall",
+   "object": "BBC Two"
+  },
+  {
+   "subject": "Clique",
+   "object": "BBC Three"
+  },
+  {
+   "subject": "Long Way Down",
+   "object": "BBC Two"
+  },
+  {
+   "subject": "Fanny Hill",
+   "object": "BBC Four"
+  },
+  {
+   "subject": "Only Connect",
+   "object": "BBC Four"
+  },
+  {
+   "subject": "Sinchronicity",
+   "object": "BBC Three"
+  },
+  {
+   "subject": "Janoschs Traumstunde",
+   "object": "Das Erste"
+  },
+  {
+   "subject": "Cuomo Prime Time",
+   "object": "CNN"
+  },
+  {
+   "subject": "Orangutan Island",
+   "object": "Animal Planet"
+  },
+  {
+   "subject": "Superjail!",
+   "object": "Adult Swim"
+  },
+  {
+   "subject": "Disenchantment",
+   "object": "Netflix"
+  },
+  {
+   "subject": "Late Show with David Letterman",
+   "object": "CBS"
+  },
+  {
+   "subject": "Wednesday Night Hoops",
+   "object": "ESPN"
+  },
+  {
+   "subject": "The Shield",
+   "object": "FX"
+  },
+  {
+   "subject": "Rekkit Rabbit",
+   "object": "TF1"
+  },
+  {
+   "subject": "Apropos Film",
+   "object": "Österreichischer Rundfunk"
+  },
+  {
+   "subject": "Future Boy Conan",
+   "object": "NHK"
+  },
+  {
+   "subject": "Doble Kara",
+   "object": "ABS-CBN Corporation"
+  },
+  {
+   "subject": "The FBI Files",
+   "object": "Discovery Channel"
+  },
+  {
+   "subject": "Veep",
+   "object": "HBO"
+  },
+  {
+   "subject": "Starvin' Marvin",
+   "object": "Comedy Central"
+  },
+  {
+   "subject": "Nobel",
+   "object": "Norwegian Broadcasting Corporation"
+  },
+  {
+   "subject": "Alan Keyes Is Making Sense",
+   "object": "MSNBC"
+  },
+  {
+   "subject": "El Dragón: Return of a Warrior",
+   "object": "Univision"
+  },
+  {
+   "subject": "The Loud House",
+   "object": "Nickelodeon"
+  },
+  {
+   "subject": "Ed, Edd n Eddy",
+   "object": "Cartoon Network"
+  },
+  {
+   "subject": "The Money Club",
+   "object": "CNBC"
+  },
+  {
+   "subject": "The Walking Dead",
+   "object": "AMC"
+  },
+  {
+   "subject": "Amor e Revolução",
+   "object": "Sistema Brasileiro de Televisão"
+  },
+  {
+   "subject": "Reprisal",
+   "object": "Hulu"
+  },
+  {
+   "subject": "The Inquiry",
+   "object": "Rai 1"
+  },
+  {
+   "subject": "Operation Love",
+   "object": "Fuji Television"
+  },
+  {
+   "subject": "More Than Friends",
+   "object": "JTBC"
+  },
+  {
+   "subject": "The Alienist",
+   "object": "TNT"
+  },
+  {
+   "subject": "Jeux d'influence",
+   "object": "Arte"
+  },
+  {
+   "subject": "Flavor of Love",
+   "object": "VH1"
+  },
+  {
+   "subject": "Storm på Lugna gatan",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Kalifat",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Bolibompa",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Scenes from a Marriage",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Anita och Televinken",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "The Blessed Ones",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Midnattssol",
+   "object": "Sveriges Television"
+  },
+  {
+   "subject": "Two",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "The Campbells",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Corner Gas",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Motive",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Sue Thomas: F.B.Eye",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Avalanche",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "Instant Star",
+   "object": "CTV Television Network"
+  },
+  {
+   "subject": "EXO 90:2014",
+   "object": "Mnet"
+  },
+  {
+   "subject": "M Countdown",
+   "object": "Mnet"
+  },
+  {
+   "subject": "The Call",
+   "object": "Mnet"
+  },
+  {
+   "subject": "Acapulco H.E.A.T.",
+   "object": "M6"
+  },
+  {
+   "subject": "Sixteen",
+   "object": "Mnet"
+  },
+  {
+   "subject": "Unpretty Rapstar 3",
+   "object": "Mnet"
+  },
+  {
+   "subject": "Flight Squad",
+   "object": "M6"
+  },
+  {
+   "subject": "Lou!",
+   "object": "M6"
+  },
+  {
+   "subject": "Malo Korrigan",
+   "object": "M6"
+  },
+  {
+   "subject": "Soda",
+   "object": "M6"
+  },
+  {
+   "subject": "The Lover",
+   "object": "Mnet"
+  },
+  {
+   "subject": "La France a un incroyable talent",
+   "object": "M6"
+  },
+  {
+   "subject": "My Boss My Hero",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Kaseifu no Mita",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Tiger Mask",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Downtown no Gaki Tsukai ya Arahende!!",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Madō King Granzort",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Wonder Egg Priority",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "Hotaru no Hikari",
+   "object": "Nippon Television"
+  },
+  {
+   "subject": "House of Carters",
+   "object": "E!"
+  },
+  {
+   "subject": "Pretty Wild",
+   "object": "E!"
+  },
+  {
+   "subject": "Chelsea Lately",
+   "object": "E!"
+  },
+  {
+   "subject": "Fashion Police",
+   "object": "E!"
+  },
+  {
+   "subject": "Khloé & Lamar",
+   "object": "E!"
+  },
+  {
+   "subject": "Kendra",
+   "object": "E!"
+  },
+  {
+   "subject": "The Royals",
+   "object": "E!"
+  },
+  {
+   "subject": "Akin Pa Rin ang Bukas",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "A Woman Scorned",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Maynila",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Rhodora X",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Prima Donnas",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Onanay",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Kambal, Karibal",
+   "object": "GMA Network"
+  },
+  {
+   "subject": "Jane the Virgin",
+   "object": "The CW"
+  },
+  {
+   "subject": "iZombie",
+   "object": "The CW"
+  },
+  {
+   "subject": "Reaper",
+   "object": "The CW"
+  },
+  {
+   "subject": "Hart of Dixie",
+   "object": "The CW"
+  },
+  {
+   "subject": "Superman & Lois",
+   "object": "The CW"
+  },
+  {
+   "subject": "Emily Owens",
+   "object": "The CW"
+  },
+  {
+   "subject": "Crazy Ex-Girlfriend",
+   "object": "The CW"
+  },
+  {
+   "subject": "Válgame Dios",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Rebeca",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Olvidarte Jamas",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Cosita Linda",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "María Celeste",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Calypso",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Amor del bueno",
+   "object": "Venevisión"
+  },
+  {
+   "subject": "Angel's Last Mission: Love",
+   "object": "KBS2"
+  },
+  {
+   "subject": "The King's Affection",
+   "object": "KBS2"
+  },
+  {
+   "subject": "Summer Scent",
+   "object": "KBS2"
+  },
+  {
+   "subject": "What Happens to My Family?",
+   "object": "KBS2"
+  },
+  {
+   "subject": "Iris",
+   "object": "KBS2"
+  }
+ ]
+}

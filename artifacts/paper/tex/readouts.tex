@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & CEL & NEL & Logit lens & Differential logit lens & Attribute rate \\
+\midrule
+OLMo 3 7B & $\phantom{-}0.7353$ & $\phantom{-}\mathbf{0.8070}$ & $\phantom{-}0.1957$ & $\phantom{-}0.4930$ & $-0.3835$ \\
+GPT-J 6B & $\phantom{-}0.6765$ & $\phantom{-}0.6679$ & $\phantom{-}\mathbf{0.6972}$ & $\phantom{-}0.5832$ & $-0.1462$ \\
+Mistral 7B & $\phantom{-}0.6656$ & $\phantom{-}\mathbf{0.6827}$ & $\phantom{-}0.6711$ & $\phantom{-}0.5480$ & $-0.2526$ \\
+Gemma 2 9B & $\phantom{-}\mathbf{0.7032}$ & $\phantom{-}0.6697$ & $\phantom{-}0.4858$ & $\phantom{-}0.3176$ & $-0.5521$ \\
+Qwen3 8B Base & $\phantom{-}0.6422$ & $\phantom{-}0.6274$ & $\phantom{-}\mathbf{0.7899}$ & $\phantom{-}0.6335$ & $-0.0516$ \\
+Qwen3.8 27B & $\phantom{-}0.5307$ & $\phantom{-}\mathbf{0.5464}$ & $\phantom{-}0.3146$ & $\phantom{-}0.5126$ & $-0.1344$ \\
+Pythia 6.9B & $\phantom{-}\mathbf{0.6709}$ & $\phantom{-}0.6287$ & $-0.1587$ & $\phantom{-}0.3727$ & $\phantom{-}0.0181$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Lenses and attribute rate across seven models.} Spearman correlation $\rho$ with LRE faithfulness.}
+\label{tab:shared-lenses-spearman}
+\end{table}

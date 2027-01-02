@@ -1,0 +1,614 @@
+{
+ "name": "Person → country of citizenship",
+ "prompt_templates": [
+  "{} holds citizenship in"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Person",
+  "range_name": "country of citizenship",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Apichatpong Weerasethakul",
+   "object": "Thailand"
+  },
+  {
+   "subject": "Stephen Appiah",
+   "object": "Ghana"
+  },
+  {
+   "subject": "Iván Kaviedes",
+   "object": "Ecuador"
+  },
+  {
+   "subject": "Menelik I",
+   "object": "Ethiopia"
+  },
+  {
+   "subject": "Jessika Muscat",
+   "object": "Malta"
+  },
+  {
+   "subject": "Silvia Saint",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Xi Jinping",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Joseph Kabila",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Harry S Truman",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Deng Xiaoping",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Václav Pilař",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Rebiya Kadeer",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Ronald Reagan",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Sergi Moreno",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Pak Pong-ju",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Kim Myong-won",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Vlado Bučkovski",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Jo Jung-suk",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Benni McCarthy",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Yun Posun",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Alessandro Mancini",
+   "object": "San Marino"
+  },
+  {
+   "subject": "Benjamin Netanyahu",
+   "object": "Israel"
+  },
+  {
+   "subject": "Lester B. Pearson",
+   "object": "Canada"
+  },
+  {
+   "subject": "Ahmad Radhi",
+   "object": "Iraq"
+  },
+  {
+   "subject": "Frida Kahlo",
+   "object": "Mexico"
+  },
+  {
+   "subject": "Razan Zaitouneh",
+   "object": "Syria"
+  },
+  {
+   "subject": "Lasha Talakhadze",
+   "object": "Georgia"
+  },
+  {
+   "subject": "Muhammad Mian Soomro",
+   "object": "Pakistan"
+  },
+  {
+   "subject": "Hakan Şükür",
+   "object": "Turkey"
+  },
+  {
+   "subject": "Mohammad bin Salman",
+   "object": "Saudi Arabia"
+  },
+  {
+   "subject": "Clarice Lispector",
+   "object": "Ukraine"
+  },
+  {
+   "subject": "Niloofar Rahmani",
+   "object": "Afghanistan"
+  },
+  {
+   "subject": "Tan Howe Liang",
+   "object": "Singapore"
+  },
+  {
+   "subject": "Martin Stocklasa",
+   "object": "Liechtenstein"
+  },
+  {
+   "subject": "Trần Đại Quang",
+   "object": "Vietnam"
+  },
+  {
+   "subject": "Eko Irawan",
+   "object": "Indonesia"
+  },
+  {
+   "subject": "Dimitrios Vikelas",
+   "object": "Greece"
+  },
+  {
+   "subject": "Abdul Rahman of Negeri Sembilan",
+   "object": "Malaysia"
+  },
+  {
+   "subject": "Victor Obinna",
+   "object": "Nigeria"
+  },
+  {
+   "subject": "Charles Édouard Guillaume",
+   "object": "Switzerland"
+  },
+  {
+   "subject": "Surayud Chulanont",
+   "object": "Thailand"
+  },
+  {
+   "subject": "Ángel Di María",
+   "object": "Argentina"
+  },
+  {
+   "subject": "Arnaldo Tamayo Méndez",
+   "object": "Cuba"
+  },
+  {
+   "subject": "Khaled Bahah",
+   "object": "Yemen"
+  },
+  {
+   "subject": "Guy Verhofstadt",
+   "object": "Belgium"
+  },
+  {
+   "subject": "Mauricio Isla",
+   "object": "Chile"
+  },
+  {
+   "subject": "Ajantha Mendis",
+   "object": "Sri Lanka"
+  },
+  {
+   "subject": "Rómulo Betancourt",
+   "object": "Venezuela"
+  },
+  {
+   "subject": "Louis Leakey",
+   "object": "Kenya"
+  },
+  {
+   "subject": "Abdurrahim El-Keib",
+   "object": "Libya"
+  },
+  {
+   "subject": "Juanes",
+   "object": "Colombia"
+  },
+  {
+   "subject": "Halldór Laxness",
+   "object": "Iceland"
+  },
+  {
+   "subject": "Taslima Akhter",
+   "object": "Bangladesh"
+  },
+  {
+   "subject": "Sabah",
+   "object": "Lebanon"
+  },
+  {
+   "subject": "Peter Kodwo Appiah Turkson",
+   "object": "Ghana"
+  },
+  {
+   "subject": "Paolo Guerrero",
+   "object": "Peru"
+  },
+  {
+   "subject": "Bhanubhakta Acharya",
+   "object": "Nepal"
+  },
+  {
+   "subject": "Sandra Chick",
+   "object": "Zimbabwe"
+  },
+  {
+   "subject": "U Nu",
+   "object": "Myanmar"
+  },
+  {
+   "subject": "Iván Hurtado",
+   "object": "Ecuador"
+  },
+  {
+   "subject": "Radu Albot",
+   "object": "Moldova"
+  },
+  {
+   "subject": "Kolinda Grabar-Kitarović",
+   "object": "Croatia"
+  },
+  {
+   "subject": "Mustapha Hadji",
+   "object": "Morocco"
+  },
+  {
+   "subject": "Rumen Radev",
+   "object": "Bulgaria"
+  },
+  {
+   "subject": "Zara Yaqob",
+   "object": "Ethiopia"
+  },
+  {
+   "subject": "Ali Mohammed Ghedi",
+   "object": "Somalia"
+  },
+  {
+   "subject": "Eddie Fenech Adami",
+   "object": "Malta"
+  },
+  {
+   "subject": "Penn Nouth",
+   "object": "Cambodia"
+  },
+  {
+   "subject": "Stéphane Richelmi",
+   "object": "Monaco"
+  },
+  {
+   "subject": "Jacques Santer",
+   "object": "Luxembourg"
+  },
+  {
+   "subject": "Kaja Kallas",
+   "object": "Estonia"
+  },
+  {
+   "subject": "Max Mirnyi",
+   "object": "Belarus"
+  },
+  {
+   "subject": "Fernando Picun",
+   "object": "Uruguay"
+  },
+  {
+   "subject": "Denis Ten",
+   "object": "Kazakhstan"
+  },
+  {
+   "subject": "Dilara Kazimova",
+   "object": "Azerbaijan"
+  },
+  {
+   "subject": "Safet Sušić",
+   "object": "Bosnia and Herzegovina"
+  },
+  {
+   "subject": "Hernán Siles Zuazo",
+   "object": "Bolivia"
+  },
+  {
+   "subject": "Mohamed Ghannouchi",
+   "object": "Tunisia"
+  },
+  {
+   "subject": "Jacob Kettler",
+   "object": "Latvia"
+  },
+  {
+   "subject": "Goran Dragić",
+   "object": "Slovenia"
+  },
+  {
+   "subject": "Ondrej Duda",
+   "object": "Slovakia"
+  },
+  {
+   "subject": "Khurelsukh Ukhnaa",
+   "object": "Mongolia"
+  },
+  {
+   "subject": "Jean Ravelonarivo",
+   "object": "Madagascar"
+  },
+  {
+   "subject": "Migjen Basha",
+   "object": "Albania"
+  },
+  {
+   "subject": "Luís Maimona João",
+   "object": "Angola"
+  },
+  {
+   "subject": "Marek Suchý",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Marek Jankulovski",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Barack Obama",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Chloé Zhao",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Lao She",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Ernest Hemingway",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Tomáš Sivok",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Marilyn Monroe",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Junior Kabananga",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Frank Lloyd Wright",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Fidel Ramos",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Laurent Nkunda",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Mo Yan",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Marcelo H. del Pilar",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Emilio Aguinaldo",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Lapulapu",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Ai Weiwei",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Papa Wemba",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Dwight D. Eisenhower",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "MoÏse Kapenda Tshombe",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Jaroslav Plašil",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "David Woodard",
+   "object": "the United States of America"
+  },
+  {
+   "subject": "Corazon Aquino",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Filipino people",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Denis Mukwege",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Laurent-Désiré Kabila",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Hidilyn Diaz",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Tank Man",
+   "object": "the People's Republic of China"
+  },
+  {
+   "subject": "Bismack Biyombo",
+   "object": "the Democratic Republic of the Congo"
+  },
+  {
+   "subject": "Manuel L. Quezon",
+   "object": "the Philippines"
+  },
+  {
+   "subject": "Ewa Farna",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Karolína Plíšková",
+   "object": "the Czech Republic"
+  },
+  {
+   "subject": "Agusti Pol",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Ferran Pol",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Ildefons Lima",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Josep Pintat-Solans",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Lluis Marin Tarroch",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Marc Vales",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Xavier Espot Zamora",
+   "object": "Andorra"
+  },
+  {
+   "subject": "Jang Sung-taek",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Goran Pandev",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "An Kum-ae",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Gjorge Ivanov",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Darko Pančev",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Boban Babunski",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Ri Chun-hee",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Ri Myong-guk",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Nikola Gruevski",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Pajtim Kasami",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Ryang Yong-gi",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Ivan Tričkovski",
+   "object": "North Macedonia"
+  },
+  {
+   "subject": "Cha Jong-hyok",
+   "object": "North Korea"
+  },
+  {
+   "subject": "Chang Myon",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Hendrik Frensch Verwoerd",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Nelson Mandela",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Steven Pienaar",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Park Chan-yeol",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Moon Jae-in",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Daniel François Malan",
+   "object": "South Africa"
+  },
+  {
+   "subject": "F. W. de Klerk",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Yun Hyon-seok",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Son Heung-min",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Jody Scheckter",
+   "object": "South Africa"
+  },
+  {
+   "subject": "Bong Joon-ho",
+   "object": "South Korea"
+  },
+  {
+   "subject": "Steve Biko",
+   "object": "South Africa"
+  }
+ ]
+}

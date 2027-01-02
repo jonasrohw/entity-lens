@@ -1,0 +1,614 @@
+{
+ "name": "Crossing → waterway",
+ "prompt_templates": [
+  "The {} crosses the"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Crossing",
+  "range_name": "waterway",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Prebends Bridge",
+   "object": "River Wear"
+  },
+  {
+   "subject": "George-C.-Marshall-Brücke",
+   "object": "Landwehr Canal"
+  },
+  {
+   "subject": "Žeželj Bridge",
+   "object": "Danube"
+  },
+  {
+   "subject": "John A. Roebling Suspension Bridge",
+   "object": "Ohio River"
+  },
+  {
+   "subject": "Arrábida Bridge",
+   "object": "Douro"
+  },
+  {
+   "subject": "Wilhelm-Borgmann-Brücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Ponte Giuseppe Mazzini",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Ponte Testaccio",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Sieversbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Ponte Milvio",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Emil-Schulz-Brücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "red bridge",
+   "object": "Aare"
+  },
+  {
+   "subject": "Kirchenfeldbrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Felsenau bridge",
+   "object": "Aare"
+  },
+  {
+   "subject": "Pivdennyi Bridge",
+   "object": "Dnieper River"
+  },
+  {
+   "subject": "Bridges in Kiev",
+   "object": "Dnieper River"
+  },
+  {
+   "subject": "Merefa-Kherson bridge",
+   "object": "Dnieper River"
+  },
+  {
+   "subject": "Loopline Bridge",
+   "object": "Liffey"
+  },
+  {
+   "subject": "Mellows Bridge",
+   "object": "Liffey"
+  },
+  {
+   "subject": "Grattan Bridge",
+   "object": "Liffey"
+  },
+  {
+   "subject": "Zamkowy Bridge in Racibórz",
+   "object": "Oder"
+  },
+  {
+   "subject": "Bridge between Buków and Krzyżanowice",
+   "object": "Oder"
+  },
+  {
+   "subject": "Border bridge in Starý Bohumín",
+   "object": "Oder"
+  },
+  {
+   "subject": "Gdański Bridge",
+   "object": "Vistula"
+  },
+  {
+   "subject": "Kierbedzia Bridge",
+   "object": "Vistula"
+  },
+  {
+   "subject": "Sigismund Augustus Bridge",
+   "object": "Vistula"
+  },
+  {
+   "subject": "Svatopluk Čech Bridge",
+   "object": "Vltava"
+  },
+  {
+   "subject": "Citadel Rail Bridge",
+   "object": "Vistula"
+  },
+  {
+   "subject": "Most Barikádníků",
+   "object": "Vltava"
+  },
+  {
+   "subject": "pont Notre-Dame",
+   "object": "Seine"
+  },
+  {
+   "subject": "Pont Mirabeau",
+   "object": "Seine"
+  },
+  {
+   "subject": "Pont des Arts",
+   "object": "Seine"
+  },
+  {
+   "subject": "Wilhelminabrug",
+   "object": "Meuse"
+  },
+  {
+   "subject": "Hedelse spoorbrug",
+   "object": "Meuse"
+  },
+  {
+   "subject": "Kennedybrug",
+   "object": "Meuse"
+  },
+  {
+   "subject": "Rathaus Bridge",
+   "object": "Spree"
+  },
+  {
+   "subject": "Luther Bridge",
+   "object": "Spree"
+  },
+  {
+   "subject": "Kaisersteg",
+   "object": "Spree"
+  },
+  {
+   "subject": "Dömitz Railway Bridge",
+   "object": "Elbe"
+  },
+  {
+   "subject": "Loschwitz Bridge",
+   "object": "Elbe"
+  },
+  {
+   "subject": "Jez Hučák",
+   "object": "Elbe"
+  },
+  {
+   "subject": "Digoin canal bridge",
+   "object": "Loire"
+  },
+  {
+   "subject": "Pont de Saint-Florent-le-Vieil",
+   "object": "Loire"
+  },
+  {
+   "subject": "Wilford Toll Bridge",
+   "object": "River Trent"
+  },
+  {
+   "subject": "Ferry Bridge Burton",
+   "object": "River Trent"
+  },
+  {
+   "subject": "Maiden Castle bridge",
+   "object": "River Wear"
+  },
+  {
+   "subject": "Kew Bridge",
+   "object": "River Thames"
+  },
+  {
+   "subject": "Essex Bridge, Staffordshire",
+   "object": "River Trent"
+  },
+  {
+   "subject": "Gainsborough Bridge",
+   "object": "River Trent"
+  },
+  {
+   "subject": "Penshaw Bridge",
+   "object": "River Wear"
+  },
+  {
+   "subject": "Croxdale Road Bridge",
+   "object": "River Wear"
+  },
+  {
+   "subject": "Admiralbrücke",
+   "object": "Landwehr Canal"
+  },
+  {
+   "subject": "Hiroshimasteg",
+   "object": "Landwehr Canal"
+  },
+  {
+   "subject": "Prístavný most",
+   "object": "Danube"
+  },
+  {
+   "subject": "Most SNP",
+   "object": "Danube"
+  },
+  {
+   "subject": "Pont de La Daurade",
+   "object": "Garonne"
+  },
+  {
+   "subject": "pont Saint-Pierre de Toulouse",
+   "object": "Garonne"
+  },
+  {
+   "subject": "pont des Catalans",
+   "object": "Garonne"
+  },
+  {
+   "subject": "Puente medieval, Auñón",
+   "object": "Tagus river"
+  },
+  {
+   "subject": "Arzobispo's bridge",
+   "object": "Tagus river"
+  },
+  {
+   "subject": "Dona Amélia Bridge",
+   "object": "Tagus river"
+  },
+  {
+   "subject": "Mitino Metrobridge",
+   "object": "Moskva River"
+  },
+  {
+   "subject": "Gülser Eisenbahnbrücke in Koblenz",
+   "object": "Moselle"
+  },
+  {
+   "subject": "Patriarshy Bridge",
+   "object": "Moskva River"
+  },
+  {
+   "subject": "Bogdan Khmelnitsky Bridge",
+   "object": "Moskva River"
+  },
+  {
+   "subject": "Bolshoy Moskvoretsky Bridge",
+   "object": "Moskva River"
+  },
+  {
+   "subject": "Andreyevsky Bridge",
+   "object": "Moskva River"
+  },
+  {
+   "subject": "Bahnhofbrücke Zürich",
+   "object": "Limmat"
+  },
+  {
+   "subject": "Europabrücke",
+   "object": "Limmat"
+  },
+  {
+   "subject": "Mühlesteg",
+   "object": "Limmat"
+  },
+  {
+   "subject": "Beaver Bridge",
+   "object": "Ohio River"
+  },
+  {
+   "subject": "Fort Steuben Bridge",
+   "object": "Ohio River"
+  },
+  {
+   "subject": "Passerelle Saint-Vincent",
+   "object": "Saône"
+  },
+  {
+   "subject": "Schuman Bridge",
+   "object": "Saône"
+  },
+  {
+   "subject": "Ponts de la Mulatière",
+   "object": "Saône"
+  },
+  {
+   "subject": "Ponte das Barcas",
+   "object": "Douro"
+  },
+  {
+   "subject": "Maria Pia Bridge",
+   "object": "Douro"
+  },
+  {
+   "subject": "Pont de Grésin",
+   "object": "Rhône"
+  },
+  {
+   "subject": "Schierstein Bridge",
+   "object": "Rhine"
+  },
+  {
+   "subject": "Passerelle de la Paix",
+   "object": "Rhône"
+  },
+  {
+   "subject": "Pont du Robinet",
+   "object": "Rhône"
+  },
+  {
+   "subject": "Cathedral Bridge",
+   "object": "Rhine"
+  },
+  {
+   "subject": "Beebe Bridge",
+   "object": "Columbia River"
+  },
+  {
+   "subject": "Fairmont Bridge",
+   "object": "Columbia River"
+  },
+  {
+   "subject": "Oregon Trunk Rail Bridge",
+   "object": "Columbia River"
+  },
+  {
+   "subject": "I-670 Viaduct",
+   "object": "Kansas River"
+  },
+  {
+   "subject": "Topeka Boulevard Bridge",
+   "object": "Kansas River"
+  },
+  {
+   "subject": "Intercity Viaduct",
+   "object": "Kansas River"
+  },
+  {
+   "subject": "Buck O'Neil Bridge",
+   "object": "Missouri River"
+  },
+  {
+   "subject": "Jefferson City Bridge",
+   "object": "Missouri River"
+  },
+  {
+   "subject": "Mormon Bridge",
+   "object": "Missouri River"
+  },
+  {
+   "subject": "Ma'anshan Bridge",
+   "object": "Yangtze"
+  },
+  {
+   "subject": "Dingshan Bridge",
+   "object": "Yangtze"
+  },
+  {
+   "subject": "Chaotianmen Bridge",
+   "object": "Yangtze"
+  },
+  {
+   "subject": "Minneapolis BNSF Rail Bridge",
+   "object": "Mississippi River"
+  },
+  {
+   "subject": "I-35W Saint Anthony Falls Bridge",
+   "object": "Mississippi River"
+  },
+  {
+   "subject": "Hernando de Soto Bridge",
+   "object": "Mississippi River"
+  },
+  {
+   "subject": "Vilas Bridge",
+   "object": "Connecticut River"
+  },
+  {
+   "subject": "Suffield and Thompsonville Bridge",
+   "object": "Connecticut River"
+  },
+  {
+   "subject": "Bissell Bridge",
+   "object": "Connecticut River"
+  },
+  {
+   "subject": "Ojiya Bridge",
+   "object": "Shinano River"
+  },
+  {
+   "subject": "Kogai Bridge",
+   "object": "Shinano River"
+  },
+  {
+   "subject": "Ushigashimaohashi Bridge",
+   "object": "Shinano River"
+  },
+  {
+   "subject": "Kingston–Rhinecliff Bridge",
+   "object": "Hudson River"
+  },
+  {
+   "subject": "Collar City Bridge",
+   "object": "Hudson River"
+  },
+  {
+   "subject": "Tappan Zee Bridge",
+   "object": "Hudson River"
+  },
+  {
+   "subject": "Upper Black Eddy – Milford Bridge",
+   "object": "Delaware River"
+  },
+  {
+   "subject": "Betsy Ross Bridge",
+   "object": "Delaware River"
+  },
+  {
+   "subject": "Riegelsville Bridge",
+   "object": "Delaware River"
+  },
+  {
+   "subject": "North Shore Connector tunnel",
+   "object": "Allegheny River"
+  },
+  {
+   "subject": "Roberto Clemente Bridge",
+   "object": "Allegheny River"
+  },
+  {
+   "subject": "West Hickory Bridge",
+   "object": "Allegheny River"
+  },
+  {
+   "subject": "Queensborough Bridge",
+   "object": "Fraser River"
+  },
+  {
+   "subject": "Hell's Gate Airtram",
+   "object": "Fraser River"
+  },
+  {
+   "subject": "Skybridge",
+   "object": "Fraser River"
+  },
+  {
+   "subject": "Ponte della Magliana",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Stubenrauchbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Pons Cestius",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Pietro Nenni Bridge",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Britzer Brücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "New BAB 115 Teltowkanalbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Ponte Duca d'Aosta",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Ponte Palatino",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Ponte Sisto",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Ponte Giacomo Matteotti",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Pons Aemilius",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Ponte dell'Industria",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Techowbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Parkbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Wegedornbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Pons Probi",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Komturbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Bridge Guglielmo Marconi",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Buschkrugbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Altglienicker Brücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Teubertbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "motorway bridge Dreilinden",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Friedensbrücke",
+   "object": "Teltow Canal"
+  },
+  {
+   "subject": "Ponte Regina Margherita",
+   "object": "Tiber"
+  },
+  {
+   "subject": "Casino-Brücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Monbijoubrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "railroad viaduct Koblenz-Felsenau",
+   "object": "Aare"
+  },
+  {
+   "subject": "Dalmazi bridge",
+   "object": "Aare"
+  },
+  {
+   "subject": "Auguetbrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Untertorbrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Lorraine railway viaduct",
+   "object": "Aare"
+  },
+  {
+   "subject": "Kappelenbrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Nydeggbrücke",
+   "object": "Aare"
+  },
+  {
+   "subject": "Schönausteg",
+   "object": "Aare"
+  },
+  {
+   "subject": "Seftausteg",
+   "object": "Aare"
+  }
+ ]
+}

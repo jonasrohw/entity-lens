@@ -1,0 +1,614 @@
+{
+ "name": "Product → manufacturer",
+ "prompt_templates": [
+  "{} is produced by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Product",
+  "range_name": "manufacturer",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "MS Empress",
+   "object": "Chantiers de l'Atlantique"
+  },
+  {
+   "subject": "Italian aircraft carrier Aquila",
+   "object": "Ansaldo"
+  },
+  {
+   "subject": "USS Chancellorsville",
+   "object": "Ingalls Shipbuilding"
+  },
+  {
+   "subject": "BK 37",
+   "object": "Rheinmetall AG"
+  },
+  {
+   "subject": "X-33",
+   "object": "Lockheed Martin"
+  },
+  {
+   "subject": "Mars 2",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "S-520",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "MAZ-530",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "DSER 15 and 16",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "MSC Seaside",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Kosmos 2224",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Kapitan Khlebnikov",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "VK 36.01",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "KCsV6",
+   "object": "Ganz Works"
+  },
+  {
+   "subject": "Marceli Nowotko",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "INS Cheetah",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "MBB 6 to 11",
+   "object": "Orenstein & Koppel"
+  },
+  {
+   "subject": "Mello Yello",
+   "object": "The Coca-Cola Company"
+  },
+  {
+   "subject": "Kosmos 2395",
+   "object": "JSC Information Satellite Systems"
+  },
+  {
+   "subject": "Light Tank Mk VI",
+   "object": "Vickers-Armstrongs"
+  },
+  {
+   "subject": "Soviet Railways М",
+   "object": "Kirov Plant"
+  },
+  {
+   "subject": "Kirovets K-700",
+   "object": "Kirov Plant"
+  },
+  {
+   "subject": "HMS Uttern",
+   "object": "Kockums"
+  },
+  {
+   "subject": "FC DE M4C",
+   "object": "Stadler Rail"
+  },
+  {
+   "subject": "Kosmos 173",
+   "object": "Yuzhnoye Design Office"
+  },
+  {
+   "subject": "Kosmos 245",
+   "object": "Yuzhnoye Design Office"
+  },
+  {
+   "subject": "HMS Flamingo",
+   "object": "Yarrow Shipbuilders Limited"
+  },
+  {
+   "subject": "MS Georges Philippar",
+   "object": "Chantiers de l'Atlantique"
+  },
+  {
+   "subject": "ARA Garibaldi",
+   "object": "Ansaldo"
+  },
+  {
+   "subject": "Civaux Nuclear Power Plant",
+   "object": "Alstom"
+  },
+  {
+   "subject": "IMO 8000214",
+   "object": "Howaldtswerke-Deutsche Werft"
+  },
+  {
+   "subject": "Chevrolet Corvette",
+   "object": "General Motors"
+  },
+  {
+   "subject": "Chevrolet Tahoe",
+   "object": "General Motors"
+  },
+  {
+   "subject": "GE U26C",
+   "object": "General Electric"
+  },
+  {
+   "subject": "USS Albuquerque",
+   "object": "General Dynamics"
+  },
+  {
+   "subject": "D&RGW K-28",
+   "object": "American Locomotive Company"
+  },
+  {
+   "subject": "RMS Atlantic",
+   "object": "Harland and Wolff"
+  },
+  {
+   "subject": "Ofek-9",
+   "object": "Israel Aerospace Industries"
+  },
+  {
+   "subject": "Austin Ambassador",
+   "object": "British Motor Corporation"
+  },
+  {
+   "subject": "Magic Trackpad",
+   "object": "Apple Inc."
+  },
+  {
+   "subject": "Tatra K2P",
+   "object": "ČKD"
+  },
+  {
+   "subject": "Rayo",
+   "object": "Navantia"
+  },
+  {
+   "subject": "Draupner",
+   "object": "Austal"
+  },
+  {
+   "subject": "LincVolt",
+   "object": "Ford Motor Company"
+  },
+  {
+   "subject": "TI Oceania",
+   "object": "Daewoo Shipbuilding & Marine Engineering"
+  },
+  {
+   "subject": "Suur Tõll",
+   "object": "AG Vulcan Stettin"
+  },
+  {
+   "subject": "SMS Hamburg",
+   "object": "AG Vulcan Stettin"
+  },
+  {
+   "subject": "SS Kronprinzessin Cecilie",
+   "object": "AG Vulcan Stettin"
+  },
+  {
+   "subject": "LGA 775",
+   "object": "Intel"
+  },
+  {
+   "subject": "Dalmacija",
+   "object": "Uljanik"
+  },
+  {
+   "subject": "USS Gettysburg",
+   "object": "Bath Iron Works"
+  },
+  {
+   "subject": "BDŽ class 19",
+   "object": "Hanomag"
+  },
+  {
+   "subject": "K002",
+   "object": "Kyocera"
+  },
+  {
+   "subject": "USS Roosevelt",
+   "object": "Ingalls Shipbuilding"
+  },
+  {
+   "subject": "4 cm. anti-tank cannon vz.36",
+   "object": "Škoda Works"
+  },
+  {
+   "subject": "PP-91 KEDR",
+   "object": "Kalashnikov Concern"
+  },
+  {
+   "subject": "PS/2E",
+   "object": "IBM"
+  },
+  {
+   "subject": "KamAZ-54115",
+   "object": "Kamaz"
+  },
+  {
+   "subject": "Bismarck",
+   "object": "Blohm + Voss"
+  },
+  {
+   "subject": "XB-15",
+   "object": "Boeing"
+  },
+  {
+   "subject": "Almirante Latorre",
+   "object": "Armstrong Whitworth"
+  },
+  {
+   "subject": "HMS Hebe",
+   "object": "HMNB Devonport"
+  },
+  {
+   "subject": "French ship Mistral",
+   "object": "Naval Group"
+  },
+  {
+   "subject": "Norwegian Dawn",
+   "object": "Meyer Werft"
+  },
+  {
+   "subject": "FN Baby Browning",
+   "object": "FN Herstal"
+  },
+  {
+   "subject": "USS Baton Rouge",
+   "object": "Newport News Shipbuilding"
+  },
+  {
+   "subject": "HP Integral PC",
+   "object": "Hewlett-Packard"
+  },
+  {
+   "subject": "Sejong the Great-class destroyer",
+   "object": "Hyundai Heavy Industries"
+  },
+  {
+   "subject": "B1056",
+   "object": "SpaceX"
+  },
+  {
+   "subject": "F-09D smartphone",
+   "object": "Fujitsu"
+  },
+  {
+   "subject": "PGM-19 Jupiter",
+   "object": "Chrysler"
+  },
+  {
+   "subject": "EMD G16",
+   "object": "Electro-Motive Diesel"
+  },
+  {
+   "subject": "10.5 cm FlaK 38",
+   "object": "Rheinmetall AG"
+  },
+  {
+   "subject": "Peresvet-class battleship",
+   "object": "Baltic Shipyard"
+  },
+  {
+   "subject": "PC-Engine Shuttle",
+   "object": "NEC"
+  },
+  {
+   "subject": "Altair 8D",
+   "object": "Lockheed Corporation"
+  },
+  {
+   "subject": "Mars Reconnaissance Orbiter",
+   "object": "Lockheed Martin"
+  },
+  {
+   "subject": "Lunar Prospector",
+   "object": "Lockheed Martin"
+  },
+  {
+   "subject": "LZ 66",
+   "object": "Luftschiffbau Zeppelin"
+  },
+  {
+   "subject": "D-class tram",
+   "object": "Siemens Mobility"
+  },
+  {
+   "subject": "MY Ocean Warrior",
+   "object": "Damen Group"
+  },
+  {
+   "subject": "ZIL-4334",
+   "object": "ZiL"
+  },
+  {
+   "subject": "SS Independence",
+   "object": "Bethlehem Steel"
+  },
+  {
+   "subject": "Meitetsu DeKi 600",
+   "object": "Toshiba"
+  },
+  {
+   "subject": "NS Sprinter Nieuwe Generatie",
+   "object": "Construcciones y Auxiliar de Ferrocarriles"
+  },
+  {
+   "subject": "Science-Power Module-1",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "EgyptSat 2",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Sputnik 1",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Kosmos 112",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Venera 1",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Kosmos 143",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Soyuz 1",
+   "object": "S.P. Korolev Rocket and Space Corporation Energia"
+  },
+  {
+   "subject": "Japanese gunboat Chiyodagata",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "Japanese target ship Hakachi",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "BRP Ang Pangulo",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "JCG Shikishima",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "Japanese minelayer Okinoshima",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "Japanese aircraft carrier Akitsu Maru",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "Japanese fleet oiler Hayasui",
+   "object": "IHI Corporation"
+  },
+  {
+   "subject": "MAZ-525",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-6422",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-537",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-500",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-6317",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-7917",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "MAZ-206",
+   "object": "Minsk Automobile Plant"
+  },
+  {
+   "subject": "LVCI 155 to 164",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "GNRI Class V",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "Metropolitan Railway A Class",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "WAGR W class",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "SS 995 to 999",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "D. Luiz",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "SS 301 to 479",
+   "object": "Beyer, Peacock and Company"
+  },
+  {
+   "subject": "Italian cruiser Vittorio Veneto",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Costa Pacifica",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "MS Zuiderdam",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Andrea Doria-class cruiser",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Italian aircraft carrier Giuseppe Garibaldi",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Costa Fascinosa",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "MS Eurodam",
+   "object": "Fincantieri"
+  },
+  {
+   "subject": "Kosmos 2155",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Kosmos 2209",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "US-K",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Spektr-R",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Kosmos 2133",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Kosmos 775",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "Elektro-L No.1",
+   "object": "NPO Lavochkin"
+  },
+  {
+   "subject": "MV Artania",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "Taymyr",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "MV Boudicca",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "GTS Finnjet",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "Wasa Express",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "MV Ocean Pearl",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "MS Princess Maria",
+   "object": "Wärtsilä"
+  },
+  {
+   "subject": "Hs 129",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "NS 3900 class",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "Panzerkampfwagen E-100",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "MD 451 to 466",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "South African Class 26 4-8-4",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "Kanonenjagdpanzer",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "Bangladesh Railway Class 2700",
+   "object": "Henschel & Sohn"
+  },
+  {
+   "subject": "IMO 5333373",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "MV Esperanza",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "Nadezhda",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "PO E 401 and E 402",
+   "object": "Ganz Works"
+  },
+  {
+   "subject": "INS Kumbhir",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "RA 36",
+   "object": "Ganz Works"
+  },
+  {
+   "subject": "MDmot",
+   "object": "Ganz Works"
+  },
+  {
+   "subject": "Iskra II",
+   "object": "Gdańsk Shipyard"
+  },
+  {
+   "subject": "SMS Lika",
+   "object": "Ganz Works"
+  }
+ ]
+}

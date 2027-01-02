@@ -1,0 +1,614 @@
+{
+ "name": "Athlete → playing position",
+ "prompt_templates": [
+  "{} plays as"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Athlete",
+  "range_name": "playing position",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Quincy Watts",
+   "object": "wide receiver"
+  },
+  {
+   "subject": "Ghislaine Landry",
+   "object": "fly-half"
+  },
+  {
+   "subject": "Dion Dawkins",
+   "object": "offensive tackle"
+  },
+  {
+   "subject": "Sean Rodriguez",
+   "object": "utility player"
+  },
+  {
+   "subject": "Josh Gordy",
+   "object": "defensive back"
+  },
+  {
+   "subject": "Alexandra Recchia",
+   "object": "kumite"
+  },
+  {
+   "subject": "Albert Pujols",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Bryce Harper",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Joe Zelenka",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Louis Picamoles",
+   "object": "number 8"
+  },
+  {
+   "subject": "Marion Jones",
+   "object": "point guard"
+  },
+  {
+   "subject": "Lou Groza",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Ben Franks",
+   "object": "prop"
+  },
+  {
+   "subject": "Starlin Castro",
+   "object": "second baseman"
+  },
+  {
+   "subject": "Jung Soo-keun",
+   "object": "left fielder"
+  },
+  {
+   "subject": "Christian Yelich",
+   "object": "left fielder"
+  },
+  {
+   "subject": "Jon Mirasty",
+   "object": "left winger"
+  },
+  {
+   "subject": "Kenneth Faried",
+   "object": "power forward"
+  },
+  {
+   "subject": "Filipe Luís",
+   "object": "fullback"
+  },
+  {
+   "subject": "James Worthy",
+   "object": "small forward"
+  },
+  {
+   "subject": "Didi Gregorius",
+   "object": "shortstop"
+  },
+  {
+   "subject": "Willie Mays",
+   "object": "center fielder"
+  },
+  {
+   "subject": "Paul Hornung",
+   "object": "halfback"
+  },
+  {
+   "subject": "Derrick Henry",
+   "object": "running back"
+  },
+  {
+   "subject": "Giuseppe Pappalettera",
+   "object": "volante ofensivo"
+  },
+  {
+   "subject": "Randall Leal",
+   "object": "inside forward"
+  },
+  {
+   "subject": "Pie Traynor",
+   "object": "third baseman"
+  },
+  {
+   "subject": "Dante Amaral",
+   "object": "outside hitter"
+  },
+  {
+   "subject": "Catharine Pendrel",
+   "object": "cross-country cycling"
+  },
+  {
+   "subject": "Adam Wainwright",
+   "object": "starting pitcher"
+  },
+  {
+   "subject": "Gustavo Endres",
+   "object": "middle blocker"
+  },
+  {
+   "subject": "Geoff Stults",
+   "object": "wide receiver"
+  },
+  {
+   "subject": "Dick Anderson",
+   "object": "safety"
+  },
+  {
+   "subject": "Dustin Colquitt",
+   "object": "punter"
+  },
+  {
+   "subject": "Ferdinando Leda",
+   "object": "central defender"
+  },
+  {
+   "subject": "Koichi Hashimoto",
+   "object": "central defender"
+  },
+  {
+   "subject": "Jack Wilshere",
+   "object": "central midfielder"
+  },
+  {
+   "subject": "Andrew Ellis",
+   "object": "scrum-half"
+  },
+  {
+   "subject": "Philip Fitzgerald",
+   "object": "hooker"
+  },
+  {
+   "subject": "Antonio Gates",
+   "object": "tight end"
+  },
+  {
+   "subject": "Marco Belinelli",
+   "object": "shooting guard"
+  },
+  {
+   "subject": "Hein Vanhaezebrouck",
+   "object": "sweeper"
+  },
+  {
+   "subject": "Finn Russell",
+   "object": "fly-half"
+  },
+  {
+   "subject": "Yasuyuki Konno",
+   "object": "centre-back"
+  },
+  {
+   "subject": "Gary Cahill",
+   "object": "centre-back"
+  },
+  {
+   "subject": "David Luiz",
+   "object": "centre-back"
+  },
+  {
+   "subject": "Macarena Aguilar",
+   "object": "centre half"
+  },
+  {
+   "subject": "Tuta",
+   "object": "centre-forward"
+  },
+  {
+   "subject": "Sergei Baranov",
+   "object": "opposite hitter"
+  },
+  {
+   "subject": "Erik Williams",
+   "object": "offensive tackle"
+  },
+  {
+   "subject": "Andrew Romine",
+   "object": "utility player"
+  },
+  {
+   "subject": "Ken Giles",
+   "object": "relief pitcher"
+  },
+  {
+   "subject": "Nemanja Matić",
+   "object": "defensive midfielder"
+  },
+  {
+   "subject": "Dwayne Johnson",
+   "object": "defensive lineman"
+  },
+  {
+   "subject": "Carl Nassib",
+   "object": "defensive end"
+  },
+  {
+   "subject": "J. J. Watt",
+   "object": "defensive end"
+  },
+  {
+   "subject": "Bobby Dillon",
+   "object": "defensive back"
+  },
+  {
+   "subject": "Derek Wolfe",
+   "object": "defensive tackle"
+  },
+  {
+   "subject": "Brad William Henke",
+   "object": "defensive end"
+  },
+  {
+   "subject": "Bennie Blades",
+   "object": "defensive back"
+  },
+  {
+   "subject": "Eli Manning",
+   "object": "quarterback"
+  },
+  {
+   "subject": "Didier Dinart",
+   "object": "pivot"
+  },
+  {
+   "subject": "Gert Jõeäär",
+   "object": "rouleur"
+  },
+  {
+   "subject": "Lucien Van Impe",
+   "object": "climbing specialist"
+  },
+  {
+   "subject": "Petar Muslim",
+   "object": "attacker"
+  },
+  {
+   "subject": "Jaan Kirsipuu",
+   "object": "cycling sprinter"
+  },
+  {
+   "subject": "Simone Giannelli",
+   "object": "setter"
+  },
+  {
+   "subject": "Arnaud Grand",
+   "object": "cyclo-cross"
+  },
+  {
+   "subject": "Colin Allred",
+   "object": "linebacker"
+  },
+  {
+   "subject": "Kiyou Shimizu",
+   "object": "kata"
+  },
+  {
+   "subject": "Kasper Schmeichel",
+   "object": "goalkeeper"
+  },
+  {
+   "subject": "Kirk Gibson",
+   "object": "outfielder"
+  },
+  {
+   "subject": "Denzel Ward",
+   "object": "cornerback"
+  },
+  {
+   "subject": "Mickey Cochrane",
+   "object": "catcher"
+  },
+  {
+   "subject": "Sydney Middleton",
+   "object": "flanker"
+  },
+  {
+   "subject": "Rémi Thirion",
+   "object": "downhill mountain biking"
+  },
+  {
+   "subject": "Justine Wong-Orantes",
+   "object": "libero"
+  },
+  {
+   "subject": "Miikka Kiprusoff",
+   "object": "goaltender"
+  },
+  {
+   "subject": "Sami Salo",
+   "object": "defenseman"
+  },
+  {
+   "subject": "Park Byung-ho",
+   "object": "infielder"
+  },
+  {
+   "subject": "Luigi Busà",
+   "object": "kumite"
+  },
+  {
+   "subject": "Gong Li",
+   "object": "kumite"
+  },
+  {
+   "subject": "Jonathan Horne",
+   "object": "kumite"
+  },
+  {
+   "subject": "Rafael Aghayev",
+   "object": "kumite"
+  },
+  {
+   "subject": "Luca Maresca",
+   "object": "kumite"
+  },
+  {
+   "subject": "José Manuel Egea",
+   "object": "kumite"
+  },
+  {
+   "subject": "Darkhan Assadilov",
+   "object": "kumite"
+  },
+  {
+   "subject": "Elena Quirici",
+   "object": "kumite"
+  },
+  {
+   "subject": "Ryan Howard",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Harmon Killebrew",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Gilbert Ray Hodges",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Jeff Bagwell",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Don Mattingly",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Hank Greenberg",
+   "object": "first baseman"
+  },
+  {
+   "subject": "José Abreu",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Adrián González",
+   "object": "first baseman"
+  },
+  {
+   "subject": "Michael Saunders",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Mel Ott",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Larry Walker",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Yasiel Puig",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Choo Shin-soo",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Sammy Sosa",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Roger Maris",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Roberto Clemente",
+   "object": "right fielder"
+  },
+  {
+   "subject": "Jason Kyle",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Danny Aiken",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Clint Gresham",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Zak DeOssie",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Jon Dorenbos",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Jon Condo",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Justin Snow",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Matt Overton",
+   "object": "long snapper"
+  },
+  {
+   "subject": "Pierre Spies",
+   "object": "number 8"
+  },
+  {
+   "subject": "Liam Messam",
+   "object": "number 8"
+  },
+  {
+   "subject": "Wycliff Palu",
+   "object": "number 8"
+  },
+  {
+   "subject": "Juan Martín Fernández Lobbe",
+   "object": "number 8"
+  },
+  {
+   "subject": "Michael Cheika",
+   "object": "number 8"
+  },
+  {
+   "subject": "Étienne Piquiral",
+   "object": "number 8"
+  },
+  {
+   "subject": "Jamie Heaslip",
+   "object": "number 8"
+  },
+  {
+   "subject": "Scott Higginbotham",
+   "object": "number 8"
+  },
+  {
+   "subject": "Muggsy Bogues",
+   "object": "point guard"
+  },
+  {
+   "subject": "Jeremy Lin",
+   "object": "point guard"
+  },
+  {
+   "subject": "John Stockton",
+   "object": "point guard"
+  },
+  {
+   "subject": "Denzel Washington",
+   "object": "point guard"
+  },
+  {
+   "subject": "Ricky Rubio",
+   "object": "point guard"
+  },
+  {
+   "subject": "Erik Spoelstra",
+   "object": "point guard"
+  },
+  {
+   "subject": "Kyle Lowry",
+   "object": "point guard"
+  },
+  {
+   "subject": "Kyrie Irving",
+   "object": "point guard"
+  },
+  {
+   "subject": "Robbie Gould",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Garo Yepremian",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Morten Andersen",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Lawrence Tynes",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Stephen Gostkowski",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Jason Elam",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Graham Gano",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Justin Tucker",
+   "object": "placekicker"
+  },
+  {
+   "subject": "Gethin Jenkins",
+   "object": "prop"
+  },
+  {
+   "subject": "Mike Ross",
+   "object": "prop"
+  },
+  {
+   "subject": "Andrea Lo Cicero",
+   "object": "prop"
+  },
+  {
+   "subject": "Hans Latscha",
+   "object": "prop"
+  },
+  {
+   "subject": "Jannie du Plessis",
+   "object": "prop"
+  },
+  {
+   "subject": "Greg Holmes",
+   "object": "prop"
+  },
+  {
+   "subject": "Albert Amrhein",
+   "object": "prop"
+  },
+  {
+   "subject": "Cian Healy",
+   "object": "prop"
+  },
+  {
+   "subject": "Wilson Valdez",
+   "object": "second baseman"
+  },
+  {
+   "subject": "Scott Boras",
+   "object": "second baseman"
+  },
+  {
+   "subject": "Tony La Russa",
+   "object": "second baseman"
+  },
+  {
+   "subject": "José Altuve",
+   "object": "second baseman"
+  },
+  {
+   "subject": "Matt Carpenter",
+   "object": "second baseman"
+  },
+  {
+   "subject": "Bobby Doerr",
+   "object": "second baseman"
+  }
+ ]
+}

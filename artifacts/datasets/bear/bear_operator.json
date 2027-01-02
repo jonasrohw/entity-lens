@@ -1,0 +1,614 @@
+{
+ "name": "Vehicle or site → operator",
+ "prompt_templates": [
+  "{} is operated by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Vehicle or site",
+  "range_name": "operator",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Greek ironclad Vasilissa Olga",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "Tintagel Castle",
+   "object": "English Heritage"
+  },
+  {
+   "subject": "RESOURCESAT-2",
+   "object": "Indian Space Research Organisation"
+  },
+  {
+   "subject": "Olenya",
+   "object": "Russian Navy"
+  },
+  {
+   "subject": "Bf 110",
+   "object": "Luftwaffe"
+  },
+  {
+   "subject": "Vennbahn",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "FS Class E.424",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Crossrail",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Nordhavn station",
+   "object": "DSB"
+  },
+  {
+   "subject": "N-03C",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "Greek gunboat Amvrakia",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "W43S",
+   "object": "KDDI"
+  },
+  {
+   "subject": "W61SA",
+   "object": "KDDI"
+  },
+  {
+   "subject": "S003",
+   "object": "KDDI"
+  },
+  {
+   "subject": "Shin-Sakuradai Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Mugi Line",
+   "object": "Shikoku Railway Company"
+  },
+  {
+   "subject": "Giuseppe Miraglia",
+   "object": "Regia Marina"
+  },
+  {
+   "subject": "Silver Meteor",
+   "object": "Amtrak"
+  },
+  {
+   "subject": "Plaça de Sants",
+   "object": "Transports Metropolitans de Barcelona"
+  },
+  {
+   "subject": "Manzanar",
+   "object": "National Park Service"
+  },
+  {
+   "subject": "Fort Moultrie",
+   "object": "National Park Service"
+  },
+  {
+   "subject": "USA-215",
+   "object": "National Reconnaissance Office"
+  },
+  {
+   "subject": "USA-200",
+   "object": "National Reconnaissance Office"
+  },
+  {
+   "subject": "SSM-700K Haeseong",
+   "object": "Republic of Korea Navy"
+  },
+  {
+   "subject": "Big Four",
+   "object": "White Star Line"
+  },
+  {
+   "subject": "JS Shimokita",
+   "object": "Japan Maritime Self-Defense Force"
+  },
+  {
+   "subject": "Hinode",
+   "object": "Japan Aerospace Exploration Agency"
+  },
+  {
+   "subject": "Earth Observation Center",
+   "object": "Japan Aerospace Exploration Agency"
+  },
+  {
+   "subject": "Avebury",
+   "object": "English Heritage"
+  },
+  {
+   "subject": "Jodhpur Airport",
+   "object": "Airports Authority of India"
+  },
+  {
+   "subject": "Johannes Kepler ATV",
+   "object": "European Space Agency"
+  },
+  {
+   "subject": "Delhi-class destroyer",
+   "object": "Indian Navy"
+  },
+  {
+   "subject": "Godavari Express",
+   "object": "Indian Railways"
+  },
+  {
+   "subject": "Saryu-class patrol vessel",
+   "object": "Indian Navy"
+  },
+  {
+   "subject": "Pragyan",
+   "object": "Indian Space Research Organisation"
+  },
+  {
+   "subject": "Kosmos 2251",
+   "object": "Russian Space Forces"
+  },
+  {
+   "subject": "Siemens Desiro ML RUS train",
+   "object": "Russian Railways"
+  },
+  {
+   "subject": "Finlandsky Rail Terminal",
+   "object": "Russian Railways"
+  },
+  {
+   "subject": "Losharik",
+   "object": "Russian Navy"
+  },
+  {
+   "subject": "Soleil Royal",
+   "object": "French Navy"
+  },
+  {
+   "subject": "JL-2",
+   "object": "People's Liberation Army Navy"
+  },
+  {
+   "subject": "Battery Rodgers",
+   "object": "Union Army"
+  },
+  {
+   "subject": "Doolittle Maintenance and Storage Facility",
+   "object": "Bay Area Rapid Transit"
+  },
+  {
+   "subject": "ČSD Class T 458.1",
+   "object": "České dráhy"
+  },
+  {
+   "subject": "Busan Station",
+   "object": "Korea Railroad Corporation"
+  },
+  {
+   "subject": "SMS Babenberg",
+   "object": "Austro-Hungarian Navy"
+  },
+  {
+   "subject": "Arc de Triomf station",
+   "object": "Renfe Operadora"
+  },
+  {
+   "subject": "Etna-class replenishment oiler",
+   "object": "Italian Navy"
+  },
+  {
+   "subject": "Meteoro-class offshore patrol vessel",
+   "object": "Spanish Navy"
+  },
+  {
+   "subject": "HMCS Agassiz",
+   "object": "Royal Canadian Navy"
+  },
+  {
+   "subject": "Arctic Patrol Ship Project",
+   "object": "Royal Canadian Navy"
+  },
+  {
+   "subject": "HMCS Montréal",
+   "object": "Royal Canadian Navy"
+  },
+  {
+   "subject": "Vostochny Cosmodrome Site 1S",
+   "object": "Roscosmos State Corporation"
+  },
+  {
+   "subject": "Gare de Pau",
+   "object": "SNCF"
+  },
+  {
+   "subject": "R-31",
+   "object": "Soviet Navy"
+  },
+  {
+   "subject": "Il-40",
+   "object": "Soviet Air Forces"
+  },
+  {
+   "subject": "RPK-6 Vodopad/RPK-7 Veter",
+   "object": "Soviet Navy"
+  },
+  {
+   "subject": "Paulsternstraße",
+   "object": "Berliner Verkehrsbetriebe"
+  },
+  {
+   "subject": "Iwamotochō Station",
+   "object": "Tokyo Metropolitan Bureau of Transportation"
+  },
+  {
+   "subject": "FS Class ETR 500",
+   "object": "Ferrovie dello Stato Italiane"
+  },
+  {
+   "subject": "Bözberg railway line",
+   "object": "Swiss Federal Railways"
+  },
+  {
+   "subject": "Kaiser-class battleship",
+   "object": "Imperial German Navy"
+  },
+  {
+   "subject": "HMS Clas Fleming",
+   "object": "Swedish Navy"
+  },
+  {
+   "subject": "Orkan class",
+   "object": "Polish Navy"
+  },
+  {
+   "subject": "ER1 electric trainset",
+   "object": "Ukrainian Railways"
+  },
+  {
+   "subject": "Wien Meidling",
+   "object": "Österreichische Bundesbahnen"
+  },
+  {
+   "subject": "Inhaúma-class corvette",
+   "object": "Brazilian Navy"
+  },
+  {
+   "subject": "Ottawa station",
+   "object": "Via Rail"
+  },
+  {
+   "subject": "Reichspräsident-Ebert-Kaserne",
+   "object": "Bundeswehr"
+  },
+  {
+   "subject": "Linha do Algarve",
+   "object": "Comboios de Portugal"
+  },
+  {
+   "subject": "Aquincum MÁV station",
+   "object": "Hungarian State Railways"
+  },
+  {
+   "subject": "TCDD DE36000",
+   "object": "Türkiye Cumhuriyeti Devlet Demiryolları"
+  },
+  {
+   "subject": "DB Class 120",
+   "object": "Deutsche Bahn"
+  },
+  {
+   "subject": "DB Kdl 91",
+   "object": "Deutsche Bundesbahn"
+  },
+  {
+   "subject": "Büchener Tunnel",
+   "object": "Deutsche Bundesbahn"
+  },
+  {
+   "subject": "Katanpää-class mine countermeasure vessel",
+   "object": "Finnish Navy"
+  },
+  {
+   "subject": "B1056",
+   "object": "SpaceX"
+  },
+  {
+   "subject": "Trams in Houten",
+   "object": "Nederlandse Spoorwegen"
+  },
+  {
+   "subject": "Limmareds station",
+   "object": "SJ AB"
+  },
+  {
+   "subject": "Buenos Aires",
+   "object": "Argentine Navy"
+  },
+  {
+   "subject": "Asashiobashi Station",
+   "object": "Osaka Metro"
+  },
+  {
+   "subject": "Fw 190",
+   "object": "Luftwaffe"
+  },
+  {
+   "subject": "Lørenskog Station",
+   "object": "Vy"
+  },
+  {
+   "subject": "Place Monge",
+   "object": "RATP"
+  },
+  {
+   "subject": "Ghent S-train",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "North–South connection",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "État Belge type 18",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "Line S10",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "Charleroi S-train",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "S32",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "Jean Monnet",
+   "object": "SNCB/NMBS"
+  },
+  {
+   "subject": "FS Class ETR.450",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Turin–Fossano–Savona railway",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Sanremo railway halt",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Leonardo Express",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "FS E.626",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Frecciargento",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Jazz",
+   "object": "Trenitalia"
+  },
+  {
+   "subject": "Tsing Yi station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Disneyland Resort line",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "HKU station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Macau Light Rail Transit",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Hong Kong station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Ma On Shan line",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Sheung Wan station",
+   "object": "MTR Corporation Limited"
+  },
+  {
+   "subject": "Aalborg–Frederikshavn Line",
+   "object": "DSB"
+  },
+  {
+   "subject": "Ørestad Station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Lyngby station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Valby station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Danshøj station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Dybbølsbro station",
+   "object": "DSB"
+  },
+  {
+   "subject": "Allerød station",
+   "object": "DSB"
+  },
+  {
+   "subject": "P-01C",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "F-08B",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "P-10A",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "N2001",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "N-07A",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "F-07B",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "N506i",
+   "object": "NTT DoCoMo"
+  },
+  {
+   "subject": "Elli-class frigate",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "Hellas",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "Hydra-class ironclad",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "Greek destroyer Vasilissa Olga",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "HMS Lauderdale",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "Greek brig Aris",
+   "object": "Hellenic Navy"
+  },
+  {
+   "subject": "LGL21",
+   "object": "KDDI"
+  },
+  {
+   "subject": "German battleship Tirpitz",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "K012",
+   "object": "KDDI"
+  },
+  {
+   "subject": "U-30",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "W42K",
+   "object": "KDDI"
+  },
+  {
+   "subject": "U-28",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "U-29",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "U-6",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "Type 1934 class destroyer",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "Flettner Fl 282",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "W53K",
+   "object": "KDDI"
+  },
+  {
+   "subject": "W62T",
+   "object": "KDDI"
+  },
+  {
+   "subject": "U-5",
+   "object": "Kriegsmarine"
+  },
+  {
+   "subject": "Koma Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Shimo-Ochiai Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Hōya Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Irumashi Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Tokorozawa Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Kami-Shakujii Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Shōmaru Station",
+   "object": "Seibu Railway"
+  },
+  {
+   "subject": "Kita-Uwajima Station",
+   "object": "Shikoku Railway Company"
+  },
+  {
+   "subject": "Kubokawa Station",
+   "object": "Shikoku Railway Company"
+  },
+  {
+   "subject": "Iejigawa Station",
+   "object": "Shikoku Railway Company"
+  },
+  {
+   "subject": "Tōkawa Station",
+   "object": "Shikoku Railway Company"
+  },
+  {
+   "subject": "Imabari Station",
+   "object": "Shikoku Railway Company"
+  }
+ ]
+}

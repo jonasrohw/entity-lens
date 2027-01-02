@@ -1,0 +1,614 @@
+{
+ "name": "Book → author",
+ "prompt_templates": [
+  "{} was authored by"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Book",
+  "range_name": "author",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Our Mutual Friend",
+   "object": "Charles Dickens"
+  },
+  {
+   "subject": "Reflections on Some of My Contemporaries",
+   "object": "Charles Baudelaire"
+  },
+  {
+   "subject": "The Story of a Mother",
+   "object": "Hans Christian Andersen"
+  },
+  {
+   "subject": "Little Claus and Big Claus",
+   "object": "Hans Christian Andersen"
+  },
+  {
+   "subject": "The Ghost-Seer",
+   "object": "Friedrich Schiller"
+  },
+  {
+   "subject": "The Silver Chair",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "The Trees and the Bramble",
+   "object": "Aesop"
+  },
+  {
+   "subject": "The Ass Carrying an Image",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Aetnaeans",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "L'Amour médecin",
+   "object": "Molière"
+  },
+  {
+   "subject": "Self-Portrait, 1906",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "La buena guarda",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "The History of Mr Polly",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "Fall of Gondolin",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "The Steam House",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "From the Earth to the Moon",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "De esu carnium",
+   "object": "Plutarch"
+  },
+  {
+   "subject": "A Dog's Tale",
+   "object": "Mark Twain"
+  },
+  {
+   "subject": "The Mirror Crack'd from Side to Side",
+   "object": "Agatha Christie"
+  },
+  {
+   "subject": "Tales of the Fish Patrol",
+   "object": "Jack London"
+  },
+  {
+   "subject": "A Lodging for the Night: A Story of Francis Villon",
+   "object": "Robert Louis Stevenson"
+  },
+  {
+   "subject": "Man and Superman",
+   "object": "George Bernard Shaw"
+  },
+  {
+   "subject": "The First Kiss of Love",
+   "object": "Lord Byron"
+  },
+  {
+   "subject": "Poème sur le désastre de Lisbonne",
+   "object": "Voltaire"
+  },
+  {
+   "subject": "Gefallen",
+   "object": "Thomas Mann"
+  },
+  {
+   "subject": "The Hamlet",
+   "object": "William Faulkner"
+  },
+  {
+   "subject": "Absalom, Absalom!",
+   "object": "William Faulkner"
+  },
+  {
+   "subject": "Love's Labour's Won",
+   "object": "William Shakespeare"
+  },
+  {
+   "subject": "An Island in the Moon",
+   "object": "William Blake"
+  },
+  {
+   "subject": "Shakespearean history",
+   "object": "William Shakespeare"
+  },
+  {
+   "subject": "Bhuswargo Bhayankar",
+   "object": "Satyajit Ray"
+  },
+  {
+   "subject": "Skeleton with a Spade",
+   "object": "Charles Baudelaire"
+  },
+  {
+   "subject": "Great Expectations",
+   "object": "Charles Dickens"
+  },
+  {
+   "subject": "Get Drunk",
+   "object": "Charles Baudelaire"
+  },
+  {
+   "subject": "Anna on the Neck",
+   "object": "Anton Chekhov"
+  },
+  {
+   "subject": "Herald of Freedom",
+   "object": "Henry David Thoreau"
+  },
+  {
+   "subject": "11/22/63",
+   "object": "Stephen King"
+  },
+  {
+   "subject": "The Earthen Pot and the Iron Pot",
+   "object": "Jean de La Fontaine"
+  },
+  {
+   "subject": "The Fountain of Bakhchisaray",
+   "object": "Alexander Pushkin"
+  },
+  {
+   "subject": "Balada de un día de Julio",
+   "object": "Federico García Lorca"
+  },
+  {
+   "subject": "The Goloshes of Fortune",
+   "object": "Hans Christian Andersen"
+  },
+  {
+   "subject": "Le Rosier de Madame Husson",
+   "object": "Guy de Maupassant"
+  },
+  {
+   "subject": "The Problem of Thor Bridge",
+   "object": "Arthur Conan Doyle"
+  },
+  {
+   "subject": "Pot-Bouille",
+   "object": "Émile Zola"
+  },
+  {
+   "subject": "The Remarkable Rocket",
+   "object": "Oscar Wilde"
+  },
+  {
+   "subject": "Rough for Theatre I",
+   "object": "Samuel Beckett"
+  },
+  {
+   "subject": "The Siege of Malta",
+   "object": "Walter Scott"
+  },
+  {
+   "subject": "Les Rayons et les Ombres",
+   "object": "Victor Hugo"
+  },
+  {
+   "subject": "Filoktetes",
+   "object": "Sophocles"
+  },
+  {
+   "subject": "Shall I take thee, the Poet said",
+   "object": "Emily Dickinson"
+  },
+  {
+   "subject": "Transparent Things",
+   "object": "Vladimir Nabokov"
+  },
+  {
+   "subject": "Birpurush",
+   "object": "Rabindranath Tagore"
+  },
+  {
+   "subject": "What Is Art?",
+   "object": "Leo Tolstoy"
+  },
+  {
+   "subject": "A Sportsman's Sketches",
+   "object": "Ivan Turgenev"
+  },
+  {
+   "subject": "Three Laws of Robotics",
+   "object": "Isaac Asimov"
+  },
+  {
+   "subject": "Père Goriot",
+   "object": "Honoré de Balzac"
+  },
+  {
+   "subject": "The Ballad of East and West",
+   "object": "Rudyard Kipling"
+  },
+  {
+   "subject": "Man Equals Man",
+   "object": "Bertolt Brecht"
+  },
+  {
+   "subject": "Dreamtigers",
+   "object": "Jorge Luis Borges"
+  },
+  {
+   "subject": "Barbari",
+   "object": "Maxim Gorky"
+  },
+  {
+   "subject": "The Conqueror Worm",
+   "object": "Edgar Allan Poe"
+  },
+  {
+   "subject": "Death in the Afternoon",
+   "object": "Ernest Hemingway"
+  },
+  {
+   "subject": "Eduard",
+   "object": "Heinrich Heine"
+  },
+  {
+   "subject": "A Crossbreed",
+   "object": "Franz Kafka"
+  },
+  {
+   "subject": "Euthydemus",
+   "object": "Plato"
+  },
+  {
+   "subject": "Das Neue Leben",
+   "object": "Dante Alighieri"
+  },
+  {
+   "subject": "De Officiis",
+   "object": "Cicero"
+  },
+  {
+   "subject": "The Necessity of Atheism",
+   "object": "Percy Bysshe Shelley"
+  },
+  {
+   "subject": "Parts of Animals",
+   "object": "Aristotle"
+  },
+  {
+   "subject": "Intrigue and Love",
+   "object": "Friedrich Schiller"
+  },
+  {
+   "subject": "Novels for a year",
+   "object": "Luigi Pirandello"
+  },
+  {
+   "subject": "Hypsipyle",
+   "object": "Euripides"
+  },
+  {
+   "subject": "Wanderer's Nightsong",
+   "object": "Johann Wolfgang von Goethe"
+  },
+  {
+   "subject": "D'Artagnan Romances",
+   "object": "Alexandre Dumas"
+  },
+  {
+   "subject": "Princess Ligovskaya",
+   "object": "Mikhail Lermontov"
+  },
+  {
+   "subject": "Catiline",
+   "object": "Henrik Ibsen"
+  },
+  {
+   "subject": "The Lion, the Witch, and the Wardrobe",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "Aslan's How",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "The Allegory of Love",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "A Grief Observed",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "That Hideous Strength",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "The Pilgrim's Regress",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "Perelandra",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "The Discarded Image",
+   "object": "C. S. Lewis"
+  },
+  {
+   "subject": "The Statue of Hermes",
+   "object": "Aesop"
+  },
+  {
+   "subject": "The Old Man and Death",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Aetnaeae",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "Oresteia",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "Eschyle",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "The Honest Woodman",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Diktyoulkoi",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "Proteus",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "Prometheus Bound",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "The Belly and the Members",
+   "object": "Aesop"
+  },
+  {
+   "subject": "The Oxen and the Creaking Cart",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Seven against Thebes",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "The Horse and the Donkey",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Prometheu Encadenat",
+   "object": "Aeschylus"
+  },
+  {
+   "subject": "The Tortoise and the Hare",
+   "object": "Aesop"
+  },
+  {
+   "subject": "Marriage by Compulsion",
+   "object": "Molière"
+  },
+  {
+   "subject": "Pocieszne wykwintnisie",
+   "object": "Molière"
+  },
+  {
+   "subject": "La Critique de l'École des femmes",
+   "object": "Molière"
+  },
+  {
+   "subject": "Princess of Elis",
+   "object": "Molière"
+  },
+  {
+   "subject": "Die erzwungene Heirath",
+   "object": "Molière"
+  },
+  {
+   "subject": "The Miser",
+   "object": "Molière"
+  },
+  {
+   "subject": "George Dandin ou le Mari confondu",
+   "object": "Molière"
+  },
+  {
+   "subject": "L'Impromptu de Versailles",
+   "object": "Molière"
+  },
+  {
+   "subject": "Are you so tired?",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "In April",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "Last supper",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "Song of the Statue",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "Autumnal Day",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "The Boy",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "Maiden Melancholy",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "A Prophet",
+   "object": "Rainer Maria Rilke"
+  },
+  {
+   "subject": "Fuenteovejuna",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "Lucas, tan justamente peregrino",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "La hermosa Ester",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "La Dorotea",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "No me quejara yo de larga ausencia",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "El villano en su rincón",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "The Widow from Valencia",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "Madness in Valencia",
+   "object": "Lope de Vega"
+  },
+  {
+   "subject": "The Man Who Could Work Miracles",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "The Chronic Argonauts",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "Men Like Gods",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "World Brain",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "Æpyornis Island",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "The War of the Worlds",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "The Croquet Player",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "The Wheels of Chance",
+   "object": "H. G. Wells"
+  },
+  {
+   "subject": "A Drama in Livonia",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "In Search of the Castaways",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "The Homecoming of Beorhtnoth Beorhthelm's Son",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "Farmer Giles of Ham",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "Beren and Lúthien",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "The Fellowship of the Ring",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "The Lays of Beleriand",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "Texar's Revenge, or, North Against South",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "Mr. Bliss",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "Dick Sand, A Captain at Fifteen",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "The Castle From Carpathians",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "The Father Christmas Letters",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "The Child of the Cavern",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "The Lord of the Rings",
+   "object": "J. R. R. Tolkien"
+  },
+  {
+   "subject": "The Sea Serpent",
+   "object": "Jules Verne"
+  },
+  {
+   "subject": "Life of Cicero",
+   "object": "Plutarch"
+  },
+  {
+   "subject": "Coniugalia praecepta",
+   "object": "Plutarch"
+  },
+  {
+   "subject": "De Alexandri Magni fortuna aut virtute",
+   "object": "Plutarch"
+  },
+  {
+   "subject": "Isis and Osiris",
+   "object": "Plutarch"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Frequency measure & Spearman $\rho$ & $p$-value \\
+\midrule
+Subject frequency, $c_s$ & $\phantom{-}0.0796$ & $0.687$ \\
+Object frequency, $c_o$ & $\phantom{-}0.6254$ & $3.72\times10^{-4}$ \\
+Joint frequency, $c_{so}$ & $\phantom{-}0.3996$ & $0.035$ \\
+Mean of $\log(1+c_{so})$ & $\phantom{-}0.2546$ & $0.191$ \\
+$\log(1+\mathrm{mean}(c_{so}))$ & $\phantom{-}0.3996$ & $0.035$ \\
+Forward conditional, $P(o\mid s)$ & $\phantom{-}0.5077$ & $0.006$ \\
+Reverse conditional, $P(s\mid o)$ & $-0.4680$ & $0.012$ \\
+Directional difference, $P(o\mid s)-P(s\mid o)$ & $\phantom{-}0.5315$ & $0.004$ \\
+Micro-averaged $P(o\mid s)$ & $\phantom{-}0.5874$ & $0.001$ \\
+Micro-averaged $P(s\mid o)$ & $-0.2483$ & $0.203$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Frequency baselines for OLMo 3 7B.} Correlations with LRE faithfulness using document counts from OLMo's three published training mixes combined.}
+\label{tab:shared-corpus-spearman}
+\end{table}

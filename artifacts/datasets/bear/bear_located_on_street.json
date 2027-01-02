@@ -1,0 +1,614 @@
+{
+ "name": "Building → street",
+ "prompt_templates": [
+  "{} is located on"
+ ],
+ "properties": {
+  "relation_type": "factual",
+  "domain_name": "Building",
+  "range_name": "street",
+  "symmetric": false
+ },
+ "samples": [
+  {
+   "subject": "Lever House",
+   "object": "Park Avenue"
+  },
+  {
+   "subject": "Grimaldi Forum",
+   "object": "Avenue Princesse Grace"
+  },
+  {
+   "subject": "Henry Louis Vivian Derozio's grave",
+   "object": "Mother Teresa Sarani"
+  },
+  {
+   "subject": "Vychovatelna",
+   "object": "Zenklova (Prague)"
+  },
+  {
+   "subject": "Haus Pietzsch",
+   "object": "Unter den Linden"
+  },
+  {
+   "subject": "Polideportivo Antonio Magariños",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "Bust of John Jellicoe, 1st Earl Jellicoe",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "Prosperity",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "hôtel de Forbin",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Torre Godó",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "Consulate General of Poland, Barcelona",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "British Cemetery of Bahia",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "Politiebureau Raampoort",
+   "object": "Marnixstraat"
+  },
+  {
+   "subject": "DTM",
+   "object": "Mannerheimintie"
+  },
+  {
+   "subject": "Banco de Madrid",
+   "object": "Paseo de la Castellana"
+  },
+  {
+   "subject": "Torre PwC",
+   "object": "Paseo de la Castellana"
+  },
+  {
+   "subject": "Loggetta",
+   "object": "Piazza San Marco"
+  },
+  {
+   "subject": "Convent of Our Lady of Copacabana",
+   "object": "Paseo de Recoletos"
+  },
+  {
+   "subject": "Edificio de la Sociedad de Crédito Mobiliario",
+   "object": "Paseo de Recoletos"
+  },
+  {
+   "subject": "Schychts' tenement house",
+   "object": "Piotrkowska Street"
+  },
+  {
+   "subject": "Medical Museion",
+   "object": "Bredgade"
+  },
+  {
+   "subject": "Burgher house",
+   "object": "Náměstí Zachariáše z Hradce"
+  },
+  {
+   "subject": "Huis Osnabrugge",
+   "object": "Nieuwezijds Voorburgwal"
+  },
+  {
+   "subject": "Statue of St. Wenceslaus",
+   "object": "Wenceslas Square"
+  },
+  {
+   "subject": "Ionview stop",
+   "object": "Eglinton Avenue"
+  },
+  {
+   "subject": "Fiedelerstraße",
+   "object": "Hildesheimer Straße"
+  },
+  {
+   "subject": "Sparrow hawk",
+   "object": "Grote Marktstraat"
+  },
+  {
+   "subject": "Winkel van Sinkel",
+   "object": "Oudegracht"
+  },
+  {
+   "subject": "Torreon",
+   "object": "U.S. Route 380"
+  },
+  {
+   "subject": "Bank of China Building",
+   "object": "The Bund"
+  },
+  {
+   "subject": "Tvedes Bryggeri",
+   "object": "Vesterbrogade"
+  },
+  {
+   "subject": "Greek Embassy, Berlin",
+   "object": "Kurfürstendamm"
+  },
+  {
+   "subject": "Grande Galerie",
+   "object": "quai François-Mitterrand"
+  },
+  {
+   "subject": "Church of Saint Manuel and Saint Benedict",
+   "object": "Alcalá Street"
+  },
+  {
+   "subject": "Podchod pod Plzeňskou ulicí u zastávky Kavalírka",
+   "object": "Plzeňská"
+  },
+  {
+   "subject": "Musée de l'Orangerie",
+   "object": "place de la Concorde"
+  },
+  {
+   "subject": "Hôtel Genou de Guiberville",
+   "object": "place des Vosges"
+  },
+  {
+   "subject": "The Adoption of universal suffrage",
+   "object": "place de la République"
+  },
+  {
+   "subject": "Willige Rasphuis",
+   "object": "Prins Hendrikkade"
+  },
+  {
+   "subject": "Bundeskanzleramt Bonn",
+   "object": "Adenauerallee"
+  },
+  {
+   "subject": "Augustinus Fonden",
+   "object": "Amaliegade"
+  },
+  {
+   "subject": "Commemorative plaque to Rafael de Penagos",
+   "object": "Calle de Alfonso XII"
+  },
+  {
+   "subject": "Uruguay",
+   "object": "Corrientes Avenue"
+  },
+  {
+   "subject": "Palazzo Rosso",
+   "object": "via Giuseppe Garibaldi"
+  },
+  {
+   "subject": "National War Memorial",
+   "object": "North Terrace"
+  },
+  {
+   "subject": "Pakhuis Eindhoven",
+   "object": "Entrepotdok"
+  },
+  {
+   "subject": "Pershing Square Building",
+   "object": "Park Avenue"
+  },
+  {
+   "subject": "Restaurant Godt",
+   "object": "Gothersgade"
+  },
+  {
+   "subject": "Brigadeiro",
+   "object": "Paulista Avenue"
+  },
+  {
+   "subject": "Kino Scala",
+   "object": "Moravské náměstí"
+  },
+  {
+   "subject": "Richland Balsam Overlook",
+   "object": "Blue Ridge Parkway"
+  },
+  {
+   "subject": "Shōjōke-in",
+   "object": "Teramachi-dōri Street"
+  },
+  {
+   "subject": "Brussels Town Hall",
+   "object": "Grand Place"
+  },
+  {
+   "subject": "The King of Spain",
+   "object": "Grand Place"
+  },
+  {
+   "subject": "Hôtel Baudard de Saint-James",
+   "object": "Place Vendôme"
+  },
+  {
+   "subject": "Villa Suk",
+   "object": "Na ostrohu"
+  },
+  {
+   "subject": "Divadlo DISK",
+   "object": "Karlova"
+  },
+  {
+   "subject": "Théâtre du Nouveau Monde",
+   "object": "Saint Catherine Street"
+  },
+  {
+   "subject": "Katacombes",
+   "object": "Saint Laurent Boulevard"
+  },
+  {
+   "subject": "Riprap Overlook",
+   "object": "Skyline Drive"
+  },
+  {
+   "subject": "U Zahrádeckých",
+   "object": "Charles Square"
+  },
+  {
+   "subject": "The Gold Key Shops",
+   "object": "Las Vegas Boulevard"
+  },
+  {
+   "subject": "International Telecommunication Union Monument",
+   "object": "Helvetiaplatz"
+  },
+  {
+   "subject": "Villa Vyšehrad",
+   "object": "Krále Jiřího"
+  },
+  {
+   "subject": "Hotel Omni Mont-Royal",
+   "object": "Sherbrooke Street"
+  },
+  {
+   "subject": "Embassy of Brazil, Brussels",
+   "object": "Avenue Louise - Louizalaan"
+  },
+  {
+   "subject": "Columbia Palace",
+   "object": "Avenue Princesse Grace"
+  },
+  {
+   "subject": "Andrew W. Mellon Auditorium",
+   "object": "Constitution Avenue"
+  },
+  {
+   "subject": "Bejaardentehuis Sint Jacob",
+   "object": "Plantage Middenlaan"
+  },
+  {
+   "subject": "Śmigłowca bus stop",
+   "object": "Aleje Jerozolimskie"
+  },
+  {
+   "subject": "Archives station",
+   "object": "Pennsylvania Avenue"
+  },
+  {
+   "subject": "South Park Street Cemetery",
+   "object": "Mother Teresa Sarani"
+  },
+  {
+   "subject": "Brookeville Historic District",
+   "object": "Maryland Route 97"
+  },
+  {
+   "subject": "Solomon R. Guggenheim Museum",
+   "object": "Fifth Avenue"
+  },
+  {
+   "subject": "Obchodní dům JEPA",
+   "object": "Freedom Square"
+  },
+  {
+   "subject": "Criterion Restaurant",
+   "object": "Piccadilly"
+  },
+  {
+   "subject": "Stadion-Gaststätte",
+   "object": "Hubertusallee"
+  },
+  {
+   "subject": "Théâtre de Cluny",
+   "object": "boulevard Saint-Germain"
+  },
+  {
+   "subject": "Lycée Jules-Ferry",
+   "object": "boulevard de Clichy"
+  },
+  {
+   "subject": "Rokoska",
+   "object": "Zenklova (Prague)"
+  },
+  {
+   "subject": "Indian Museum",
+   "object": "Jawaharlal Nehru road"
+  },
+  {
+   "subject": "Statue of Alexander von Humboldt, Berlin",
+   "object": "Unter den Linden"
+  },
+  {
+   "subject": "Weberwiese",
+   "object": "Karl-Marx-Allee"
+  },
+  {
+   "subject": "One Astor Plaza",
+   "object": "Broadway"
+  },
+  {
+   "subject": "'t Huis Groeneveld",
+   "object": "Amsterdamsestraatweg"
+  },
+  {
+   "subject": "Wilfredo. El Belloso, Madrid",
+   "object": "Oriente square"
+  },
+  {
+   "subject": "Condor",
+   "object": "Praça da Sé"
+  },
+  {
+   "subject": "North Galaxy Towers",
+   "object": "Boulevard du Roi Albert II - Koning Albert II-laan"
+  },
+  {
+   "subject": "musée Maillol",
+   "object": "rue de Grenelle"
+  },
+  {
+   "subject": "Hôtel de Rohan-Montbazon",
+   "object": "rue du Faubourg-Saint-Honoré"
+  },
+  {
+   "subject": "British Embassy, Paris",
+   "object": "rue du Faubourg-Saint-Honoré"
+  },
+  {
+   "subject": "Hôtel Matignon",
+   "object": "rue de Varenne"
+  },
+  {
+   "subject": "Italian Cultural Institute in Paris",
+   "object": "rue de Varenne"
+  },
+  {
+   "subject": "Hôtel du Châtelet",
+   "object": "rue de Grenelle"
+  },
+  {
+   "subject": "Théâtre de l'Étoile",
+   "object": "avenue des Champs-Élysées"
+  },
+  {
+   "subject": "The Paterno",
+   "object": "Riverside Drive"
+  },
+  {
+   "subject": "pavillon du Congo‎",
+   "object": "bois de Vincennes"
+  },
+  {
+   "subject": "Dům U Černého orla",
+   "object": "Nerudova"
+  },
+  {
+   "subject": "William McBrien Building",
+   "object": "Yonge Street"
+  },
+  {
+   "subject": "Plaza Rajah Sulayman",
+   "object": "Roxas Boulevard"
+  },
+  {
+   "subject": "Gwalior Monument",
+   "object": "Strand Road"
+  },
+  {
+   "subject": "Jennow House",
+   "object": "Strandgade"
+  },
+  {
+   "subject": "Vauxhall, Brussels",
+   "object": "Rue de la Loi - Wetstraat"
+  },
+  {
+   "subject": "Hotel Olympik",
+   "object": "Sokolovská"
+  },
+  {
+   "subject": "Helsinki City Museum",
+   "object": "Aleksanterinkatu"
+  },
+  {
+   "subject": "Kymmenenmiehen talo",
+   "object": "Hämeenkatu"
+  },
+  {
+   "subject": "Deering Library",
+   "object": "Sheridan Road"
+  },
+  {
+   "subject": "CSIC central building, Madrid",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "Museo Lázaro Galdiano building",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "Archivo Histórico Nacional building",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "mansion of the Marquis of Portazgo",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "Church of Espíritu Santo, Madrid",
+   "object": "Serrano Street"
+  },
+  {
+   "subject": "Statue of James II",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "Admiralty",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "Nelson's Column",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "National Gallery",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "High Commission of Canada to the United Kingdom",
+   "object": "Trafalgar Square"
+  },
+  {
+   "subject": "Fontaine du Roi René",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Johan van Oldenbarnevelt",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "Hôtel de Suffren",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Fontaine des Neuf-Canons",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Tivoli Theater",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "Hugo de Groot",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "Chapel of the Oblates",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Beurs-World Trade Center",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "De Nooduitgang",
+   "object": "Coolsingel"
+  },
+  {
+   "subject": "Hôtel d'Arbaud-Jouques",
+   "object": "Cours Mirabeau"
+  },
+  {
+   "subject": "Mussurunga Station",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Palau del Baró de Quadras",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "UCI Orient Paralela",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Imbuí Station",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Church of Saint Antony of Barra",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "Porta de Solar do Séc. XVII",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "Edifício Sulacap",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "Forte de Santa Maria",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "Edifici Banca Catalana",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "Estação CAB",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Hilton Barcelona",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "Pituaçu Station",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Flamboyant Station",
+   "object": "Avenida Luís Viana"
+  },
+  {
+   "subject": "Casa Planells",
+   "object": "Avinguda Diagonal"
+  },
+  {
+   "subject": "Bahia Museum of Art",
+   "object": "Avenida Sete de Setembro"
+  },
+  {
+   "subject": "National Museum of Finland",
+   "object": "Mannerheimintie"
+  },
+  {
+   "subject": "Wim Sonneveldbrug",
+   "object": "Marnixstraat"
+  },
+  {
+   "subject": "Nieuwe Naatje",
+   "object": "Marnixstraat"
+  },
+  {
+   "subject": "Kyösti Kallio Memorial",
+   "object": "Mannerheimintie"
+  },
+  {
+   "subject": "P. E. Svinhufvud statue",
+   "object": "Mannerheimintie"
+  },
+  {
+   "subject": "Hotelli Marskin talo",
+   "object": "Mannerheimintie"
+  },
+  {
+   "subject": "Europarking Amsterdam",
+   "object": "Marnixstraat"
+  },
+  {
+   "subject": "Lasipalatsi",
+   "object": "Mannerheimintie"
+  }
+ ]
+}

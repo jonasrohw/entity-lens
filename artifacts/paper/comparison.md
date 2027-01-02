@@ -1,417 +1,628 @@
-413 of 413 printed values match the reproduction.
+622 of 624 printed values match the reproduction.
 
-| Value | Location | Paper | Reproduced | Status |
+| Result | Location | Paper | Reproduced | Status |
 |---|---|---:|---:|---|
-| `olmo3_7b.cel.rho` | \headlinenumber (abstract, Sec. 1, Sec. 5) | 0.7355 | 0.735459 | match |
-| `olmo3_7b.cel.p` | Sec. 5 | 8.24e-06 | 8.2445e-06 | match |
-| `olmo3_7b.relations` | Sec. 5 | 28 | 28 | match |
-| `relation.country_capital_city.faithfulness` | Sec. 1 (87.5%) | 0.875 | 0.875 | match |
-| `relation.person_father.faithfulness` | Sec. 1 (7.5%) | 0.075 | 0.074672 | match |
-| `controls.cardinality_min` | Sec. 5 (k range) | 1 | 1 | match |
-| `controls.cardinality_max` | Sec. 5 (k range) | 189 | 189.4 | match |
-| `controls.cardinality_faithfulness.rho` | Sec. 5 | 0.355 | 0.354605 | match |
-| `controls.cardinality_faithfulness.p` | Sec. 5 | 0.064 | 0.0640928 | match |
-| `controls.cardinality_lens.rho` | Sec. 5 | 0.086 | 0.0856205 | match |
-| `controls.partial_cardinality.rho` | Sec. 5, Sec. 7 | 0.757 | 0.756882 | match |
-| `controls.partial_cardinality.p` | Sec. 5 | 4.9e-06 | 4.90111e-06 | match |
-| `controls.prior_faithfulness.rho` | Sec. 5 | -0.111 | -0.110853 | match |
-| `controls.prior_lens.rho` | Sec. 5 | 0.098 | 0.0979748 | match |
-| `controls.partial_prior.rho` | Sec. 5 | 0.755 | 0.754578 | match |
-| `controls.partial_both.rho` | Sec. 5 | 0.784 | 0.78416 | match |
-| `domains.person` | Sec. 5 (eleven person relations) | 11 | 11 | match |
-| `domains.loo_min` | Sec. 5 (leave one domain out) | 0.696 | 0.696238 | match |
-| `domains.loo_max` | Sec. 5 (leave one domain out) | 0.799 | 0.799231 | match |
-| `domains.loo_median` | Sec. 5 (leave one domain out) | 0.728 | 0.728341 | match |
-| `prominence.rho` | Sec. 6.1, Table prominence | 0.57 | 0.569857 | match |
-| `prominence.p` | Sec. 6.1, Table prominence | 0.033 | 0.0333807 | match |
-| `prominence.n` | Sec. 6.1 | 14 | 14 | match |
-| `prominence.city_in_country.rate` | Table prominence | 0.96 | 0.958333 | match |
-| `prominence.city_in_country.rows` | Table prominence | 24 | 24 | match |
-| `prominence.city_in_country.lens` | Table prominence | 0.71 | 0.708333 | match |
-| `prominence.city_in_country.lens_rows` | Table prominence | 24 | 24 | match |
-| `prominence.person_plays_pro_sport.rate` | Table prominence | 0.69 | 0.691824 | match |
-| `prominence.person_plays_pro_sport.rows` | Table prominence | 318 | 318 | match |
-| `prominence.person_plays_pro_sport.lens` | Table prominence | 0.36 | 0.358491 | match |
-| `prominence.person_plays_pro_sport.lens_rows` | Table prominence | 318 | 318 | match |
-| `prominence.star_constellation.rate` | Table prominence | 0.48 | 0.476454 | match |
-| `prominence.star_constellation.rows` | Table prominence | 361 | 361 | match |
-| `prominence.star_constellation.lens` | Table prominence | 0.06 | 0.0609418 | match |
-| `prominence.star_constellation.lens_rows` | Table prominence | 361 | 361 | match |
-| `prominence.country_capital_city.rate` | Table prominence | 0.29 | 0.291667 | match |
-| `prominence.country_capital_city.rows` | Table prominence | 24 | 24 | match |
-| `prominence.country_capital_city.lens` | Table prominence | 0.42 | 0.416667 | match |
-| `prominence.country_capital_city.lens_rows` | Table prominence | 24 | 24 | match |
-| `prominence.landmark_in_country.rate` | Table prominence | 0.56 | 0.557416 | match |
-| `prominence.landmark_in_country.rows` | Table prominence | 836 | 836 | match |
-| `prominence.landmark_in_country.lens` | Table prominence | 0.3 | 0.303828 | match |
-| `prominence.landmark_in_country.lens_rows` | Table prominence | 836 | 836 | match |
-| `prominence.product_by_company.rate` | Table prominence | 0.22 | 0.224138 | match |
-| `prominence.product_by_company.rows` | Table prominence | 522 | 522 | match |
-| `prominence.product_by_company.lens` | Table prominence | 0.19 | 0.193487 | match |
-| `prominence.product_by_company.lens_rows` | Table prominence | 522 | 522 | match |
-| `prominence.person_occupation.rate` | Table prominence | 0.25 | 0.25335 | match |
-| `prominence.person_occupation.rows` | Table prominence | 821 | 821 | match |
-| `prominence.person_occupation.lens` | Table prominence | 0.12 | 0.116931 | match |
-| `prominence.person_occupation.lens_rows` | Table prominence | 821 | 821 | match |
-| `prominence.country_currency.rate` | Table prominence | 0.2 | 0.2 | match |
-| `prominence.country_currency.rows` | Table prominence | 30 | 30 | match |
-| `prominence.country_currency.lens` | Table prominence | 0.03 | 0.0333333 | match |
-| `prominence.country_currency.lens_rows` | Table prominence | 30 | 30 | match |
-| `prominence.person_university.rate` | Table prominence | 0.32 | 0.318681 | match |
-| `prominence.person_university.rows` | Table prominence | 91 | 91 | match |
-| `prominence.person_university.lens` | Table prominence | 0 | 0 | match |
-| `prominence.person_university.lens_rows` | Table prominence | 91 | 91 | match |
-| `prominence.country_largest_city.rate` | Table prominence | 0.21 | 0.208333 | match |
-| `prominence.country_largest_city.rows` | Table prominence | 24 | 24 | match |
-| `prominence.country_largest_city.lens` | Table prominence | 0.42 | 0.416667 | match |
-| `prominence.country_largest_city.lens_rows` | Table prominence | 24 | 24 | match |
-| `prominence.person_father.rate` | Table prominence | 0.11 | 0.10828 | match |
-| `prominence.person_father.rows` | Table prominence | 942 | 942 | match |
-| `prominence.person_father.lens` | Table prominence | 0.01 | 0.0116773 | match |
-| `prominence.person_father.lens_rows` | Table prominence | 942 | 942 | match |
-| `prominence.company_hq.rate` | Table prominence | 0.23 | 0.232938 | match |
-| `prominence.company_hq.rows` | Table prominence | 674 | 674 | match |
-| `prominence.company_hq.lens` | Table prominence | 0.02 | 0.0192878 | match |
-| `prominence.company_hq.lens_rows` | Table prominence | 674 | 674 | match |
-| `prominence.superhero_archnemesis.rate` | Table prominence | 0.06 | 0.0638298 | match |
-| `prominence.superhero_archnemesis.rows` | Table prominence | 94 | 94 | match |
-| `prominence.superhero_archnemesis.lens` | Table prominence | 0.01 | 0.0106383 | match |
-| `prominence.superhero_archnemesis.lens_rows` | Table prominence | 94 | 94 | match |
-| `prominence.person_mother.rate` | Table prominence | 0.1 | 0.0993915 | match |
-| `prominence.person_mother.rows` | Table prominence | 986 | 986 | match |
-| `prominence.person_mother.lens` | Table prominence | 0.01 | 0.00507099 | match |
-| `prominence.person_mother.lens_rows` | Table prominence | 986 | 986 | match |
-| `refsets.rows` | Sec. 6.2 | 100 | 100 | match |
-| `refsets.answer_gold` | Sec. 6.2 | 69 | 69 | match |
-| `refsets.answer_target` | Sec. 6.2 | 65 | 65 | match |
-| `refsets.answer_test` | Sec. 6.2, Table refsets | 61 | 61 | match |
-| `refsets.other_test` | Sec. 6.2 | 23 | 23 | match |
-| `refsets.other.answer.cel.log_rank` | Table refsets | 1.62 | 1.62325 | match |
-| `refsets.other.answer.nel.log_rank` | Table refsets | 1.81 | 1.80618 | match |
-| `refsets.other.answer.cel.answer_rank` | Table refsets | 47 | 47 | match |
-| `refsets.other.answer.nel.answer_rank` | Table refsets | 64 | 64 | match |
-| `refsets.cross.answer.cel.log_rank` | Table refsets | 1.88 | 1.87506 | match |
-| `refsets.cross.answer.nel.log_rank` | Table refsets | 1.72 | 1.72428 | match |
-| `refsets.cross.answer.cel.answer_rank` | Table refsets | 102 | 102 | match |
-| `refsets.cross.answer.nel.answer_rank` | Table refsets | 70 | 70 | match |
-| `refsets.mixed.answer.cel.log_rank` | Table refsets | 1.93 | 1.92942 | match |
-| `refsets.mixed.answer.nel.log_rank` | Table refsets | 1.79 | 1.78533 | match |
-| `refsets.mixed.answer.cel.answer_rank` | Table refsets | 115 | 115 | match |
-| `refsets.mixed.answer.nel.answer_rank` | Table refsets | 82 | 82 | match |
-| `refsets.answer.answer.cel.log_rank` | Table refsets | 2.72 | 2.71933 | match |
-| `refsets.answer.answer.nel.log_rank` | Table refsets | 1.71 | 1.70757 | match |
-| `refsets.answer.answer.cel.answer_rank` | Table refsets | 665 | 665 | match |
-| `refsets.answer.answer.nel.answer_rank` | Table refsets | 55 | 55 | match |
-| `refsets.monotone` | Sec. 6.2 | 52 | 52 | match |
-| `refsets.answer.other.cel.log_rank` | Sec. 6.2 (effect reverses) | 0.78 | 0.778151 | match |
-| `refsets.other.other.cel.log_rank` | Sec. 6.2 (effect reverses) | 1.97 | 1.97313 | match |
-| `refsets.answer.subtracted_top` | Sec. 6.2 (what is subtracted) | Cin, La, Une, fils | Cin, La, Noticed, Correspond, Une, fils, Roles, Past, Depart, Essay | match |
-| `facts.min` | Sec. 8 | -0.401 | -0.401049 | match |
-| `facts.max` | Sec. 8 | 0.664 | 0.664446 | match |
-| `facts.median` | Sec. 8 | 0.235 | 0.235426 | match |
-| `facts.person_university` | Sec. 8.1 | -0.401 | -0.401049 | match |
-| `facts.person_occupation` | Sec. 8.1 | -0.388 | -0.38751 | match |
-| `facts.person_plays_instrument` | Sec. 8.1 | -0.035 | -0.0348797 | match |
-| `competition.person_occupation/Rolf Thommessen.first` | Sec. 8.1 (first lens token) | whistlebl | whistlebl | match |
-| `competition.person_occupation/Barry Sobel` | Sec. 8.1 (top five lens tokens) | Jewish, Israel, Holocaust | books, selling, Jewish, Israel, Holocaust | match |
-| `competition.star_constellation/rho01 Cnc` | Sec. 8.1 (top lens tokens) | machining, CNC, manufacturing | machining, CNC, manufacturing, Sculpt, drilling | match |
-| `collapse.relations` | Sec. 8.2 (of 40 relations) | 47 | 47 | match |
-| `collapse.above_threshold` | Sec. 8.2 | 6 | 6 | match |
-| `collapse.person_mother` | Sec. 8.2 | 0.61 | 0.607069 | match |
-| `collapse.person_father` | Sec. 8.2 | 0.58 | 0.584711 | match |
-| `collapse.person_university` | Sec. 8.2 | 0.45 | 0.449275 | match |
-| `collapse.weak_prefix_objects` | Sec. 8.2 (29 of 69 begin with University) | 29 | 29 | match |
-| `collapse.person_university.objects` | Sec. 8.2 | 69 | 69 | match |
-| `rows.min` | Sec. 4 (11-20 subjects per relation) | 19 | 19 | match |
-| `rows.max` | Sec. 4 (11-20 subjects per relation) | 994 | 994 | match |
-| `dataset.relations` | Sec. 4 | 47 | 47 | match |
-| `dataset.entity_relations` | Sec. 4 | 28 | 28 | match |
-| `dataset.excluded_relations` | Limitations | 19 | 19 | match |
-| `layers.modal` | Appendix layer selection | 17 | 17 | match |
-| `layers.modal_count` | Appendix layer selection (10 of 28) | 15 | 15 | match |
-| `numeric.tokens` | Appendix numeric objects | Ġ 174 3 | Ġ 174 3 | match |
-| `numeric.presidents_birth_year.faithfulness` | Appendix numeric objects | 0.74 | 0.736842 | match |
-| `numeric.presidents_election_year.faithfulness` | Appendix numeric objects | 0.79 | 0.789474 | match |
-| `numeric.presidents_birth_year.lens` | Appendix numeric objects | -4.44 | -4.43788 | match |
-| `numeric.presidents_election_year.lens` | Appendix numeric objects | -3.45 | -3.44793 | match |
-| `numeric.uncorrected.rho` | Appendix numeric objects (0.658 -> 0.427) | 0.416 | 0.415994 | match |
-| `anchored.train` | Appendix anchored lens | 15 | 15 | match |
-| `anchored.test` | Appendix anchored lens | 13 | 13 | match |
-| `anchored.held_out_win_rate` | Appendix anchored lens | 0.01 | 0.0135 | match |
-| `swap.country_capital_city.own` | Tables swap, swapfull | 12 | 12 | match |
-| `swap.country_capital_city.foreign` | Tables swap, swapfull | 12 | 12 | match |
-| `swap.country_capital_city.nel` | Tables swap, swapfull | 7 | 7 | match |
-| `swap.country_capital_city.currency` | Table swapfull | 6 | 6 | match |
-| `swap.country_capital_city.anchor_alone` | Tables swap, swapfull | 0 | 0 | match |
-| `swap.country_capital_city.wrong_donor` | Tables swap, swapfull | 0 | 0 | match |
-| `swap.country_largest_city.own` | Tables swap, swapfull | 12 | 12 | match |
-| `swap.country_largest_city.foreign` | Tables swap, swapfull | 8 | 8 | match |
-| `swap.country_largest_city.nel` | Tables swap, swapfull | 4 | 4 | match |
-| `swap.country_largest_city.currency` | Table swapfull | 5 | 5 | match |
-| `swap.country_largest_city.anchor_alone` | Tables swap, swapfull | 0 | 0 | match |
-| `swap.country_largest_city.wrong_donor` | Tables swap, swapfull | 0 | 0 | match |
-| `swap.person_plays_position_in_sport.own` | Tables swap, swapfull | 19 | 19 | match |
-| `swap.person_plays_position_in_sport.foreign` | Tables swap, swapfull | 21 | 21 | match |
-| `swap.person_plays_position_in_sport.nel` | Tables swap, swapfull | 18 | 18 | match |
-| `swap.person_plays_position_in_sport.anchor_alone` | Tables swap, swapfull | 7 | 7 | match |
-| `swap.person_plays_position_in_sport.wrong_donor` | Tables swap, swapfull | 6 | 6 | match |
-| `swap.person_plays_pro_sport.own` | Tables swap, swapfull | 22 | 22 | match |
-| `swap.person_plays_pro_sport.foreign` | Tables swap, swapfull | 21 | 21 | match |
-| `swap.person_plays_pro_sport.nel` | Tables swap, swapfull | 21 | 21 | match |
-| `swap.person_plays_pro_sport.anchor_alone` | Tables swap, swapfull | 6 | 6 | match |
-| `swap.person_plays_pro_sport.wrong_donor` | Tables swap, swapfull | 3 | 3 | match |
-| `swap.countries` | Sec. 9, Appendix swap | 22 | 22 | match |
-| `swap.athletes` | Sec. 9, Appendix swap | 24 | 24 | match |
-| `swap.candidates` | Appendix swap (31 remaining) | 31 | 31 | match |
-| `swap.added_passed` | Appendix swap (13 of the 22 added) | 13 | 13 | match |
-| `swap.country_capital_city.foreign.given_own` | Appendix swap (11 of 12 capitals) | 11 | 11 | match |
-| `swap.country_largest_city.foreign.given_own` | Appendix swap (8 of 12) | 8 | 8 | match |
-| `swap.country_capital_city.nel.given_own` | Appendix swap | 7 | 7 | match |
-| `swap.country_largest_city.nel.given_own` | Appendix swap | 4 | 4 | match |
-| `swap.country_capital_city.currency.given_own` | Appendix swap | 6 | 6 | match |
-| `swap.country_largest_city.currency.given_own` | Appendix swap | 5 | 5 | match |
-| `swap.country_capital_city.benchmark_own` | Appendix swap (benchmark nine) | 7 | 7 | match |
-| `swap.country_largest_city.benchmark_own` | Appendix swap (benchmark nine) | 7 | 7 | match |
-| `swap.country_capital_city.added_own` | Appendix swap (13 added) | 5 | 5 | match |
-| `swap.country_largest_city.added_own` | Appendix swap (13 added) | 5 | 5 | match |
-| `swap.currency_own.beta_3` | Appendix swap (currency, beta 3) | 1 | 1 | match |
-| `swap.currency_own.beta_5` | Appendix swap (currency, beta 5) | 0 | 0 | match |
-| `swap.currency_own.beta_10` | Appendix swap (currency, beta 10) | 0 | 0 | match |
-| `swap.shared_father_mother` | Appendix swap | 748 | 748 | match |
-| `swap.pool.countries` | Appendix swap | 16 | 16 | match |
-| `swap.pool.athletes` | Appendix swap | 1206 | 1206 | match |
-| `swap.pool.country_lens` | Appendix swap | 30 | 30 | match |
-| `swap.composition_spearman` | Appendix swap | -0.32 | -0.319737 | match |
-| `swap.variance.country_capital_city.anchor` | Appendix swap | 0.36 | 0.361997 | match |
-| `swap.variance.country_largest_city.anchor` | Appendix swap | 0.25 | 0.254708 | match |
-| `swap.variance.country_capital_city.lens` | Appendix swap | 0.38 | 0.375842 | match |
-| `swap.variance.country_largest_city.lens` | Appendix swap | 0.42 | 0.42116 | match |
-| `swap.country_capital_city.norm_ratio` | Appendix swap | 0.8 | 0.818959 | match |
-| `swap.anchor.country_capital_city.own.mean` | Table swapanchor | 10.7 | 10.684 | match |
-| `swap.anchor.country_capital_city.own.min` | Table swapanchor | 10 | 10 | match |
-| `swap.anchor.country_capital_city.own.max` | Table swapanchor | 14 | 14 | match |
-| `swap.anchor.country_largest_city.own.mean` | Table swapanchor | 11.3 | 11.35 | match |
-| `swap.anchor.country_largest_city.own.min` | Table swapanchor | 10 | 10 | match |
-| `swap.anchor.country_largest_city.own.max` | Table swapanchor | 12 | 12 | match |
-| `swap.anchor.person_plays_position_in_sport.own.mean` | Table swapanchor | 18.3 | 18.274 | match |
-| `swap.anchor.person_plays_position_in_sport.own.min` | Table swapanchor | 17 | 17 | match |
-| `swap.anchor.person_plays_position_in_sport.own.max` | Table swapanchor | 20 | 20 | match |
-| `swap.anchor.person_plays_pro_sport.own.mean` | Table swapanchor | 22 | 22.04 | match |
-| `swap.anchor.person_plays_pro_sport.own.min` | Table swapanchor | 21 | 21 | match |
-| `swap.anchor.person_plays_pro_sport.own.max` | Table swapanchor | 23 | 23 | match |
-| `swap.anchor.country_capital_city.foreign.mean` | Table swapanchor | 9.7 | 9.692 | match |
-| `swap.anchor.country_capital_city.foreign.min` | Table swapanchor | 9 | 9 | match |
-| `swap.anchor.country_capital_city.foreign.max` | Table swapanchor | 11 | 11 | match |
-| `swap.anchor.country_largest_city.foreign.mean` | Table swapanchor | 9.3 | 9.276 | match |
-| `swap.anchor.country_largest_city.foreign.min` | Table swapanchor | 8 | 8 | match |
-| `swap.anchor.country_largest_city.foreign.max` | Table swapanchor | 10 | 10 | match |
-| `swap.anchor.person_plays_position_in_sport.foreign.mean` | Table swapanchor | 17.3 | 17.324 | match |
-| `swap.anchor.person_plays_position_in_sport.foreign.min` | Table swapanchor | 15 | 15 | match |
-| `swap.anchor.person_plays_position_in_sport.foreign.max` | Table swapanchor | 21 | 21 | match |
-| `swap.anchor.person_plays_pro_sport.foreign.mean` | Table swapanchor | 20.4 | 20.438 | match |
-| `swap.anchor.person_plays_pro_sport.foreign.min` | Table swapanchor | 16 | 16 | match |
-| `swap.anchor.person_plays_pro_sport.foreign.max` | Table swapanchor | 23 | 23 | match |
-| `swap.anchor.country_capital_city.nel.mean` | Table swapanchor | 5.2 | 5.206 | match |
-| `swap.anchor.country_capital_city.nel.min` | Table swapanchor | 1 | 1 | match |
-| `swap.anchor.country_capital_city.nel.max` | Table swapanchor | 8 | 8 | match |
-| `swap.anchor.country_largest_city.nel.mean` | Table swapanchor | 4.6 | 4.648 | match |
-| `swap.anchor.country_largest_city.nel.min` | Table swapanchor | 4 | 4 | match |
-| `swap.anchor.country_largest_city.nel.max` | Table swapanchor | 5 | 5 | match |
-| `swap.anchor.person_plays_position_in_sport.nel.mean` | Table swapanchor | 14.7 | 14.698 | match |
-| `swap.anchor.person_plays_position_in_sport.nel.min` | Table swapanchor | 7 | 7 | match |
-| `swap.anchor.person_plays_position_in_sport.nel.max` | Table swapanchor | 20 | 20 | match |
-| `swap.anchor.person_plays_pro_sport.nel.mean` | Table swapanchor | 21.5 | 21.52 | match |
-| `swap.anchor.person_plays_pro_sport.nel.min` | Table swapanchor | 16 | 16 | match |
-| `swap.anchor.person_plays_pro_sport.nel.max` | Table swapanchor | 24 | 24 | match |
-| `swap.anchor.country_capital_city.anchor_alone.mean` | Table swapanchor | 0 | 0.028 | match |
-| `swap.anchor.country_capital_city.anchor_alone.min` | Table swapanchor | 0 | 0 | match |
-| `swap.anchor.country_capital_city.anchor_alone.max` | Table swapanchor | 1 | 1 | match |
-| `swap.anchor.country_largest_city.anchor_alone.mean` | Table swapanchor | 0 | 0 | match |
-| `swap.anchor.country_largest_city.anchor_alone.min` | Table swapanchor | 0 | 0 | match |
-| `swap.anchor.country_largest_city.anchor_alone.max` | Table swapanchor | 0 | 0 | match |
-| `swap.anchor.person_plays_position_in_sport.anchor_alone.mean` | Table swapanchor | 7 | 7 | match |
-| `swap.anchor.person_plays_position_in_sport.anchor_alone.min` | Table swapanchor | 7 | 7 | match |
-| `swap.anchor.person_plays_position_in_sport.anchor_alone.max` | Table swapanchor | 7 | 7 | match |
-| `swap.anchor.person_plays_pro_sport.anchor_alone.mean` | Table swapanchor | 4.5 | 4.508 | match |
-| `swap.anchor.person_plays_pro_sport.anchor_alone.min` | Table swapanchor | 1 | 1 | match |
-| `swap.anchor.person_plays_pro_sport.anchor_alone.max` | Table swapanchor | 7 | 7 | match |
-| `relation.country_language.cardinality` | Table relations | 1.7 | 1.71429 | match |
-| `relation.country_language.faithfulness` | Table relations | 1 | 1 | match |
-| `relation.country_language.lens` | Table relations | -1.22 | -1.22045 | match |
-| `relation.country_largest_city.cardinality` | Table relations | 1 | 1 | match |
-| `relation.country_largest_city.faithfulness` | Table relations | 0.92 | 0.916667 | match |
-| `relation.country_largest_city.lens` | Table relations | -0.81 | -0.811625 | match |
-| `relation.landmark_on_continent.cardinality` | Table relations | 189.4 | 189.4 | match |
-| `relation.landmark_on_continent.faithfulness` | Table relations | 0.92 | 0.922914 | match |
-| `relation.landmark_on_continent.lens` | Table relations | -2.43 | -2.42651 | match |
-| `relation.person_native_language.cardinality` | Table relations | 30.6 | 30.6333 | match |
-| `relation.person_native_language.faithfulness` | Table relations | 0.92 | 0.915125 | match |
-| `relation.person_native_language.lens` | Table relations | -1.69 | -1.6902 | match |
-| `relation.name_birthplace.cardinality` | Table relations | 3.9 | 3.875 | match |
-| `relation.name_birthplace.faithfulness` | Table relations | 0.97 | 0.967742 | match |
-| `relation.name_birthplace.lens` | Table relations | -1.32 | -1.32222 | match |
-| `relation.name_religion.cardinality` | Table relations | 6.2 | 6.2 | match |
-| `relation.name_religion.faithfulness` | Table relations | 0.97 | 0.967742 | match |
-| `relation.name_religion.lens` | Table relations | -1.4 | -1.39794 | match |
-| `relation.person_plays_pro_sport.cardinality` | Table relations | 63.6 | 63.6 | match |
-| `relation.person_plays_pro_sport.faithfulness` | Table relations | 0.95 | 0.95283 | match |
-| `relation.person_plays_pro_sport.lens` | Table relations | -1.23 | -1.23045 | match |
-| `relation.person_plays_instrument.cardinality` | Table relations | 85.5 | 85.5 | match |
-| `relation.person_plays_instrument.faithfulness` | Table relations | 0.89 | 0.890838 | match |
-| `relation.person_plays_instrument.lens` | Table relations | -1.72 | -1.716 | match |
-| `relation.landmark_in_country.cardinality` | Table relations | 9.2 | 9.18681 | match |
-| `relation.landmark_in_country.faithfulness` | Table relations | 0.8 | 0.801435 | match |
-| `relation.landmark_in_country.lens` | Table relations | -1.69 | -1.69458 | match |
-| `relation.city_in_country.cardinality` | Table relations | 1.3 | 1.28571 | match |
-| `relation.city_in_country.faithfulness` | Table relations | 0.89 | 0.888889 | match |
-| `relation.city_in_country.lens` | Table relations | -0.48 | -0.477121 | match |
-| `relation.person_occupation.cardinality` | Table relations | 26.5 | 26.4839 | match |
-| `relation.person_occupation.faithfulness` | Table relations | 0.71 | 0.711328 | match |
-| `relation.person_occupation.lens` | Table relations | -2.74 | -2.7364 | match |
-| `relation.country_capital_city.cardinality` | Table relations | 1 | 1 | match |
-| `relation.country_capital_city.lens` | Table relations | -0.85 | -0.845098 | match |
-| `relation.name_gender.cardinality` | Table relations | 9.5 | 9.5 | match |
-| `relation.name_gender.faithfulness` | Table relations | 0.53 | 0.526316 | match |
-| `relation.name_gender.lens` | Table relations | -1.04 | -1.04139 | match |
-| `relation.presidents_birth_year.cardinality` | Table relations | 1.3 | 1.26667 | match |
-| `relation.presidents_birth_year.faithfulness` | Table relations | 0.74 | 0.736842 | match |
-| `relation.presidents_birth_year.lens` | Table relations | -4.44 | -4.43788 | match |
-| `relation.presidents_election_year.cardinality` | Table relations | 1.1 | 1.05556 | match |
-| `relation.presidents_election_year.faithfulness` | Table relations | 0.79 | 0.789474 | match |
-| `relation.presidents_election_year.lens` | Table relations | -3.45 | -3.44793 | match |
-| `relation.product_by_company.cardinality` | Table relations | 17.4 | 17.4 | match |
-| `relation.product_by_company.faithfulness` | Table relations | 0.68 | 0.680077 | match |
-| `relation.product_by_company.lens` | Table relations | -1.88 | -1.87502 | match |
-| `relation.person_plays_position_in_sport.cardinality` | Table relations | 68 | 68 | match |
-| `relation.person_plays_position_in_sport.faithfulness` | Table relations | 0.61 | 0.607143 | match |
-| `relation.person_plays_position_in_sport.lens` | Table relations | -3.64 | -3.64214 | match |
-| `relation.person_band_lead_singer.cardinality` | Table relations | 1 | 1 | match |
-| `relation.person_band_lead_singer.faithfulness` | Table relations | 0.86 | 0.857143 | match |
-| `relation.person_band_lead_singer.lens` | Table relations | -1.49 | -1.49136 | match |
-| `relation.person_university.cardinality` | Table relations | 1.3 | 1.31884 | match |
-| `relation.person_university.faithfulness` | Table relations | 0.59 | 0.593407 | match |
-| `relation.person_university.lens` | Table relations | -4.38 | -4.38139 | match |
-| `relation.company_hq.cardinality` | Table relations | 4.1 | 4.13497 | match |
-| `relation.company_hq.faithfulness` | Table relations | 0.54 | 0.54451 | match |
-| `relation.company_hq.lens` | Table relations | -4.23 | -4.23394 | match |
-| `relation.superhero_person.cardinality` | Table relations | 1 | 1 | match |
-| `relation.superhero_person.faithfulness` | Table relations | 0.5 | 0.5 | match |
-| `relation.superhero_person.lens` | Table relations | -2.62 | -2.62121 | match |
-| `relation.star_constellation.cardinality` | Table relations | 11.7 | 11.6774 | match |
-| `relation.star_constellation.faithfulness` | Table relations | 0.47 | 0.469613 | match |
-| `relation.star_constellation.lens` | Table relations | -3.5 | -3.50479 | match |
-| `relation.pokemon_evolutions.cardinality` | Table relations | 1 | 1 | match |
-| `relation.pokemon_evolutions.faithfulness` | Table relations | 0.32 | 0.318182 | match |
-| `relation.pokemon_evolutions.lens` | Table relations | -3.45 | -3.45275 | match |
-| `relation.country_currency.cardinality` | Table relations | 1.3 | 1.30435 | match |
-| `relation.country_currency.faithfulness` | Table relations | 0.4 | 0.4 | match |
-| `relation.country_currency.lens` | Table relations | -4.49 | -4.49228 | match |
-| `relation.superhero_archnemesis.cardinality` | Table relations | 1.1 | 1.06667 | match |
-| `relation.superhero_archnemesis.faithfulness` | Table relations | 0.3 | 0.302083 | match |
-| `relation.superhero_archnemesis.lens` | Table relations | -3.9 | -3.89679 | match |
-| `relation.person_father.cardinality` | Table relations | 1 | 1.02376 | match |
-| `relation.person_father.lens` | Table relations | -3.71 | -3.70774 | match |
-| `relation.company_ceo.cardinality` | Table relations | 1 | 1.03833 | match |
-| `relation.company_ceo.faithfulness` | Table relations | 0.05 | 0.0536913 | match |
-| `relation.company_ceo.lens` | Table relations | -4.5 | -4.50271 | match |
-| `relation.person_mother.cardinality` | Table relations | 1 | 1.03326 | match |
-| `relation.person_mother.faithfulness` | Table relations | 0.07 | 0.0724346 | match |
-| `relation.person_mother.lens` | Table relations | -4.18 | -4.18241 | match |
-| `olmo3_7b.nel.rho` | Table shared-lenses-spearman | 0.765 | 0.76502 | match |
-| `olmo3_7b.logit_lens.rho` | Table shared-lenses-spearman | 0.2056 | 0.205556 | match |
-| `olmo3_7b.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.439 | 0.439031 | match |
-| `olmo3_7b.attribute_rate.rho` | Table shared-lenses-spearman | -0.4016 | -0.401588 | match |
-| `gptj.cel.rho` | Table shared-lenses-spearman | 0.4346 | 0.434592 | match |
-| `gptj.nel.rho` | Table shared-lenses-spearman | 0.4196 | 0.419598 | match |
-| `gptj.logit_lens.rho` | Table shared-lenses-spearman | 0.4669 | 0.466886 | match |
-| `gptj.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.202 | 0.20197 | match |
-| `gptj.attribute_rate.rho` | Table shared-lenses-spearman | -0.1035 | -0.103462 | match |
-| `mistral7b.cel.rho` | Table shared-lenses-spearman | 0.6561 | 0.656068 | match |
-| `mistral7b.nel.rho` | Table shared-lenses-spearman | 0.6711 | 0.671111 | match |
-| `mistral7b.logit_lens.rho` | Table shared-lenses-spearman | 0.6581 | 0.65812 | match |
-| `mistral7b.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.5186 | 0.518632 | match |
-| `mistral7b.attribute_rate.rho` | Table shared-lenses-spearman | -0.2202 | -0.220209 | match |
-| `gemma2_9b.cel.rho` | Table shared-lenses-spearman | 0.6889 | 0.688889 | match |
-| `gemma2_9b.nel.rho` | Table shared-lenses-spearman | 0.6868 | 0.686838 | match |
-| `gemma2_9b.logit_lens.rho` | Table shared-lenses-spearman | 0.4728 | 0.472821 | match |
-| `gemma2_9b.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.3436 | 0.34359 | match |
-| `gemma2_9b.attribute_rate.rho` | Table shared-lenses-spearman | -0.5515 | -0.551547 | match |
-| `qwen3_8b_base.cel.rho` | Table shared-lenses-spearman | 0.6647 | 0.664729 | match |
-| `qwen3_8b_base.nel.rho` | Table shared-lenses-spearman | 0.6232 | 0.623248 | match |
-| `qwen3_8b_base.logit_lens.rho` | Table shared-lenses-spearman | 0.7908 | 0.790769 | match |
-| `qwen3_8b_base.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.5952 | 0.595214 | match |
-| `qwen3_8b_base.attribute_rate.rho` | Table shared-lenses-spearman | -0.0557 | -0.055736 | match |
-| `qwen3_8_27b.cel.rho` | Table shared-lenses-spearman | 0.5539 | 0.553883 | match |
-| `qwen3_8_27b.nel.rho` | Table shared-lenses-spearman | 0.5717 | 0.571673 | match |
-| `qwen3_8_27b.logit_lens.rho` | Table shared-lenses-spearman | 0.3404 | 0.340404 | match |
-| `qwen3_8_27b.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.4492 | 0.449196 | match |
-| `qwen3_8_27b.attribute_rate.rho` | Table shared-lenses-spearman | -0.0099 | -0.00992301 | match |
-| `pythia6_9b.cel.rho` | Table shared-lenses-spearman | 0.5027 | 0.502738 | match |
-| `pythia6_9b.nel.rho` | Table shared-lenses-spearman | 0.5063 | 0.506294 | match |
-| `pythia6_9b.logit_lens.rho` | Table shared-lenses-spearman | -0.2047 | -0.204707 | match |
-| `pythia6_9b.differential_logit_lens.rho` | Table shared-lenses-spearman | 0.1845 | 0.184455 | match |
-| `pythia6_9b.attribute_rate.rho` | Table shared-lenses-spearman | 0.0041 | 0.00410621 | match |
-| `gptj.relations` | Appendix A (year exclusions) | 28 | 28 | match |
-| `mistral7b.relations` | Appendix A (year exclusions) | 26 | 26 | match |
-| `gemma2_9b.relations` | Appendix A (year exclusions) | 26 | 26 | match |
-| `qwen3_8b_base.relations` | Appendix A (year exclusions) | 26 | 26 | match |
-| `qwen3_8_27b.relations` | Appendix A (year exclusions) | 26 | 26 | match |
-| `pythia6_9b.relations` | Appendix A (year exclusions) | 28 | 28 | match |
-| `pythia6_9b.empty_attribute_rows` | Table shared-lenses-spearman footnote | 2663 | 2663 | match |
-| `gemma2_9b.empty_attribute_rows` | Table shared-lenses-spearman footnote | 1 | 1 | match |
-| `models.nel_above_cel` | Appendix A (raw larger in five models) | 4 | 4 | match |
-| `models.intervals_include_zero` | Appendix A (all seven intervals include zero) | 7 | 7 | match |
-| `corpus.subject.rho` | Table shared-corpus-spearman | 0.138 | 0.137969 | match |
-| `corpus.subject.p` | Table shared-corpus-spearman | 0.484 | 0.483842 | match |
-| `corpus.object.rho` | Table shared-corpus-spearman | 0.5712 | 0.571233 | match |
-| `corpus.object.p` | Table shared-corpus-spearman | 0.001 | 0.00149852 | match |
-| `corpus.joint.rho` | Table shared-corpus-spearman | 0.4568 | 0.456822 | match |
-| `corpus.joint.p` | Table shared-corpus-spearman | 0.015 | 0.0145349 | match |
-| `corpus.mean_log_joint.rho` | Table shared-corpus-spearman | 0.4191 | 0.41905 | match |
-| `corpus.mean_log_joint.p` | Table shared-corpus-spearman | 0.026 | 0.0264459 | match |
-| `corpus.log_mean_joint.rho` | Table shared-corpus-spearman | 0.4568 | 0.456822 | match |
-| `corpus.log_mean_joint.p` | Table shared-corpus-spearman | 0.015 | 0.0145349 | match |
-| `corpus.forward.rho` | Table shared-corpus-spearman | 0.4486 | 0.448611 | match |
-| `corpus.forward.p` | Table shared-corpus-spearman | 0.017 | 0.0166462 | match |
-| `corpus.reverse.rho` | Table shared-corpus-spearman | -0.4149 | -0.414945 | match |
-| `corpus.reverse.p` | Table shared-corpus-spearman | 0.028 | 0.0281175 | match |
-| `corpus.direction.rho` | Table shared-corpus-spearman | 0.4826 | 0.482551 | match |
-| `corpus.direction.p` | Table shared-corpus-spearman | 0.009 | 0.00930275 | match |
-| `corpus.micro_forward.rho` | Table shared-corpus-spearman | 0.5504 | 0.550431 | match |
-| `corpus.micro_forward.p` | Table shared-corpus-spearman | 0.002 | 0.00240568 | match |
-| `corpus.micro_reverse.rho` | Table shared-corpus-spearman | -0.1453 | -0.14534 | match |
-| `corpus.micro_reverse.p` | Table shared-corpus-spearman | 0.461 | 0.460553 | match |
-| `prompt.0.rho` | Table shared-prompt-variations | 0.343 | 0.342965 | match |
-| `prompt.1.rho` | Table shared-prompt-variations | 0.2479 | 0.247863 | match |
-| `prompt.2.rho` | Table shared-prompt-variations | 0.2362 | 0.236239 | match |
-| `prompt.3.rho` | Table shared-prompt-variations | 0.4297 | 0.429744 | match |
-| `prompt.4.rho` | Table shared-prompt-variations | 0.6998 | 0.699829 | match |
-| `prompt.5.rho` | Table shared-prompt-variations | 0.6725 | 0.672479 | match |
-| `prompt.6.rho` | Table shared-prompt-variations | 0.7331 | 0.733117 | match |
-| `prompt.7.rho` | Table shared-prompt-variations | 0.6647 | 0.664729 | match |
-| `prompt.0.n` | Appendix A.2 (same 26 relations) | 26 | 26 | match |
-| `qwen3_8b_base.scored_rows` | Appendix (9,709 scored rows) | 9709 | 9709 | match |
-| `refsets.example.answer.nel` | Sec. 6.2 (Joseph Laniel, NEL rank of French) | 1 | 1 | match |
-| `refsets.example.other.cel` | Sec. 6.2 (Joseph Laniel, CEL with non-French references) | 3 | 3 | match |
-| `refsets.example.answer.cel` | Sec. 6.2 (Joseph Laniel, CEL with French references) | 623 | 623 | match |
-| `refsets.example.top` | Sec. 6.2 (Joseph Laniel, CEL top tokens) | sculpt, dancing, singing, dance, chore, piano | sculpt, dancing, singing, dance, chore, piano | match |
-| `residual.adjusted.name_gender` | Sec. 7 | 0.289 | 0.28932 | match |
-| `residual.adjusted.person_university` | Sec. 7 | 0.258 | 0.257728 | match |
-| `residual.adjusted.landmark_on_continent` | Sec. 7 | 0.239 | 0.239433 | match |
-| `residual.adjusted.person_father` | Sec. 7 | -0.381 | -0.380858 | match |
-| `residual.adjusted.person_mother` | Sec. 7 | -0.299 | -0.298644 | match |
-| `residual.adjusted.company_ceo` | Sec. 7 | -0.26 | -0.260401 | match |
-| `residual.cardinality.rho` | Sec. 7 | 0.6 | 0.598631 | match |
-| `residual.cardinality.p` | Sec. 7 | 0.001 | 0.00123441 | match |
-| `residual.most_positive.1` | Sec. 7 (residual tails) | name_gender | name_gender | match |
-| `residual.most_positive.2` | Sec. 7 (residual tails) | person_university | person_university | match |
-| `residual.most_positive.3` | Sec. 7 (residual tails) | landmark_on_continent | landmark_on_continent | match |
-| `residual.most_negative.1` | Sec. 7 (residual tails) | person_father | person_father | match |
-| `residual.most_negative.2` | Sec. 7 (residual tails) | person_mother | person_mother | match |
-| `residual.most_negative.3` | Sec. 7 (residual tails) | company_ceo | company_ceo | match |
-| `collapse.weak_token_answers` | Sec. 7 (University answers) | 54 | 54 | match |
-| `collapse.weak_token_rows` | Sec. 7 (University answers) | 91 | 91 | match |
-| `swap.currency_n` | App. swap (1 of 10 countries) | 10 | 10 | match |
-| `swap.anchor.max_own_foreign_gap` | Sec. 9 (foreign within one to two subjects of own) | 2 | 2.074 | match |
-| `relation.person_father.faithfulness_swap_text` | App. swap (father faithfulness) | 0.07 | 0.074672 | match |
-| `relation.person_mother.faithfulness_swap_text` | App. swap (mother faithfulness) | 0.07 | 0.0724346 | match |
+| `models.gptj.correlations.cel.rho` | tab:shared-lenses-spearman | 0.6765 | 0.676527 | match |
+| `models.gptj.correlations.nel.rho` | tab:shared-lenses-spearman | 0.6679 | 0.667945 | match |
+| `models.gptj.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.6972 | 0.697152 | match |
+| `models.gptj.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.5832 | 0.583242 | match |
+| `models.gptj.attribute_rate.rho` | tab:shared-lenses-spearman | -0.1462 | -0.146221 | match |
+| `models.pythia6_9b.correlations.cel.rho` | tab:shared-lenses-spearman | 0.6709 | 0.670865 | match |
+| `models.pythia6_9b.correlations.nel.rho` | tab:shared-lenses-spearman | 0.6287 | 0.628712 | match |
+| `models.pythia6_9b.correlations.logit_lens.rho` | tab:shared-lenses-spearman | -0.1587 | -0.15873 | match |
+| `models.pythia6_9b.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.3727 | 0.372742 | match |
+| `models.pythia6_9b.attribute_rate.rho` | tab:shared-lenses-spearman | 0.0181 | 0.0180649 | match |
+| `models.olmo3_7b.correlations.cel.rho` | tab:shared-lenses-spearman | 0.7353 | 0.735286 | match |
+| `models.olmo3_7b.correlations.nel.rho` | tab:shared-lenses-spearman | 0.807 | 0.807008 | match |
+| `models.olmo3_7b.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.1957 | 0.195703 | match |
+| `models.olmo3_7b.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.493 | 0.492952 | match |
+| `models.olmo3_7b.attribute_rate.rho` | tab:shared-lenses-spearman | -0.3835 | -0.383468 | match |
+| `models.mistral7b.correlations.cel.rho` | tab:shared-lenses-spearman | 0.6656 | 0.665641 | match |
+| `models.mistral7b.correlations.nel.rho` | tab:shared-lenses-spearman | 0.6827 | 0.682735 | match |
+| `models.mistral7b.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.6711 | 0.671111 | match |
+| `models.mistral7b.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.548 | 0.548034 | match |
+| `models.mistral7b.attribute_rate.rho` | tab:shared-lenses-spearman | -0.2526 | -0.25265 | match |
+| `models.qwen3_8b_base.correlations.cel.rho` | tab:shared-lenses-spearman | 0.6422 | 0.642161 | match |
+| `models.qwen3_8b_base.correlations.nel.rho` | tab:shared-lenses-spearman | 0.6274 | 0.62735 | match |
+| `models.qwen3_8b_base.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.7899 | 0.789879 | match |
+| `models.qwen3_8b_base.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.6335 | 0.633504 | match |
+| `models.qwen3_8b_base.attribute_rate.rho` | tab:shared-lenses-spearman | -0.0516 | -0.0516239 | match |
+| `models.gemma2_9b.correlations.cel.rho` | tab:shared-lenses-spearman | 0.7032 | 0.703248 | match |
+| `models.gemma2_9b.correlations.nel.rho` | tab:shared-lenses-spearman | 0.6697 | 0.669744 | match |
+| `models.gemma2_9b.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.4858 | 0.485812 | match |
+| `models.gemma2_9b.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.3176 | 0.317607 | match |
+| `models.gemma2_9b.attribute_rate.rho` | tab:shared-lenses-spearman | -0.5521 | -0.552137 | match |
+| `models.qwen3_8_27b.correlations.cel.rho` | tab:shared-lenses-spearman | 0.5307 | 0.530689 | match |
+| `models.qwen3_8_27b.correlations.nel.rho` | tab:shared-lenses-spearman | 0.5464 | 0.546418 | match |
+| `models.qwen3_8_27b.correlations.logit_lens.rho` | tab:shared-lenses-spearman | 0.3146 | 0.314584 | match |
+| `models.qwen3_8_27b.correlations.differential_logit_lens.rho` | tab:shared-lenses-spearman | 0.5126 | 0.512566 | match |
+| `models.qwen3_8_27b.attribute_rate.rho` | tab:shared-lenses-spearman | -0.1344 | -0.134382 | match |
+| `corpus.subject.rho` | tab:shared-corpus-spearman | 0.0796 | 0.0796497 | match |
+| `corpus.subject.p` | tab:shared-corpus-spearman | 0.687 | 0.687028 | match |
+| `corpus.object.rho` | tab:shared-corpus-spearman | 0.6254 | 0.625428 | match |
+| `corpus.object.p` | tab:shared-corpus-spearman | 0.000372 | 0.000372418 | match |
+| `corpus.joint.rho` | tab:shared-corpus-spearman | 0.3996 | 0.399617 | match |
+| `corpus.joint.p` | tab:shared-corpus-spearman | 0.035 | 0.0351305 | match |
+| `corpus.mean_log_joint.rho` | tab:shared-corpus-spearman | 0.2546 | 0.25455 | match |
+| `corpus.mean_log_joint.p` | tab:shared-corpus-spearman | 0.191 | 0.191145 | match |
+| `corpus.log_mean_joint.rho` | tab:shared-corpus-spearman | 0.3996 | 0.399617 | match |
+| `corpus.log_mean_joint.p` | tab:shared-corpus-spearman | 0.035 | 0.0351305 | match |
+| `corpus.forward.rho` | tab:shared-corpus-spearman | 0.5077 | 0.507732 | match |
+| `corpus.forward.p` | tab:shared-corpus-spearman | 0.006 | 0.00581303 | match |
+| `corpus.reverse.rho` | tab:shared-corpus-spearman | -0.468 | -0.468044 | match |
+| `corpus.reverse.p` | tab:shared-corpus-spearman | 0.012 | 0.0120127 | match |
+| `corpus.direction.rho` | tab:shared-corpus-spearman | 0.5315 | 0.531545 | match |
+| `corpus.direction.p` | tab:shared-corpus-spearman | 0.004 | 0.00360419 | match |
+| `corpus.micro_forward.rho` | tab:shared-corpus-spearman | 0.5874 | 0.587382 | match |
+| `corpus.micro_forward.p` | tab:shared-corpus-spearman | 0.001 | 0.00101514 | match |
+| `corpus.micro_reverse.rho` | tab:shared-corpus-spearman | -0.2483 | -0.248255 | match |
+| `corpus.micro_reverse.p` | tab:shared-corpus-spearman | 0.203 | 0.202733 | match |
+| `prompt_variants.prompt_0.rho` | tab:shared-prompt-variations | 0.3579 | 0.357949 | match |
+| `prompt_variants.prompt_1.rho` | tab:shared-prompt-variations | 0.3326 | 0.33265 | match |
+| `prompt_variants.prompt_2.rho` | tab:shared-prompt-variations | 0.2636 | 0.26359 | match |
+| `prompt_variants.prompt_3.rho` | tab:shared-prompt-variations | 0.4475 | 0.447521 | match |
+| `prompt_variants.prompt_4.rho` | tab:shared-prompt-variations | 0.688 | 0.687992 | match |
+| `prompt_variants.prompt_5.rho` | tab:shared-prompt-variations | 0.6874 | 0.687415 | match |
+| `prompt_variants.prompt_6.rho` | tab:shared-prompt-variations | 0.7372 | 0.73722 | match |
+| `prompt_variants.prompt_7.rho` | tab:shared-prompt-variations | 0.6422 | 0.642161 | match |
+| `benchmarks.gptj.bear.corrected.cel.rho` | tab:bear | 0.633 | 0.632516 | match |
+| `benchmarks.gptj.bear.corrected.nel.rho` | tab:bear | 0.65 | 0.649761 | match |
+| `benchmarks.gptj.bear.corrected.logit_lens.rho` | tab:bear | 0.484 | 0.483533 | match |
+| `benchmarks.gptj.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.526 | 0.525575 | match |
+| `benchmarks.pythia6_9b.bear.corrected.cel.rho` | tab:bear | 0.587 | 0.587021 | match |
+| `benchmarks.pythia6_9b.bear.corrected.nel.rho` | tab:bear | 0.59 | 0.589853 | match |
+| `benchmarks.pythia6_9b.bear.corrected.logit_lens.rho` | tab:bear | -0.196 | -0.196037 | match |
+| `benchmarks.pythia6_9b.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.468 | 0.467548 | match |
+| `benchmarks.olmo3_7b.bear.corrected.cel.rho` | tab:bear | 0.696 | 0.696402 | match |
+| `benchmarks.olmo3_7b.bear.corrected.nel.rho` | tab:bear | 0.643 | 0.64297 | match |
+| `benchmarks.olmo3_7b.bear.corrected.logit_lens.rho` | tab:bear | 0.551 | 0.550906 | match |
+| `benchmarks.olmo3_7b.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.592 | 0.592039 | match |
+| `benchmarks.mistral7b.bear.corrected.cel.rho` | tab:bear | 0.611 | 0.611176 | match |
+| `benchmarks.mistral7b.bear.corrected.nel.rho` | tab:bear | 0.57 | 0.570452 | match |
+| `benchmarks.mistral7b.bear.corrected.logit_lens.rho` | tab:bear | 0.589 | 0.589079 | match |
+| `benchmarks.mistral7b.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.513 | 0.512529 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.cel.rho` | tab:bear | 0.624 | 0.623893 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.nel.rho` | tab:bear | 0.662 | 0.662058 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.logit_lens.rho` | tab:bear | 0.601 | 0.600883 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.554 | 0.554249 | match |
+| `benchmarks.gemma2_9b.bear.corrected.cel.rho` | tab:bear | 0.653 | 0.652516 | match |
+| `benchmarks.gemma2_9b.bear.corrected.nel.rho` | tab:bear | 0.665 | 0.664864 | match |
+| `benchmarks.gemma2_9b.bear.corrected.logit_lens.rho` | tab:bear | 0.287 | 0.287478 | match |
+| `benchmarks.gemma2_9b.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.477 | 0.477192 | match |
+| `benchmarks.qwen3_8_27b.bear.corrected.cel.rho` | tab:bear | 0.629 | 0.628636 | match |
+| `benchmarks.qwen3_8_27b.bear.corrected.nel.rho` | tab:bear | 0.608 | 0.608327 | match |
+| `benchmarks.qwen3_8_27b.bear.corrected.logit_lens.rho` | tab:bear | 0.523 | 0.522706 | match |
+| `benchmarks.qwen3_8_27b.bear.corrected.differential_logit_lens.rho` | tab:bear | 0.611 | 0.610675 | match |
+| `benchmarks.qwen3_0_6b_base.lre.first_token_accuracy` | tab:scale | 57.4 | 57.3979 | match |
+| `benchmarks.qwen3_0_6b_base.lre.corrected.cel.rho` | tab:scale | 0.805 | 0.804924 | match |
+| `benchmarks.qwen3_0_6b_base.lre.corrected.nel.rho` | tab:scale | 0.815 | 0.815182 | match |
+| `benchmarks.qwen3_0_6b_base.bear.corrected.cel.rho` | tab:scale | 0.632 | 0.63237 | match |
+| `benchmarks.qwen3_0_6b_base.bear.corrected.nel.rho` | tab:scale | 0.66 | 0.660159 | match |
+| `benchmarks.qwen3_1_7b_base.lre.first_token_accuracy` | tab:scale | 66.4 | 66.3731 | match |
+| `benchmarks.qwen3_1_7b_base.lre.corrected.cel.rho` | tab:scale | 0.8 | 0.800137 | match |
+| `benchmarks.qwen3_1_7b_base.lre.corrected.nel.rho` | tab:scale | 0.83 | 0.829544 | match |
+| `benchmarks.qwen3_1_7b_base.bear.corrected.cel.rho` | tab:scale | 0.394 | 0.393515 | match |
+| `benchmarks.qwen3_1_7b_base.bear.corrected.nel.rho` | tab:scale | 0.383 | 0.382893 | match |
+| `benchmarks.qwen3_4b_base.lre.first_token_accuracy` | tab:scale | 74 | 73.9817 | match |
+| `benchmarks.qwen3_4b_base.lre.corrected.cel.rho` | tab:scale | 0.659 | 0.658803 | match |
+| `benchmarks.qwen3_4b_base.lre.corrected.nel.rho` | tab:scale | 0.662 | 0.661538 | match |
+| `benchmarks.qwen3_4b_base.bear.corrected.cel.rho` | tab:scale | 0.542 | 0.542198 | match |
+| `benchmarks.qwen3_4b_base.bear.corrected.nel.rho` | tab:scale | 0.576 | 0.576385 | match |
+| `benchmarks.qwen3_8b_base.lre.first_token_accuracy` | tab:scale | 78.7 | 78.6996 | match |
+| `benchmarks.qwen3_8b_base.lre.corrected.cel.rho` | tab:scale | 0.708 | 0.708034 | match |
+| `benchmarks.qwen3_8b_base.lre.corrected.nel.rho` | tab:scale | 0.681 | 0.680684 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.cel.rho` | tab:scale | 0.624 | 0.623893 | match |
+| `benchmarks.qwen3_8b_base.bear.corrected.nel.rho` | tab:scale | 0.662 | 0.662058 | match |
+| `benchmarks.qwen3_14b_base.lre.first_token_accuracy` | tab:scale | 81.5 | 81.4858 | match |
+| `benchmarks.qwen3_14b_base.lre.corrected.cel.rho` | tab:scale | 0.473 | 0.472559 | match |
+| `benchmarks.qwen3_14b_base.lre.corrected.nel.rho` | tab:scale | 0.501 | 0.501282 | match |
+| `benchmarks.qwen3_14b_base.bear.corrected.cel.rho` | tab:scale | 0.594 | 0.593519 | match |
+| `benchmarks.qwen3_14b_base.bear.corrected.nel.rho` | tab:scale | 0.643 | 0.643072 | match |
+| `benchmarks.qwen3_32b.lre.first_token_accuracy` | tab:scale | 78.2 | 78.1809 | match |
+| `benchmarks.qwen3_32b.lre.corrected.cel.rho` | tab:scale | 0.719 | 0.718974 | match |
+| `benchmarks.qwen3_32b.lre.corrected.nel.rho` | tab:scale | 0.695 | 0.695043 | match |
+| `benchmarks.qwen3_32b.bear.corrected.cel.rho` | tab:scale | 0.654 | 0.653638 | match |
+| `benchmarks.qwen3_32b.bear.corrected.nel.rho` | tab:scale | 0.678 | 0.677824 | match |
+| `layer_sweep.5.cel.rho` | tab:lens-layer | 0.689 | 0.689476 | match |
+| `layer_sweep.11.cel.rho` | tab:lens-layer | 0.783 | 0.782811 | match |
+| `layer_sweep.14.cel.rho` | tab:lens-layer | 0.655 | 0.654715 | match |
+| `layer_sweep.17.cel.rho` | tab:lens-layer | 0.735 | 0.735286 | match |
+| `layer_sweep.20.cel.rho` | tab:lens-layer | 0.677 | 0.676523 | match |
+| `layer_sweep.23.cel.rho` | tab:lens-layer | 0.677 | 0.676841 | match |
+| `layer_sweep.5.nel.rho` | tab:lens-layer | 0.61 | 0.609826 | match |
+| `layer_sweep.11.nel.rho` | tab:lens-layer | 0.814 | 0.813715 | match |
+| `layer_sweep.14.nel.rho` | tab:lens-layer | 0.8 | 0.799781 | match |
+| `layer_sweep.17.nel.rho` | tab:lens-layer | 0.807 | 0.807008 | match |
+| `layer_sweep.20.nel.rho` | tab:lens-layer | 0.678 | 0.677799 | match |
+| `layer_sweep.23.nel.rho` | tab:lens-layer | 0.571 | 0.571311 | match |
+| `models.olmo3_7b.fixed_lre.cel.rho` | tab:fixed-lre | 0.681 | 0.68063 | match |
+| `models.olmo3_7b.fixed_lre.nel.rho` | tab:fixed-lre | 0.748 | 0.747981 | match |
+| `models.gptj.fixed_lre.cel.rho` | tab:fixed-lre | 0.696 | 0.695688 | match |
+| `models.gptj.fixed_lre.nel.rho` | tab:fixed-lre | 0.695 | 0.695319 | match |
+| `models.pythia6_9b.fixed_lre.cel.rho` | tab:fixed-lre | 0.617 | 0.617196 | match |
+| `models.pythia6_9b.fixed_lre.nel.rho` | tab:fixed-lre | 0.555 | 0.554537 | match |
+| `models.mistral7b.fixed_lre.cel.rho` | tab:fixed-lre | 0.549 | 0.549154 | match |
+| `models.mistral7b.fixed_lre.nel.rho` | tab:fixed-lre | 0.58 | 0.58027 | match |
+| `models.qwen3_8b_base.fixed_lre.cel.rho` | tab:fixed-lre | 0.378 | 0.378184 | match |
+| `models.qwen3_8b_base.fixed_lre.nel.rho` | tab:fixed-lre | 0.382 | 0.38188 | match |
+| `models.gemma2_9b.fixed_lre.cel.rho` | tab:fixed-lre | 0.321 | 0.321081 | match |
+| `models.gemma2_9b.fixed_lre.nel.rho` | tab:fixed-lre | 0.341 | 0.341255 | match |
+| `models.qwen3_8_27b.fixed_lre.cel.rho` | tab:fixed-lre | 0.348 | 0.348436 | match |
+| `models.qwen3_8_27b.fixed_lre.nel.rho` | tab:fixed-lre | 0.388 | 0.388101 | match |
+| `swap.domains.athletes.comparison.subjects` | tab:swap | 123 | 123 | match |
+| `swap.domains.athletes.comparison.rates.own` | tab:swap | 53.7 | 53.6585 | match |
+| `swap.domains.athletes.comparison.rates.foreign` | tab:swap | 32.9 | 32.9268 | match |
+| `swap.domains.athletes.comparison.rates.neutral` | tab:swap | 29.7 | 29.6748 | match |
+| `swap.domains.athletes.comparison.rates.anchor` | tab:swap | 15.4 | 15.4472 | match |
+| `swap.domains.athletes.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -20.7 | -20.7317 | match |
+| `swap.domains.athletes.comparison.contrasts.foreign_minus_own.low` | tab:swap | -26.4 | -26.4228 | match |
+| `swap.domains.athletes.comparison.contrasts.foreign_minus_own.high` | tab:swap | -15.4 | -15.4472 | match |
+| `swap.domains.authors.comparison.subjects` | tab:swap | 78 | 78 | match |
+| `swap.domains.authors.comparison.rates.own` | tab:swap | 66.7 | 66.6667 | match |
+| `swap.domains.authors.comparison.rates.foreign` | tab:swap | 50.6 | 50.641 | match |
+| `swap.domains.authors.comparison.rates.neutral` | tab:swap | 31.4 | 31.4103 | match |
+| `swap.domains.authors.comparison.rates.anchor` | tab:swap | 10.9 | 10.8974 | match |
+| `swap.domains.authors.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -16 | -16.0256 | match |
+| `swap.domains.authors.comparison.contrasts.foreign_minus_own.low` | tab:swap | -21.8 | -21.7949 | match |
+| `swap.domains.authors.comparison.contrasts.foreign_minus_own.high` | tab:swap | -10.3 | -10.2564 | match |
+| `swap.domains.cities.comparison.subjects` | tab:swap | 123 | 123 | match |
+| `swap.domains.cities.comparison.rates.own` | tab:swap | 89 | 89.0244 | match |
+| `swap.domains.cities.comparison.rates.foreign` | tab:swap | 41.9 | 41.8699 | match |
+| `swap.domains.cities.comparison.rates.neutral` | tab:swap | 57.7 | 57.7236 | match |
+| `swap.domains.cities.comparison.rates.anchor` | tab:swap | 11.8 | 11.7886 | match |
+| `swap.domains.cities.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -47.2 | -47.1545 | match |
+| `swap.domains.cities.comparison.contrasts.foreign_minus_own.low` | tab:swap | -53.3 | -53.252 | match |
+| `swap.domains.cities.comparison.contrasts.foreign_minus_own.high` | tab:swap | -41.1 | -41.0569 | match |
+| `swap.domains.countries.comparison.subjects` | tab:swap | 111 | 111 | match |
+| `swap.domains.countries.comparison.rates.own` | tab:swap | 44.1 | 44.1441 | match |
+| `swap.domains.countries.comparison.rates.foreign` | tab:swap | 21.2 | 21.1712 | match |
+| `swap.domains.countries.comparison.rates.neutral` | tab:swap | 23.4 | 23.4234 | match |
+| `swap.domains.countries.comparison.rates.anchor` | tab:swap | 5.9 | 5.85586 | match |
+| `swap.domains.countries.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -23 | -22.973 | match |
+| `swap.domains.countries.comparison.contrasts.foreign_minus_own.low` | tab:swap | -28.4 | -28.3784 | match |
+| `swap.domains.countries.comparison.contrasts.foreign_minus_own.high` | tab:swap | -17.6 | -17.5676 | match |
+| `swap.domains.films.comparison.subjects` | tab:swap | 93 | 93 | match |
+| `swap.domains.films.comparison.rates.own` | tab:swap | 28 | 27.957 | match |
+| `swap.domains.films.comparison.rates.foreign` | tab:swap | 6.5 | 6.45161 | match |
+| `swap.domains.films.comparison.rates.neutral` | tab:swap | 10.2 | 10.2151 | match |
+| `swap.domains.films.comparison.rates.anchor` | tab:swap | 8.1 | 8.06452 | match |
+| `swap.domains.films.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -21.5 | -21.5054 | match |
+| `swap.domains.films.comparison.contrasts.foreign_minus_own.low` | tab:swap | -28.5 | -28.4946 | match |
+| `swap.domains.films.comparison.contrasts.foreign_minus_own.high` | tab:swap | -14.5 | -14.5161 | match |
+| `swap.domains.landmarks.comparison.subjects` | tab:swap | 116 | 116 | match |
+| `swap.domains.landmarks.comparison.rates.own` | tab:swap | 62.9 | 62.931 | match |
+| `swap.domains.landmarks.comparison.rates.foreign` | tab:swap | 51.7 | 51.7241 | match |
+| `swap.domains.landmarks.comparison.rates.neutral` | tab:swap | 31 | 31.0345 | match |
+| `swap.domains.landmarks.comparison.rates.anchor` | tab:swap | 9.9 | 9.91379 | match |
+| `swap.domains.landmarks.comparison.contrasts.foreign_minus_own.estimate` | tab:swap | -11.2 | -11.2069 | match |
+| `swap.domains.landmarks.comparison.contrasts.foreign_minus_own.low` | tab:swap | -15.9 | -15.9483 | match |
+| `swap.domains.landmarks.comparison.contrasts.foreign_minus_own.high` | tab:swap | -6.9 | -6.89655 | match |
+| `swap.averages.primary.subjects` | tab:swap | 644 | 644 | match |
+| `swap.averages.primary.rates.own` | tab:swap | 57.4 | 57.397 | match |
+| `swap.averages.primary.rates.foreign` | tab:swap | 34.1 | 34.1308 | match |
+| `swap.averages.primary.rates.neutral` | tab:swap | 30.6 | 30.5803 | match |
+| `swap.averages.primary.rates.anchor` | tab:swap | 10.3 | 10.3279 | match |
+| `swap.averages.primary.contrasts.foreign_minus_own.estimate` | tab:swap | -23.3 | -23.2662 | match |
+| `swap.averages.primary.contrasts.foreign_minus_own.low` | tab:swap | -25.6 | -25.6268 | match |
+| `swap.averages.primary.contrasts.foreign_minus_own.high` | tab:swap | -20.9 | -20.9894 | differs |
+| `relations.country_language.cardinality` | tab:relations | 1.7 | 1.71429 | match |
+| `relations.country_language.faithfulness` | tab:relations | 1 | 1 | match |
+| `relations.country_language.scores.cel` | tab:relations | -1.22 | -1.22045 | match |
+| `relations.name_birthplace.cardinality` | tab:relations | 3.5 | 3.5 | match |
+| `relations.name_birthplace.faithfulness` | tab:relations | 1 | 1 | match |
+| `relations.name_birthplace.scores.cel` | tab:relations | -1.35 | -1.35122 | match |
+| `relations.name_religion.cardinality` | tab:relations | 6 | 6 | match |
+| `relations.name_religion.faithfulness` | tab:relations | 0.97 | 0.966667 | match |
+| `relations.name_religion.scores.cel` | tab:relations | -1.32 | -1.32222 | match |
+| `relations.person_plays_pro_sport.cardinality` | tab:relations | 54 | 54 | match |
+| `relations.person_plays_pro_sport.faithfulness` | tab:relations | 0.96 | 0.955556 | match |
+| `relations.person_plays_pro_sport.scores.cel` | tab:relations | -0.98 | -0.977121 | match |
+| `relations.landmark_on_continent.cardinality` | tab:relations | 226.8 | 226.75 | match |
+| `relations.landmark_on_continent.faithfulness` | tab:relations | 0.94 | 0.940463 | match |
+| `relations.landmark_on_continent.scores.cel` | tab:relations | -2.41 | -2.40993 | match |
+| `relations.person_native_language.cardinality` | tab:relations | 30.8 | 30.75 | match |
+| `relations.person_native_language.faithfulness` | tab:relations | 0.93 | 0.932636 | match |
+| `relations.person_native_language.scores.cel` | tab:relations | -1.65 | -1.65321 | match |
+| `relations.city_in_country.cardinality` | tab:relations | 1.3 | 1.3 | match |
+| `relations.city_in_country.faithfulness` | tab:relations | 0.92 | 0.923077 | match |
+| `relations.city_in_country.scores.cel` | tab:relations | -0.48 | -0.477121 | match |
+| `relations.country_largest_city.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.country_largest_city.faithfulness` | tab:relations | 0.92 | 0.916667 | match |
+| `relations.country_largest_city.scores.cel` | tab:relations | -0.78 | -0.778151 | match |
+| `relations.landmark_in_country.cardinality` | tab:relations | 8.6 | 8.56 | match |
+| `relations.landmark_in_country.faithfulness` | tab:relations | 0.89 | 0.892523 | match |
+| `relations.landmark_in_country.scores.cel` | tab:relations | -1.34 | -1.34242 | match |
+| `relations.person_plays_instrument.cardinality` | tab:relations | 61.2 | 61.25 | match |
+| `relations.person_plays_instrument.faithfulness` | tab:relations | 0.89 | 0.885714 | match |
+| `relations.person_plays_instrument.scores.cel` | tab:relations | -1.51 | -1.50515 | match |
+| `relations.presidents_election_year.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.presidents_election_year.faithfulness` | tab:relations | 0.88 | 0.875 | match |
+| `relations.presidents_election_year.scores.cel` | tab:relations | -3.59 | -3.59232 | match |
+| `relations.country_capital_city.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.country_capital_city.faithfulness` | tab:relations | 0.86 | 0.863636 | match |
+| `relations.country_capital_city.scores.cel` | tab:relations | -0.81 | -0.811625 | match |
+| `relations.person_band_lead_singer.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.person_band_lead_singer.faithfulness` | tab:relations | 0.86 | 0.857143 | match |
+| `relations.person_band_lead_singer.scores.cel` | tab:relations | -1.49 | -1.49136 | match |
+| `relations.person_occupation.cardinality` | tab:relations | 16.9 | 16.9333 | match |
+| `relations.person_occupation.faithfulness` | tab:relations | 0.85 | 0.850394 | match |
+| `relations.person_occupation.scores.cel` | tab:relations | -2.59 | -2.59218 | match |
+| `relations.product_by_company.cardinality` | tab:relations | 16.8 | 16.7826 | match |
+| `relations.product_by_company.faithfulness` | tab:relations | 0.77 | 0.774611 | match |
+| `relations.product_by_company.scores.cel` | tab:relations | -1.51 | -1.50515 | match |
+| `relations.presidents_birth_year.cardinality` | tab:relations | 1.3 | 1.26667 | match |
+| `relations.presidents_birth_year.faithfulness` | tab:relations | 0.74 | 0.736842 | match |
+| `relations.presidents_birth_year.scores.cel` | tab:relations | -4.44 | -4.43788 | match |
+| `relations.person_plays_position_in_sport.cardinality` | tab:relations | 59.2 | 59.25 | match |
+| `relations.person_plays_position_in_sport.faithfulness` | tab:relations | 0.61 | 0.613924 | match |
+| `relations.person_plays_position_in_sport.scores.cel` | tab:relations | -3.36 | -3.35845 | match |
+| `relations.company_hq.cardinality` | tab:relations | 3.7 | 3.70103 | match |
+| `relations.company_hq.faithfulness` | tab:relations | 0.6 | 0.601671 | match |
+| `relations.company_hq.scores.cel` | tab:relations | -3.94 | -3.93606 | match |
+| `relations.superhero_person.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.superhero_person.faithfulness` | tab:relations | 0.54 | 0.535211 | match |
+| `relations.superhero_person.scores.cel` | tab:relations | -2.63 | -2.62536 | match |
+| `relations.name_gender.cardinality` | tab:relations | 9.5 | 9.5 | match |
+| `relations.name_gender.faithfulness` | tab:relations | 0.53 | 0.526316 | match |
+| `relations.name_gender.scores.cel` | tab:relations | -1.04 | -1.04139 | match |
+| `relations.star_constellation.cardinality` | tab:relations | 10.5 | 10.4828 | match |
+| `relations.star_constellation.faithfulness` | tab:relations | 0.52 | 0.523026 | match |
+| `relations.star_constellation.scores.cel` | tab:relations | -3.23 | -3.22801 | match |
+| `relations.person_university.cardinality` | tab:relations | 1.2 | 1.21053 | match |
+| `relations.person_university.faithfulness` | tab:relations | 0.48 | 0.478261 | match |
+| `relations.person_university.scores.cel` | tab:relations | -4.06 | -4.06442 | match |
+| `relations.country_currency.cardinality` | tab:relations | 1.3 | 1.30435 | match |
+| `relations.country_currency.faithfulness` | tab:relations | 0.4 | 0.4 | match |
+| `relations.country_currency.scores.cel` | tab:relations | -4.53 | -4.528 | match |
+| `relations.superhero_archnemesis.cardinality` | tab:relations | 1.1 | 1.07692 | match |
+| `relations.superhero_archnemesis.faithfulness` | tab:relations | 0.33 | 0.333333 | match |
+| `relations.superhero_archnemesis.scores.cel` | tab:relations | -3.66 | -3.66224 | match |
+| `relations.pokemon_evolutions.cardinality` | tab:relations | 1 | 1 | match |
+| `relations.pokemon_evolutions.faithfulness` | tab:relations | 0.33 | 0.325581 | match |
+| `relations.pokemon_evolutions.scores.cel` | tab:relations | -3.45 | -3.45275 | match |
+| `relations.company_ceo.cardinality` | tab:relations | 1.1 | 1.06796 | match |
+| `relations.company_ceo.faithfulness` | tab:relations | 0.07 | 0.0727273 | match |
+| `relations.company_ceo.scores.cel` | tab:relations | -4.51 | -4.50867 | match |
+| `relations.person_father.cardinality` | tab:relations | 1 | 1.02871 | match |
+| `relations.person_father.faithfulness` | tab:relations | 0.06 | 0.0604651 | match |
+| `relations.person_father.scores.cel` | tab:relations | -3.77 | -3.77401 | match |
+| `relations.person_mother.cardinality` | tab:relations | 1.1 | 1.05224 | match |
+| `relations.person_mother.faithfulness` | tab:relations | 0.04 | 0.0425532 | match |
+| `relations.person_mother.scores.cel` | tab:relations | -4.19 | -4.18679 | match |
+| `prominence.city_in_country.prominence` | tab:prominence | 1 | 1 | match |
+| `prominence.city_in_country.lens_hit_rate` | tab:prominence | 0.74 | 0.73913 | match |
+| `prominence.city_in_country.rows` | tab:prominence | 23 | 23 | match |
+| `prominence.person_plays_pro_sport.prominence` | tab:prominence | 0.77 | 0.768382 | match |
+| `prominence.person_plays_pro_sport.lens_hit_rate` | tab:prominence | 0.42 | 0.415441 | match |
+| `prominence.person_plays_pro_sport.rows` | tab:prominence | 272 | 272 | match |
+| `prominence.landmark_in_country.prominence` | tab:prominence | 0.68 | 0.682737 | match |
+| `prominence.landmark_in_country.lens_hit_rate` | tab:prominence | 0.37 | 0.374806 | match |
+| `prominence.landmark_in_country.rows` | tab:prominence | 643 | 643 | match |
+| `prominence.star_constellation.prominence` | tab:prominence | 0.56 | 0.555184 | match |
+| `prominence.star_constellation.lens_hit_rate` | tab:prominence | 0.07 | 0.0668896 | match |
+| `prominence.star_constellation.rows` | tab:prominence | 299 | 299 | match |
+| `prominence.person_occupation.prominence` | tab:prominence | 0.46 | 0.463492 | match |
+| `prominence.person_occupation.lens_hit_rate` | tab:prominence | 0.22 | 0.222222 | match |
+| `prominence.person_occupation.rows` | tab:prominence | 315 | 315 | match |
+| `prominence.company_hq.prominence` | tab:prominence | 0.36 | 0.356568 | match |
+| `prominence.company_hq.lens_hit_rate` | tab:prominence | 0.03 | 0.0321716 | match |
+| `prominence.company_hq.rows` | tab:prominence | 373 | 373 | match |
+| `prominence.country_capital_city.prominence` | tab:prominence | 0.32 | 0.318182 | match |
+| `prominence.country_capital_city.lens_hit_rate` | tab:prominence | 0.45 | 0.454545 | match |
+| `prominence.country_capital_city.rows` | tab:prominence | 22 | 22 | match |
+| `prominence.product_by_company.prominence` | tab:prominence | 0.27 | 0.266667 | match |
+| `prominence.product_by_company.lens_hit_rate` | tab:prominence | 0.24 | 0.239506 | match |
+| `prominence.product_by_company.rows` | tab:prominence | 405 | 405 | match |
+| `prominence.country_largest_city.prominence` | tab:prominence | 0.22 | 0.217391 | match |
+| `prominence.country_largest_city.lens_hit_rate` | tab:prominence | 0.43 | 0.434783 | match |
+| `prominence.country_largest_city.rows` | tab:prominence | 23 | 23 | match |
+| `prominence.country_currency.prominence` | tab:prominence | 0.21 | 0.214286 | match |
+| `prominence.country_currency.lens_hit_rate` | tab:prominence | 0.04 | 0.0357143 | match |
+| `prominence.country_currency.rows` | tab:prominence | 28 | 28 | match |
+| `prominence.person_university.prominence` | tab:prominence | 0.18 | 0.178571 | match |
+| `prominence.person_university.lens_hit_rate` | tab:prominence | 0 | 0 | match |
+| `prominence.person_university.rows` | tab:prominence | 28 | 28 | match |
+| `prominence.person_father.prominence` | tab:prominence | 0.16 | 0.163934 | match |
+| `prominence.person_father.lens_hit_rate` | tab:prominence | 0.01 | 0.010929 | match |
+| `prominence.person_father.rows` | tab:prominence | 183 | 183 | match |
+| `prominence.person_mother.prominence` | tab:prominence | 0.13 | 0.130081 | match |
+| `prominence.person_mother.lens_hit_rate` | tab:prominence | 0 | 0 | match |
+| `prominence.person_mother.rows` | tab:prominence | 123 | 123 | match |
+| `prominence.superhero_archnemesis.prominence` | tab:prominence | 0.06 | 0.0571429 | match |
+| `prominence.superhero_archnemesis.lens_hit_rate` | tab:prominence | 0.03 | 0.0285714 | match |
+| `prominence.superhero_archnemesis.rows` | tab:prominence | 35 | 35 | match |
+| `reference_sets.arms.other.answer.log_rank.cel` | tab:refsets | 1.61 | 1.61265 | match |
+| `reference_sets.arms.other.answer.log_rank.nel` | tab:refsets | 1.8 | 1.79575 | match |
+| `reference_sets.arms.other.answer.answer_rank.cel` | tab:refsets | 40 | 40 | match |
+| `reference_sets.arms.other.answer.answer_rank.nel` | tab:refsets | 61.5 | 61.5 | match |
+| `reference_sets.arms.cross.answer.log_rank.cel` | tab:refsets | 1.92 | 1.92409 | match |
+| `reference_sets.arms.cross.answer.log_rank.nel` | tab:refsets | 1.77 | 1.76859 | match |
+| `reference_sets.arms.cross.answer.answer_rank.cel` | tab:refsets | 83.5 | 83.5 | match |
+| `reference_sets.arms.cross.answer.answer_rank.nel` | tab:refsets | 58 | 58 | match |
+| `reference_sets.arms.mixed.answer.log_rank.cel` | tab:refsets | 1.98 | 1.97736 | match |
+| `reference_sets.arms.mixed.answer.log_rank.nel` | tab:refsets | 1.81 | 1.81209 | match |
+| `reference_sets.arms.mixed.answer.answer_rank.cel` | tab:refsets | 94.5 | 94.5 | match |
+| `reference_sets.arms.mixed.answer.answer_rank.nel` | tab:refsets | 64 | 64 | match |
+| `reference_sets.arms.answer.answer.log_rank.cel` | tab:refsets | 2.76 | 2.75726 | match |
+| `reference_sets.arms.answer.answer.log_rank.nel` | tab:refsets | 1.69 | 1.68983 | match |
+| `reference_sets.arms.answer.answer.answer_rank.cel` | tab:refsets | 573 | 573 | match |
+| `reference_sets.arms.answer.answer.answer_rank.nel` | tab:refsets | 48 | 48 | match |
+| `generic_answers.main_nel.models.pythia6_9b.correlation.estimate` | tab:generic-answers | 0.62 | 0.621305 | match |
+| `generic_answers.main_nel.models.pythia6_9b.correlation.low` | tab:generic-answers | 0.55 | 0.552214 | match |
+| `generic_answers.main_nel.models.pythia6_9b.correlation.high` | tab:generic-answers | 0.69 | 0.686933 | match |
+| `generic_answers.main_nel.models.pythia6_9b.wins_generic` | tab:generic-answers | 54 | 54.2949 | match |
+| `generic_answers.main_nel.models.pythia6_9b.wins_rare` | tab:generic-answers | 15 | 15.3614 | match |
+| `generic_answers.main_nel.models.pythia6_9b.weak_token_wins` | tab:generic-answers | 9 | 9 | match |
+| `generic_answers.main_nel.models.pythia6_9b.weak_token_facts` | tab:generic-answers | 9 | 9 | match |
+| `generic_answers.main_nel.models.gemma2_9b.correlation.estimate` | tab:generic-answers | 0.4 | 0.4039 | match |
+| `generic_answers.main_nel.models.gemma2_9b.correlation.low` | tab:generic-answers | 0.3 | 0.30433 | match |
+| `generic_answers.main_nel.models.gemma2_9b.correlation.high` | tab:generic-answers | 0.49 | 0.491277 | match |
+| `generic_answers.main_nel.models.gemma2_9b.wins_generic` | tab:generic-answers | 28 | 27.72 | match |
+| `generic_answers.main_nel.models.gemma2_9b.wins_rare` | tab:generic-answers | 12 | 12.1515 | match |
+| `generic_answers.main_nel.models.gemma2_9b.weak_token_wins` | tab:generic-answers | 12 | 12 | match |
+| `generic_answers.main_nel.models.gemma2_9b.weak_token_facts` | tab:generic-answers | 12 | 12 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.correlation.estimate` | tab:generic-answers | 0.45 | 0.445258 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.correlation.low` | tab:generic-answers | 0.35 | 0.345854 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.correlation.high` | tab:generic-answers | 0.54 | 0.541655 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.wins_generic` | tab:generic-answers | 34 | 34.0526 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.wins_rare` | tab:generic-answers | 8 | 7.61795 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.weak_token_wins` | tab:generic-answers | 15 | 15 | match |
+| `generic_answers.main_nel.models.qwen3_8_27b.weak_token_facts` | tab:generic-answers | 16 | 16 | match |
+| `generic_answers.main_nel.models.olmo3_7b.correlation.estimate` | tab:generic-answers | 0.2 | 0.19584 | match |
+| `generic_answers.main_nel.models.olmo3_7b.correlation.low` | tab:generic-answers | 0.1 | 0.0966456 | match |
+| `generic_answers.main_nel.models.olmo3_7b.correlation.high` | tab:generic-answers | 0.3 | 0.295901 | match |
+| `generic_answers.main_nel.models.olmo3_7b.wins_generic` | tab:generic-answers | 17 | 17.2353 | match |
+| `generic_answers.main_nel.models.olmo3_7b.wins_rare` | tab:generic-answers | 8 | 7.85921 | match |
+| `generic_answers.main_nel.models.olmo3_7b.weak_token_wins` | tab:generic-answers | 11 | 11 | match |
+| `generic_answers.main_nel.models.olmo3_7b.weak_token_facts` | tab:generic-answers | 11 | 11 | match |
+| `generic_answers.main_nel.models.gptj.correlation.estimate` | tab:generic-answers | 0.45 | 0.453685 | match |
+| `generic_answers.main_nel.models.gptj.correlation.low` | tab:generic-answers | 0.34 | 0.336886 | match |
+| `generic_answers.main_nel.models.gptj.correlation.high` | tab:generic-answers | 0.56 | 0.556156 | match |
+| `generic_answers.main_nel.models.gptj.wins_generic` | tab:generic-answers | 27 | 27.0967 | match |
+| `generic_answers.main_nel.models.gptj.wins_rare` | tab:generic-answers | 8 | 8.35015 | match |
+| `generic_answers.main_nel.models.gptj.weak_token_wins` | tab:generic-answers | 12 | 12 | match |
+| `generic_answers.main_nel.models.gptj.weak_token_facts` | tab:generic-answers | 12 | 12 | match |
+| `generic_answers.main_nel.models.mistral7b.correlation.estimate` | tab:generic-answers | 0.2 | 0.201305 | match |
+| `generic_answers.main_nel.models.mistral7b.correlation.low` | tab:generic-answers | 0.11 | 0.107784 | match |
+| `generic_answers.main_nel.models.mistral7b.correlation.high` | tab:generic-answers | 0.29 | 0.287498 | match |
+| `generic_answers.main_nel.models.mistral7b.wins_generic` | tab:generic-answers | 33 | 33.3689 | match |
+| `generic_answers.main_nel.models.mistral7b.wins_rare` | tab:generic-answers | 25 | 25.281 | match |
+| `generic_answers.main_nel.models.mistral7b.weak_token_wins` | tab:generic-answers | 5 | 5 | match |
+| `generic_answers.main_nel.models.mistral7b.weak_token_facts` | tab:generic-answers | 12 | 12 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.correlation.estimate` | tab:generic-answers | 0.34 | 0.335259 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.correlation.low` | tab:generic-answers | 0.23 | 0.231107 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.correlation.high` | tab:generic-answers | 0.44 | 0.437394 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.wins_generic` | tab:generic-answers | 40 | 40.3883 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.wins_rare` | tab:generic-answers | 25 | 24.8717 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.weak_token_wins` | tab:generic-answers | 8 | 8 | match |
+| `generic_answers.main_nel.models.qwen3_8b_base.weak_token_facts` | tab:generic-answers | 9 | 9 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.correlation.estimate` | tab:generic-answers | 0.55 | 0.553047 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.correlation.low` | tab:generic-answers | 0.45 | 0.454243 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.correlation.high` | tab:generic-answers | 0.65 | 0.647033 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.wins_generic` | tab:generic-answers | 48 | 48.4752 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.wins_rare` | tab:generic-answers | 19 | 18.9524 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.weak_token_wins` | tab:generic-answers | 10 | 10 | match |
+| `generic_answers.held_out_nel.models.qwen3_0_6b_base.weak_token_facts` | tab:generic-answers | 10 | 10 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.correlation.estimate` | tab:generic-answers | 0.55 | 0.548553 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.correlation.low` | tab:generic-answers | 0.45 | 0.447355 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.correlation.high` | tab:generic-answers | 0.64 | 0.639225 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.wins_generic` | tab:generic-answers | 50 | 49.5723 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.wins_rare` | tab:generic-answers | 18 | 17.822 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.weak_token_wins` | tab:generic-answers | 10 | 10 | match |
+| `generic_answers.held_out_nel.models.qwen3_1_7b_base.weak_token_facts` | tab:generic-answers | 10 | 10 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.correlation.estimate` | tab:generic-answers | 0.4 | 0.399876 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.correlation.low` | tab:generic-answers | 0.29 | 0.285824 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.correlation.high` | tab:generic-answers | 0.51 | 0.510613 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.wins_generic` | tab:generic-answers | 44 | 44.4206 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.wins_rare` | tab:generic-answers | 17 | 17.4849 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.weak_token_wins` | tab:generic-answers | 9 | 9 | match |
+| `generic_answers.held_out_nel.models.qwen3_4b_base.weak_token_facts` | tab:generic-answers | 9 | 9 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.correlation.estimate` | tab:generic-answers | 0.23 | 0.229321 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.correlation.low` | tab:generic-answers | 0.12 | 0.116713 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.correlation.high` | tab:generic-answers | 0.34 | 0.339069 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.wins_generic` | tab:generic-answers | 23 | 22.5695 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.wins_rare` | tab:generic-answers | 15 | 15.493 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.weak_token_wins` | tab:generic-answers | 8 | 8 | match |
+| `generic_answers.held_out_nel.models.qwen3_14b_base.weak_token_facts` | tab:generic-answers | 11 | 11 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.correlation.estimate` | tab:generic-answers | 0.03 | 0.0296005 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.correlation.low` | tab:generic-answers | -0.09 | -0.0906595 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.correlation.high` | tab:generic-answers | 0.15 | 0.153853 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.wins_generic` | tab:generic-answers | 20 | 20.0011 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.wins_rare` | tab:generic-answers | 24 | 23.5058 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.weak_token_wins` | tab:generic-answers | 6 | 6 | match |
+| `generic_answers.held_out_nel.models.qwen3_32b.weak_token_facts` | tab:generic-answers | 16 | 16 | match |
+| `relations.country_language.faithfulness` | abstract | 100 | 100 | match |
+| `reference_sets.arms.answer.answer.answer_rank.nel` | sec:refsets | 48 | 48 | match |
+| `prominence.country_capital_city.prominence` | sec:salience | 0.32 | 0.318182 | match |
+| `swap.domains.athletes.comparison.subjects` | sec:swapdetail | 123 | 123 | match |
+| `relations.country_capital_city.faithfulness` | sec:introduction | 86.4 | 86.3636 | match |
+| `relations.person_father.faithfulness` | sec:introduction | 6 | 6.04651 | match |
+| `lens_comparison.nel` | sec:logit-comparison | 0.67 | 0.669359 | match |
+| `lens_comparison.logit_lens` | sec:logit-comparison | 0.43 | 0.431017 | match |
+| `lens_comparison.nel_minus_logit.low` | sec:logit-comparison | 0.05 | 0.0480141 | match |
+| `lens_comparison.nel_minus_logit.high` | sec:logit-comparison | 0.42 | 0.415694 | match |
+| `lens_comparison.nel_above_cel` | sec:lens-comparison | 3 | 3 | match |
+| `lens_comparison.intervals_with_zero` | sec:lens-comparison | 7 | 7 | match |
+| `dataset_relations` | sec:setup | 47 | 47 | match |
+| `entity_relations` | sec:setup | 28 | 28 | match |
+| `rows_per_relation.0` | sec:lre-fitting | 9 | 9 | match |
+| `rows_per_relation.1` | sec:lre-fitting | 927 | 927 | match |
+| `models.olmo3_7b.correlations.cel.p` | sec:results | 8.31e-06 | 8.30586e-06 | match |
+| `models.qwen3_8b_base.lens_rows` | sec:prompt-variations | 6371 | 6371 | match |
+| `controls.cardinality_faithfulness.rho` | sec:results | 0.373 | 0.373216 | match |
+| `controls.cardinality_faithfulness.p` | sec:results | 0.05 | 0.0504444 | match |
+| `controls.cardinality_lens.rho` | sec:results | 0.172 | 0.172444 | match |
+| `controls.partial_cardinality.rho` | sec:results | 0.734 | 0.73418 | match |
+| `controls.partial_cardinality.p` | sec:results | 1.31e-05 | 1.30613e-05 | match |
+| `controls.prior_faithfulness.rho` | sec:results | -0.075 | -0.0749966 | match |
+| `controls.prior_lens.rho` | sec:results | 0.155 | 0.155194 | match |
+| `controls.partial_prior.rho` | sec:results | 0.758 | 0.758221 | match |
+| `controls.partial_both.rho` | sec:results | 0.766 | 0.766112 | match |
+| `controls.domain_counts.person` | sec:results | 11 | 11 | match |
+| `controls.held_out_domain_range.0` | sec:results | 0.673 | 0.673207 | match |
+| `controls.held_out_domain_range.1` | sec:results | 0.792 | 0.792075 | match |
+| `controls.held_out_domain_range.2` | sec:results | 0.73 | 0.729923 | match |
+| `controls.residual_cardinality.rho` | sec:residuals | 0.63 | 0.631565 | match |
+| `controls.residual_cardinality.p` | sec:residuals | 0.001 | 0.000539541 | match |
+| `controls.residuals.name_gender` | sec:residuals | 0.315 | 0.314739 | match |
+| `controls.residuals.landmark_on_continent` | sec:residuals | 0.254 | 0.254178 | match |
+| `controls.residuals.person_father` | sec:residuals | -0.369 | -0.369483 | match |
+| `controls.residuals.person_mother` | sec:residuals | -0.31 | -0.309824 | match |
+| `controls.residuals.company_ceo` | sec:residuals | -0.219 | -0.219162 | match |
+| `relations.landmark_on_continent.cardinality` | sec:results | 227 | 226.75 | match |
+| `relations.company_ceo.cardinality` | sec:residuals | 1 | 1.06796 | match |
+| `prominence_correlation.rho` | sec:salience | 0.724 | 0.723873 | match |
+| `prominence_correlation.p` | sec:salience | 0.003 | 0.00342232 | match |
+| `prominence_correlation.n` | sec:salience | 14 | 14 | match |
+| `reference_sets.rows` | sec:refsets | 100 | 100 | match |
+| `reference_sets.answer_gold` | sec:refsets | 69 | 69 | match |
+| `reference_sets.answer_target` | sec:refsets | 65 | 65 | match |
+| `reference_sets.tested.answer` | sec:refsets | 58 | 58 | match |
+| `reference_sets.tested.other` | sec:refsets | 17 | 17 | match |
+| `reference_sets.monotone` | sec:refsets | 49 | 49 | match |
+| `reference_sets.arms.answer.other.log_rank.cel` | sec:refsets | 0.7 | 0.69897 | match |
+| `reference_sets.arms.other.other.log_rank.cel` | sec:refsets | 1.88 | 1.88081 | match |
+| `reference_sets.subtracted_top.0` | sec:refsets | Cin | Cin | match |
+| `reference_sets.subtracted_top.1` | sec:refsets | La | La | match |
+| `reference_sets.subtracted_top.4` | sec:refsets | Une | Une | match |
+| `reference_sets.subtracted_top.5` | sec:refsets | fils | fils | match |
+| `examples.ranks.Albert Einstein.logit_lens` | sec:logit-comparison | 500 | 500 | match |
+| `examples.ranks.Albert Einstein.nel` | sec:logit-comparison | 10962 | 10962 | match |
+| `examples.ranks.Mark Zuckerberg.logit_lens` | sec:logit-comparison | 4522 | 4522 | match |
+| `examples.ranks.Mark Zuckerberg.nel` | sec:logit-comparison | 31 | 31 | match |
+| `examples.ranks.Albert Einstein.target` | sec:logit-comparison | University | University | match |
+| `examples.ranks.Mark Zuckerberg.target` | sec:logit-comparison | Harvard | Harvard | match |
+| `examples.top_tokens.Rolf Thommessen.0` | sec:competition | whistlebl | whistlebl | match |
+| `examples.top_tokens.Barry Sobel.2` | sec:competition | Jewish | Jewish | match |
+| `examples.top_tokens.Barry Sobel.3` | sec:competition | Israel | Israel | match |
+| `examples.top_tokens.Barry Sobel.4` | sec:competition | Holocaust | Holocaust | match |
+| `examples.top_tokens.rho01 Cnc.0` | sec:competition | machining | machining | match |
+| `examples.top_tokens.rho01 Cnc.1` | sec:competition | CNC | CNC | match |
+| `examples.top_tokens.rho01 Cnc.2` | sec:competition | manufacturing | manufacturing | match |
+| `generic_answers.main_nel.correlation.estimate` | sec:logit-comparison | 0.38 | 0.375696 | match |
+| `generic_answers.main_nel.correlation.low` | sec:logit-comparison | 0.32 | 0.320085 | match |
+| `generic_answers.main_nel.correlation.high` | sec:logit-comparison | 0.43 | 0.431043 | match |
+| `generic_answers.held_out_nel.correlation.estimate` | sec:logit-comparison | 0.35 | 0.349543 | match |
+| `generic_answers.held_out_nel.correlation.low` | sec:logit-comparison | 0.27 | 0.271641 | match |
+| `generic_answers.held_out_nel.correlation.high` | sec:logit-comparison | 0.43 | 0.42901 | match |
+| `generic_answers.main_nel.resolved_models` | sec:logit-comparison | 7 | 7 | match |
+| `generic_answers.held_out_nel.resolved_models` | sec:lens-comparison | 4 | 4 | match |
+| `generic_answers.main_cel.correlation.estimate` | sec:lens-comparison | 0.37 | 0.371411 | match |
+| `generic_answers.main_nel.wins_generic` | sec:lens-comparison | 33 | 33.4447 | match |
+| `generic_answers.main_nel.wins_rare` | sec:lens-comparison | 14 | 13.7949 | match |
+| `generic_answers.main_nel.weak_token_wins` | sec:lens-comparison | 72 | 72 | match |
+| `generic_answers.main_nel.weak_token_facts` | sec:lens-comparison | 81 | 81 | match |
+| `models.pythia6_9b.differential_minus_logit` | sec:lens-comparison | 0.53 | 0.531472 | match |
+| `models.qwen3_8_27b.differential_minus_logit` | sec:lens-comparison | 0.2 | 0.197983 | match |
+| `models.gptj.differential_minus_logit` | sec:lens-comparison | -0.11 | -0.11391 | match |
+| `models.gemma2_9b.differential_minus_logit` | sec:lens-comparison | -0.17 | -0.168205 | match |
+| `facts.defined_range.0` | sec:subject | -0.544 | -0.544248 | match |
+| `facts.defined_range.1` | sec:subject | 0.644 | 0.643856 | match |
+| `facts.defined_range.2` | sec:subject | 0.253 | 0.252766 | match |
+| `facts.correlations.person_university.rho` | sec:competition | -0.544 | -0.544248 | match |
+| `facts.correlations.person_occupation.rho` | sec:competition | -0.231 | -0.231154 | match |
+| `facts.correlations.person_plays_instrument.rho` | sec:competition | 0.174 | 0.17404 | match |
+| `collapse.above_threshold` | sec:subject | 6 | 6 | match |
+| `collapse.rates.person_mother` | sec:subject | 61 | 60.7069 | match |
+| `collapse.rates.person_father` | sec:subject | 58 | 58.4711 | match |
+| `collapse.rates.person_university` | sec:subject | 45 | 44.9275 | match |
+| `collapse.weak_token_objects` | sec:subject | 29 | 29 | match |
+| `collapse.weak_token_relation_objects` | sec:subject | 69 | 69 | match |
+| `weak_tokens.qwen3_0_6b_base.facts` | sec:scale | 14 | 14 | match |
+| `weak_tokens.qwen3_0_6b_base.decoded` | sec:scale | 14 | 14 | match |
+| `weak_tokens.qwen3_0_6b_base.faithfulness` | sec:scale | 0.79 | 0.785714 | match |
+| `weak_tokens.qwen3_0_6b_base.kappa` | sec:scale | 0 | 0 | match |
+| `benchmarks.qwen3_0_6b_base.lre.raw.cel.rho` | sec:scale | 0.42 | 0.422222 | match |
+| `benchmarks.qwen3_0_6b_base.lre.raw.cel.p` | sec:scale | 0.03 | 0.0316609 | match |
+| `benchmarks.qwen3_0_6b_base.lre.raw.nel.rho` | sec:scale | 0.43 | 0.42906 | match |
+| `benchmarks.qwen3_0_6b_base.lre.raw.nel.p` | sec:scale | 0.03 | 0.0287258 | match |
+| `benchmarks.qwen3_14b_base.lre.corrected.cel.p` | sec:scale | 0.015 | 0.0147771 | match |
+| `benchmarks.pythia6_9b.bear.raw.cel.rho` | sec:bear | 0.19 | 0.192636 | match |
+| `benchmarks.qwen3_8_27b.bear.raw.cel.rho` | sec:bear | 0.64 | 0.641155 | match |
+| `benchmarks.pythia6_9b.bear.raw.nel.rho` | sec:bear | 0.17 | 0.174062 | match |
+| `benchmarks.qwen3_8_27b.bear.raw.nel.rho` | sec:bear | 0.59 | 0.594214 | match |
+| `benchmarks.qwen3_8_27b.lre.corrected.cel.rho` | sec:bear | 0.56 | 0.557702 | match |
+| `benchmarks.pythia6_9b.lre.corrected.cel.rho` | sec:bear | 0.78 | 0.780515 | match |
+| `benchmarks.qwen3_8_27b.lre.corrected.nel.rho` | sec:bear | 0.56 | 0.55907 | match |
+| `benchmarks.pythia6_9b.lre.corrected.nel.rho` | sec:bear | 0.78 | 0.770115 | differs |
+| `benchmarks.gemma2_9b.bear.shared_first_tokens` | sec:bear | 9 | 9.30233 | match |
+| `benchmarks.pythia6_9b.bear.shared_first_tokens` | sec:bear | 30 | 30.1471 | match |
+| `benchmarks.olmo3_7b.lre.shared_first_tokens` | sec:bear | 0 | 0 | match |
+| `benchmarks.mistral7b.lre.shared_first_tokens` | sec:bear | 3 | 3.06032 | match |
+| `benchmarks.olmo3_7b.bear.relations` | sec:bear | 49 | 49 | match |
+| `benchmarks.pythia6_9b.bear.relations` | sec:bear | 48 | 48 | match |
+| `selection.layers.17` | sec:layer17 | 15 | 15 | match |
+| `selection.reselected_layers.17` | sec:layer17 | 14 | 14 | match |
+| `selection.reselected.cel.rho` | sec:lre-fitting | 0.726 | 0.726352 | match |
+| `selection.reselected.nel.rho` | sec:lre-fitting | 0.801 | 0.800548 | match |
+| `numeric_objects.correlation.rho` | sec:numeric-objects | 0.44 | 0.440181 | match |
+| `numeric_objects.faithfulness.presidents_birth_year` | sec:numeric-objects | 1 | 1 | match |
+| `numeric_objects.faithfulness.presidents_election_year` | sec:numeric-objects | 1 | 1 | match |
+| `numeric_objects.tokens.0` | sec:numeric-objects | Ġ | Ġ | match |
+| `numeric_objects.tokens.1` | sec:numeric-objects | 174 | 174 | match |
+| `numeric_objects.tokens.2` | sec:numeric-objects | 3 | 3 | match |
+| `anchored.held_out_win_rate` | sec:anchored | 23.9 | 23.9 | match |
+| `swap.generated` | sec:swapdetail | 960 | 960 | match |
+| `swap.screened_out` | sec:swapdetail | 27 | 27 | match |
+| `swap.audited_out` | sec:swapdetail | 97 | 97 | match |
+| `swap.rejected_controls` | sec:swapdetail | 100 | 100 | match |
+| `swap.retained` | sec:swapdetail | 836 | 836 | match |
+| `swap.max_finite_difference_error` | sec:swapdetail | 0.206 | 0.205875 | match |
+| `swap.directions_with_significant_loss` | sec:swapdetail | 11 | 11 | match |
+| `swap.directions_foreign_above_anchor` | sec:swapdetail | 11 | 11 | match |
+| `swap.directions_neutral_above_anchor` | sec:swapdetail | 11 | 11 | match |
+| `swap.averages.primary.rates.wrong_foreign` | sec:swapdetail | 3.1 | 3.12979 | match |
+| `swap.averages.primary.rates.cyclic_foreign` | sec:swapdetail | 5.3 | 5.32339 | match |
+| `swap.averages.primary.rates.wrong_neutral` | sec:swapdetail | 7.1 | 7.08021 | match |
+| `swap.averages.primary.rates.cyclic_neutral` | sec:swapdetail | 8.5 | 8.48571 | match |
+| `swap.averages.primary.rates.neutral_alone` | sec:swapdetail | 6.3 | 6.29268 | match |
+| `swap.averages.primary.contrasts.foreign_minus_wrong.estimate` | sec:swapdetail | 31 | 31.001 | match |
+| `swap.averages.primary.contrasts.foreign_minus_wrong.low` | sec:swapdetail | 28.5 | 28.5427 | match |
+| `swap.averages.primary.contrasts.foreign_minus_wrong.high` | sec:swapdetail | 33.5 | 33.4796 | match |
+| `swap.averages.primary.contrasts.neutral_minus_anchor.estimate` | sec:swapdetail | 20.3 | 20.2524 | match |
+| `swap.averages.primary.contrasts.neutral_minus_anchor.low` | sec:swapdetail | 18.1 | 18.1355 | match |
+| `swap.averages.primary.contrasts.neutral_minus_anchor.high` | sec:swapdetail | 22.4 | 22.4491 | match |
+| `swap.averages.strong_operators.subjects` | sec:swapdetail | 246 | 246 | match |
+| `swap.averages.strong_operators.rates.own` | sec:swapdetail | 71.3 | 71.3415 | match |
+| `swap.averages.strong_operators.rates.foreign` | sec:swapdetail | 37.4 | 37.3984 | match |
+| `swap.averages.strong_operators.contrasts.foreign_minus_own.estimate` | sec:swapdetail | -33.9 | -33.9431 | match |
+| `swap.averages.strong_operators.contrasts.foreign_minus_own.low` | sec:swapdetail | -38 | -38.0081 | match |
+| `swap.averages.strong_operators.contrasts.foreign_minus_own.high` | sec:swapdetail | -29.9 | -29.878 | match |
+| `swap.domains.landmarks.directions.city.rates.own` | sec:swapdetail | 51.7 | 51.7241 | match |
+| `swap.domains.landmarks.directions.city.rates.foreign` | sec:swapdetail | 49.1 | 49.1379 | match |
+| `swap.domains.films.directions.composer.rates.foreign` | sec:swapdetail | 7.5 | 7.52688 | match |
+| `swap.domains.films.directions.composer.rates.neutral` | sec:swapdetail | 9.7 | 9.67742 | match |
+| `swap.domains.films.directions.composer.rates.anchor` | sec:swapdetail | 15.1 | 15.0538 | match |
+| `swap.domains.cities.directions.country.rates.own` | sec:swapdetail | 85.4 | 85.3659 | match |
+| `swap.domains.cities.directions.continent.rates.own` | sec:swapdetail | 92.7 | 92.6829 | match |
+| `swap.domains.cities.directions.country.rates.foreign` | sec:swapdetail | 51.2 | 51.2195 | match |
+| `swap.domains.cities.directions.continent.rates.foreign` | sec:swapdetail | 32.5 | 32.5203 | match |
+| `swap.domains.cities.directions.country.rates.neutral` | sec:swapdetail | 78 | 78.0488 | match |
+| `swap.domains.cities.directions.country.rates.anchor` | sec:swapdetail | 0 | 0 | match |
+| `swap.domains.authors.directions.writing_language.rates.own` | sec:swapdetail | 94.9 | 94.8718 | match |
+| `swap.domains.authors.directions.writing_language.rates.foreign` | sec:swapdetail | 85.9 | 85.8974 | match |
+| `swap.domains.authors.directions.writing_language.rates.neutral` | sec:swapdetail | 59 | 58.9744 | match |
+| `swap.domains.authors.directions.birth_city.rates.own` | sec:swapdetail | 38.5 | 38.4615 | match |
+| `swap.domains.authors.directions.birth_city.rates.foreign` | sec:swapdetail | 15.4 | 15.3846 | match |
+| `swap.domains.authors.directions.birth_city.rates.neutral` | sec:swapdetail | 3.8 | 3.84615 | match |
+| `swap.domains.cities.directions.continent.foreign_gives_source_answer` | sec:swap | 53.4 | 53.3898 | match |
+| `swap.pooled_rates.own` | sec:swapdetail | 58.3 | 58.3075 | match |
+| `swap.pooled_rates.foreign` | sec:swapdetail | 34.3 | 34.3168 | match |
+| `swap.pooled_rates.neutral` | sec:swapdetail | 31.6 | 31.5994 | match |
+| `swap.pooled_rates.anchor` | sec:swapdetail | 10.5 | 10.4814 | match |
+| `swap.averages.distinct_answers.subjects` | sec:swapdetail | 628 | 628 | match |
+| `swap.averages.distinct_answers.rates.own` | sec:swapdetail | 57.2 | 57.1987 | match |
+| `swap.averages.distinct_answers.rates.foreign` | sec:swapdetail | 32.8 | 32.8247 | match |
+| `swap.averages.distinct_answers.contrasts.foreign_minus_own.estimate` | sec:swapdetail | -24.4 | -24.374 | match |
+| `swap.averages.gold_correct.subjects` | sec:swapdetail | 470 | 470 | match |
+| `swap.averages.gold_correct.rates.own` | sec:swapdetail | 61.8 | 61.7659 | match |
+| `swap.averages.gold_correct.rates.foreign` | sec:swapdetail | 34.9 | 34.9252 | match |
+| `swap.averages.gold_correct.contrasts.foreign_minus_own.estimate` | sec:swapdetail | -26.8 | -26.8407 | match |
+| `swap.averages.validation_beta.subjects` | sec:swapdetail | 644 | 644 | match |
+| `swap.averages.validation_beta.rates.own` | sec:swapdetail | 55.2 | 55.1611 | match |
+| `swap.averages.validation_beta.rates.foreign` | sec:swapdetail | 34.1 | 34.0563 | match |
+| `swap.averages.validation_beta.contrasts.foreign_minus_own.estimate` | sec:swapdetail | -21.1 | -21.1047 | match |
+| `swap.averages.gold_accuracy.subjects` | sec:swapdetail | 644 | 644 | match |
+| `swap.averages.gold_accuracy.rates.own` | sec:swapdetail | 53.9 | 53.9114 | match |
+| `swap.averages.gold_accuracy.rates.foreign` | sec:swapdetail | 31.5 | 31.5139 | match |
+| `swap.averages.gold_accuracy.contrasts.foreign_minus_own.estimate` | sec:swapdetail | -22.4 | -22.3974 | match |
