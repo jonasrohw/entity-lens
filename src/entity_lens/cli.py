@@ -153,7 +153,9 @@ def experiments() -> None:
 def corpus_download(*, verify_checksums: bool = False) -> None:
     from entity_lens import corpus
 
-    corpus.download(Project(), verify_checksums=verify_checksums)
+    project = Project()
+    if not corpus.scan_record_path(project).exists():
+        corpus.download(project, verify_checksums=verify_checksums)
 
 
 @app.command("corpus-scan")
@@ -161,8 +163,9 @@ def corpus_scan() -> None:
     from entity_lens import corpus
 
     project = Project()
-    corpus.scan(project, project.settings.workers)
-    corpus.facts(project)
+    if not corpus.scan_record_path(project).exists():
+        corpus.scan(project, project.settings.workers)
+        corpus.facts(project)
 
 
 @app.command("wikipedia")
@@ -170,8 +173,9 @@ def wikipedia_retrieval() -> None:
     from entity_lens import wikipedia
 
     project = Project()
-    wikipedia.prepare(project)
-    wikipedia.retrieve(project, project.settings.workers)
+    if not wikipedia.retrieval_path(project, wikipedia.load_config(project)).exists():
+        wikipedia.prepare(project)
+        wikipedia.retrieve(project, project.settings.workers)
 
 
 @app.command("attribute-rates")
@@ -179,8 +183,10 @@ def attribute_rates(model: ModelOption = None) -> None:
     from entity_lens import wikipedia
 
     project = Project()
+    config = wikipedia.load_config(project)
     for key in model or [spec.key for spec in project.models.models]:
-        wikipedia.score(project, key)
+        if not wikipedia.attribute_rates_path(project, config, key).exists():
+            wikipedia.score(project, key)
 
 
 @app.command("report")

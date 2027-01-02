@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from entity_lens import cli, scheduler
+from entity_lens import cli, corpus, scheduler, wikipedia
 
 runner = CliRunner()
 
@@ -75,6 +75,22 @@ def test_scheduled_commands_exist(jobs: list[scheduler.Job]) -> None:
     for job in jobs:
         arguments = job.command[job.command.index("entity_lens") + 1 :]
         assert runner.invoke(cli.app, [*arguments, "--help"]).exit_code == 0
+
+
+def test_cpu_stages_keep_saved_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The corpus stages download terabytes, so a saved result must stop them."""
+    calls: list[str] = []
+    for module, names in ((corpus, ("download", "scan", "facts")), (wikipedia, ("prepare", "retrieve", "score"))):
+        for name in names:
+            monkeypatch.setattr(module, name, lambda *args, label=name, **kwargs: calls.append(label))
+    stages = ("corpus-download", "corpus-scan", "wikipedia", "attribute-rates")
+    for stage in stages:
+        assert runner.invoke(cli.app, [stage]).exit_code == 0
+    assert not calls
+    monkeypatch.setenv("ENTITY_LENS_ARTIFACTS_DIR", str(tmp_path))
+    for stage in stages:
+        assert runner.invoke(cli.app, [stage]).exit_code == 0
+    assert set(calls) == {"download", "scan", "facts", "prepare", "retrieve", "score"}
 
 
 def test_stages_call_their_modules(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -574,6 +574,7 @@ def retrieved_texts(project: Project, config: WikipediaConfig, workers: int) -> 
         if cache.retrieval_sha256 == digest:
             return cache.paragraphs
     retrieval = read(path, Retrieval)
+    prepare(project)
     corpus = load_corpus(config, corpus_dir(project, config))
     if corpus.manifest != retrieval.corpus:
         message = "The extracted corpus differs from the one used for retrieval"
