@@ -12,7 +12,15 @@ The counts in `artifacts/corpus/` derive from the following Dolma 3 datasets, wh
 
 ## Wikipedia and checkpoints
 
-Wikipedia retrieval records include paragraph identifiers, scores and selection flags for each subject. The [English Wikipedia dump](https://archive.org/details/enwiki-20211020), training documents and model weights are obtained separately. [Gemma 2](https://ai.google.dev/gemma/terms) has its own terms. The other six checkpoints use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Wikipedia retrieval records include paragraph identifiers, scores and selection flags for each subject. The [English Wikipedia dump](https://archive.org/details/enwiki-20211020), training documents and model weights are obtained separately. [Gemma 2](https://ai.google.dev/gemma/terms) has its own terms. The other eleven checkpoints use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## BEAR
+
+The relations in `artifacts/datasets/bear/` and the measurements in `artifacts/bear/` and `artifacts/answers/` contain facts from [BEAR-big](https://github.com/lm-pub-quiz/BEAR) ([Wiland et al., 2024](https://arxiv.org/abs/2404.04113)), with the row order and templates of the data released with [Mehri and Schütze (2026)](https://arxiv.org/abs/2610.22300). BEAR is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); these files are shared under the same licence. Changes: 49 relations with entity subjects, 150 rows each, converted to the format of the LRE dataset.
+
+## Swap dataset
+
+The subjects and answers in `artifacts/datasets/swap/` were generated with Gemini and audited against English Wikipedia and [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (CC0). The files contain page addresses and hashes, not Wikipedia text.
 
 ## LRE benchmark
 
