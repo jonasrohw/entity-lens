@@ -1,6 +1,6 @@
 # Hardware, run time and API cost
 
-All measurements use PyTorch 2.14.0 (CUDA 13.0), Transformers 5.17.0, `float32`, eager attention and PyTorch's default of disabled TF32.
+All measurements use PyTorch 2.14.0 (CUDA 13.0), Transformers 5.17.0, `float32`, and eager attention. TF32 is off for matrix multiplication, which is PyTorch's default.
 Only the free text for object prominence is generated in `bfloat16` with SDPA attention.
 Hours are wall-clock sums of the `seconds` fields in the saved measurements, without model loading.
 `artifacts/workers/` holds the device, library versions, batch sizes and numerical checks of each run.

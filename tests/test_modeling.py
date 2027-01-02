@@ -98,7 +98,7 @@ def test_layout_resolution_errors() -> None:
         resolve_final_norm(nn.Linear(2, 2))
 
 
-def test_decode_helper_rejects_batches(language_model: LanguageModel) -> None:
+def test_decode_returns_text(language_model: LanguageModel) -> None:
     assert isinstance(modeling.decode(language_model.tokenizer, [1, 2]), str)
 
 

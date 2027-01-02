@@ -77,10 +77,10 @@ The tables in `artifacts/paper/tex` and the figure have the numbers of the paper
 
 - **Scope of a fresh run.** `check` and `analysis` were run from start to end in the Docker image. The complete GPU pipeline was not run from start to end for this release.
 - **Gender.** For `name_gender`, a lens gets the best rank among the predicted token and the other words of its gender group (`configs/protocol.toml`); the LRE has to decode the exact token. `literal_ranks` in the measurements have the ranks without this rule.
-
 - **Gemini.** Generation is not deterministic and Wikipedia changes. `swap-dataset` therefore replays the saved calls and checks each prompt against its hash.
+  The authors were audited twice, without and with Wikidata, and only the second audit counts; the 100 planted controls are those of all saved audits.
   New calls need `--generate` and give a different dataset. Source-audit prompts quote Wikipedia, so the log has the hashes of the prompt, its template and the pages, but not the text.
-- **Provenance.** The saved measurements come from several revisions of this code and from two GPU types. Files measured with earlier scripts were converted to the current format; generation times of the answers are unknown.
+- **Provenance.** The saved measurements come from several revisions of this code and from two GPU types. Four records in `artifacts/workers/` have the derivative check of an earlier revision, with an absolute instead of a relative error. Files measured with earlier scripts were converted to the current format; generation times of the answers are unknown.
 - **Wikipedia and corpus.** Extraction expands date macros with the current date, so new paragraphs can differ slightly. These two stages were not repeated for this release.
 - **Filtering.** The LRE layer and β are selected on all rows, before the gold-correct filter. A relation is excluded when one of its years starts with an ignored token.
 - **Hardware.** Ranks far from the top can differ slightly between GPU types.
